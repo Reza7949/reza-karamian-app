@@ -1,131 +1,1459 @@
-name: Build Offline APK
+```html
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b0f19" />
+  <title>Reza Karamian</title>
+  <style>
+    :root {
+      /* Light Theme */
+      --bg: #f1f5f9;
+      --bg-mesh-1: rgba(79, 70, 229, 0.14);
+      --bg-mesh-2: rgba(124, 58, 237, 0.12);
+      --bg-mesh-3: rgba(16, 185, 129, 0.10);
+      --surface: rgba(255, 255, 255, 0.86);
+      --surface-solid: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(79, 70, 229, 0.25);
 
-on:
-  workflow_dispatch:
-  push:
-    branches: [ main ]
+      --indigo: #4f46e5;
+      --violet: #7c3aed;
+      --grad-primary: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      --grad-biz: linear-gradient(135deg, #4f46e5 0%, #10b981 100%);
+      --grad-pers: linear-gradient(135deg, #7c3aed 0%, #0ea5e9 100%);
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      --emerald: #10b981;
+      --emerald-bg: rgba(16, 185, 129, 0.12);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --rose: #f43f5e;
+      --rose-bg: rgba(244, 63, 94, 0.12);
+      --sky: #0ea5e9;
+      --sky-bg: rgba(14, 165, 233, 0.12);
 
-      - name: Setup Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 17
+      --radius: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.12), 0 1px 3px rgba(15, 23, 42, 0.05);
+      --glow: 0 8px 24px -6px rgba(79, 70, 229, 0.45);
+      --nav-height: 70px;
+    }
 
-      - name: Create Android WebView project
-        run: |
-          mkdir -p app/src/main/java/com/rezakaramian/app
-          mkdir -p app/src/main/res/values
-          mkdir -p app/src/main/assets
+    [data-theme="dark"] {
+      --bg: #0b0f19;
+      --bg-mesh-1: rgba(79, 70, 229, 0.26);
+      --bg-mesh-2: rgba(124, 58, 237, 0.22);
+      --bg-mesh-3: rgba(16, 185, 129, 0.14);
+      --surface: rgba(19, 27, 46, 0.78);
+      --surface-solid: #131b2e;
+      --surface-alt: rgba(30, 41, 66, 0.65);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(124, 58, 237, 0.42);
+      --shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
 
-          if [ -f reza-karamian.html ]; then
-            cp reza-karamian.html app/src/main/assets/reza-karamian.html
-          else
-            echo "<h1>Reza Karamian</h1><p>Put reza-karamian.html in repo root.</p>" > app/src/main/assets/reza-karamian.html
-          fi
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-          cat << 'EOF' > settings.gradle
-          rootProject.name = "RezaKaramian"
-          include ':app'
-          EOF
+    body {
+      margin: 0;
+      font-family: "Vazirmatn", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(at 10% 10%, var(--bg-mesh-1) 0px, transparent 50%),
+        radial-gradient(at 90% 15%, var(--bg-mesh-2) 0px, transparent 50%),
+        radial-gradient(at 50% 95%, var(--bg-mesh-3) 0px, transparent 55%);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      font-variant-numeric: tabular-nums;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
 
-          cat << 'EOF' > build.gradle
-          buildscript {
-            repositories { google(); mavenCentral() }
-            dependencies { classpath 'com.android.tools.build:gradle:8.5.2' }
+    .hidden { display: none !important; }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes floatMesh {
+      0%, 100% { transform: scale(1) translate(0, 0); }
+      50% { transform: scale(1.06) translate(12px, -10px); }
+    }
+
+    .anim-in { animation: fadeSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    /* Auth Screen */
+    .auth-shell {
+      position: relative;
+      max-width: 450px;
+      margin: 0 auto;
+      padding: 28px 16px 40px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .glass-card {
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    /* Sticky Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+    .topbar-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .shell {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 16px 14px calc(var(--nav-height) + 36px);
+    }
+
+    /* Brand */
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--grad-primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+      letter-spacing: -0.5px;
+      box-shadow: var(--glow);
+      flex-shrink: 0;
+    }
+    .brand-title { font-weight: 800; font-size: 15.5px; line-height: 1.2; }
+    .brand-sub { font-size: 11.5px; color: var(--text-muted); font-weight: 500; }
+
+    /* Workspace Selector Cards */
+    .ws-picker {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .ws-opt {
+      position: relative;
+      padding: 16px 12px;
+      border-radius: 16px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+    }
+    .ws-opt:hover { transform: translateY(-2px); }
+    .ws-opt.active[data-ws="business"] {
+      border-color: var(--emerald);
+      background: linear-gradient(145deg, rgba(79,70,229,0.16), rgba(16,185,129,0.14));
+      box-shadow: 0 8px 20px -8px rgba(16, 185, 129, 0.45);
+    }
+    .ws-opt.active[data-ws="personal"] {
+      border-color: var(--sky);
+      background: linear-gradient(145deg, rgba(124,58,237,0.16), rgba(14,165,233,0.14));
+      box-shadow: 0 8px 20px -8px rgba(124, 58, 237, 0.45);
+    }
+    .ws-icon-box {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 8px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      color: #fff;
+    }
+    .ws-opt[data-ws="business"] .ws-icon-box { background: var(--grad-biz); }
+    .ws-opt[data-ws="personal"] .ws-icon-box { background: var(--grad-pers); }
+    .ws-name { font-weight: 800; font-size: 14px; }
+
+    /* KPI Stat Cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 520px) {
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .stats-grid .stat-card:last-child { grid-column: span 2; }
+    }
+    .stat-card {
+      position: relative;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 15px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .stat-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -20px -20px auto;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      opacity: 0.14;
+      background: var(--indigo);
+      pointer-events: none;
+    }
+    .stat-card.emerald::after { background: var(--emerald); }
+    .stat-card.amber::after { background: var(--amber); }
+    .stat-card.rose::after { background: var(--rose); }
+    .stat-label { font-size: 11.5px; color: var(--text-muted); font-weight: 600; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+    .stat-val { font-size: 20px; font-weight: 800; letter-spacing: -0.3px; }
+    .stat-val.emerald { color: var(--emerald); }
+    .stat-val.amber { color: var(--amber); }
+    .stat-val.rose { color: var(--rose); }
+    .stat-val.indigo { color: #818cf8; }
+    [data-theme="light"] .stat-val.indigo { color: var(--indigo); }
+
+    /* Section Titles */
+    .card-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .muted { color: var(--text-muted); font-size: 13px; }
+    .xs { font-size: 11.5px; color: var(--text-muted); }
+
+    /* Forms */
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+    input, select, textarea {
+      width: 100%;
+      font: inherit;
+      font-size: 14px;
+      padding: 11px 13px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--indigo);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.22);
+    }
+    textarea { resize: vertical; min-height: 76px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 480px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    /* Buttons */
+    .btn {
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 15px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s, box-shadow 0.15s, background 0.15s;
+      text-decoration: none;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn-primary {
+      background: var(--grad-primary);
+      color: #fff;
+      box-shadow: var(--glow);
+    }
+    .btn-primary:hover { filter: brightness(1.07); }
+    .btn-soft {
+      background: var(--surface-alt);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-soft:hover { border-color: var(--border-strong); }
+    .btn-emerald { background: var(--emerald-bg); color: var(--emerald); border-color: rgba(16,185,129,0.28); }
+    .btn-rose { background: var(--rose-bg); color: var(--rose); border-color: rgba(244,63,94,0.28); }
+    .btn-amber { background: var(--amber-bg); color: var(--amber); border-color: rgba(245,158,11,0.28); }
+    .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 10px; }
+    .btn-block { width: 100%; padding: 12px 16px; font-size: 14px; }
+
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .between { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .badge-indigo { background: rgba(79,70,229,0.16); color: #818cf8; }
+    [data-theme="light"] .badge-indigo { color: var(--indigo); }
+    .badge-emerald { background: var(--emerald-bg); color: var(--emerald); }
+    .badge-amber { background: var(--amber-bg); color: var(--amber); }
+    .badge-rose { background: var(--rose-bg); color: var(--rose); }
+    .badge-sky { background: var(--sky-bg); color: var(--sky); }
+
+    /* List Items */
+    .list-item {
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      margin-bottom: 10px;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .list-item:hover { border-color: var(--border-strong); }
+    .list-item:last-child { margin-bottom: 0; }
+    .empty-state {
+      text-align: center;
+      padding: 30px 16px;
+      color: var(--text-muted);
+      font-size: 13.5px;
+    }
+
+    /* Floating Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      z-index: 40;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .bottom-nav-inner {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 740px;
+      height: 62px;
+      background: var(--surface);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.35);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 6px;
+    }
+    .nav-btn {
+      flex: 1;
+      height: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border-radius: 15px;
+      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-btn svg { width: 20px; height: 20px; }
+    .nav-btn.active {
+      color: #fff;
+      background: var(--grad-primary);
+      box-shadow: 0 6px 14px -4px rgba(79, 70, 229, 0.5);
+    }
+
+    /* Progress & Installments */
+    .progress-wrap {
+      width: 100%;
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+    .progress-bar {
+      height: 100%;
+      background: var(--grad-biz);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+    .installments-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .inst-chip {
+      padding: 7px 6px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .inst-chip.paid {
+      background: var(--emerald-bg);
+      border-color: var(--emerald);
+      color: var(--emerald);
+    }
+
+    /* Recovery Code Box */
+    .recovery-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-align: center;
+      padding: 13px;
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 1.5px dashed var(--amber);
+      border-radius: 14px;
+      direction: ltr;
+      margin: 10px 0;
+      user-select: all;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.65);
+      backdrop-filter: blur(5px);
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.5);
+      animation: fadeSlideUp 0.22s ease;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-8px);
+      background: var(--grad-primary);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: var(--glow);
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Tags */
+    .tag-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .tag button {
+      border: none;
+      background: transparent;
+      color: var(--rose);
+      cursor: pointer;
+      font-weight: 800;
+      padding: 0;
+      line-height: 1;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- AUTH / WORKSPACE SELECTOR SCREEN -->
+  <div id="authScreen" class="auth-shell">
+    <div class="glass-card anim-in">
+      <div class="between" style="margin-bottom: 16px;">
+        <div class="brand">
+          <div class="brand-logo">RK</div>
+          <div>
+            <div class="brand-title">Reza Karamian</div>
+            <div class="brand-sub" data-i18n="appSubtitle">مدیریت آفلاین و امن</div>
+          </div>
+        </div>
+        <div class="row" style="gap:6px;">
+          <button id="authThemeBtn" class="btn btn-soft btn-sm" type="button" title="Theme">🌗</button>
+          <button id="authLangBtn" class="btn btn-soft btn-sm" type="button">EN / فا</button>
+        </div>
+      </div>
+
+      <h2 id="authHeading" style="margin:0 0 4px;font-size:20px;font-weight:800;">ورود به برنامه</h2>
+      <p id="authDesc" class="muted" style="margin:0 0 12px;"></p>
+
+      <div class="ws-picker">
+        <div class="ws-opt active" data-ws="business">
+          <div class="ws-icon-box">💼</div>
+          <div class="ws-name" data-i18n="wsBusiness">کسب‌وکار</div>
+          <div class="xs" data-i18n="wsBusinessSub">مشتری، سفارش، حساب</div>
+        </div>
+        <div class="ws-opt" data-ws="personal">
+          <div class="ws-icon-box">🔒</div>
+          <div class="ws-name" data-i18n="wsPersonal">شخصی</div>
+          <div class="xs" data-i18n="wsPersonalSub">رمزها، وام، دوستان</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="pinInput" data-i18n="pinLabel">رمز عبور / PIN</label>
+        <input id="pinInput" type="password" inputmode="text" placeholder="••••" autocomplete="off" style="text-align:center;letter-spacing:4px;font-size:16px;" />
+      </div>
+
+      <button id="authSubmitBtn" class="btn btn-primary btn-block" type="button">ورود</button>
+
+      <div class="between" style="margin-top: 14px;">
+        <button id="toggleRecoveryBtn" class="btn btn-soft btn-sm" type="button" data-i18n="forgotPin">فراموشی رمز؟</button>
+        <span class="xs" id="bioNoteTrigger" style="cursor:pointer;text-decoration:underline;" data-i18n="bioNoteLink">اثر انگشت؟</span>
+      </div>
+
+      <div id="bioNoteBox" class="hidden" style="margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--sky-bg);font-size:12px;color:var(--sky);">
+        <span data-i18n="bioNoteText">توجه: اثر انگشت وب (WebAuthn) در مرورگر فقط روی HTTPS فعال می‌شود. در حالت فایل آفلاین، ورود اصلی با PIN امن انجام می‌شود.</span>
+      </div>
+
+      <div id="recoveryBox" class="hidden" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border);">
+        <p class="xs" style="margin:0 0 8px;" data-i18n="recoveryDesc">کد بازیابی ۱۲ کاراکتری را وارد کنید تا رمز جدید تنظیم شود (داده‌ها هرگز پاک نمی‌شوند).</p>
+        <div class="field">
+          <input id="recoveryInput" type="text" placeholder="XXXX-XXXX-XXXX" dir="ltr" style="text-align:center;text-transform:uppercase;letter-spacing:1.5px;" />
+        </div>
+        <div class="field">
+          <input id="newPinInput" type="password" data-i18n-ph="newPinPh" placeholder="رمز جدید (حداقل ۴ کاراکتر)" />
+        </div>
+        <button id="recoverSubmitBtn" class="btn btn-primary btn-block btn-sm" type="button" data-i18n="resetPinBtn">بازیابی و تغییر رمز</button>
+      </div>
+
+      <p id="authMsg" style="margin:10px 0 0;font-size:13px;font-weight:700;color:var(--rose);min-height:18px;text-align:center;"></p>
+
+      <div id="setupRecoveryModal" class="hidden" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border);">
+        <div style="font-weight:800;font-size:14px;color:var(--amber);" data-i18n="saveRecTitle">کد بازیابی شما (حتماً ذخیره کنید)</div>
+        <div class="xs" data-i18n="saveRecSub">در صورت فراموشی رمز، بدون این کد امکان بازیابی نیست.</div>
+        <div id="setupRecCode" class="recovery-code"></div>
+        <button id="confirmRecSavedBtn" class="btn btn-primary btn-block" type="button" data-i18n="savedAndEnter">یادداشت کردم، ورود</button>
+      </div>
+    </div>
+    <p class="xs" style="text-align:center;margin-top:10px;" data-i18n="noAutoWipeNote">با رمز اشتباه داده‌ها پاک نمی‌شوند • ۵ تلاش ناموفق = ۳۰ ثانیه قفل موقت</p>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="mainApp" class="hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-logo">RK</div>
+          <div>
+            <div class="brand-title">Reza Karamian</div>
+            <div class="brand-sub" id="activeWsBadge"></div>
+          </div>
+        </div>
+        <div class="row" style="gap:6px;">
+          <button id="quickThemeBtn" class="btn btn-soft btn-sm" type="button" title="Theme">🌗</button>
+          <button id="openSettingsBtn" class="btn btn-soft btn-sm" type="button" title="Settings">⚙️</button>
+          <button id="switchLockBtn" class="btn btn-primary btn-sm" type="button" data-i18n="switchLock">تغییر فضا / قفل</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="shell" id="mainContent"></main>
+
+    <nav class="bottom-nav">
+      <div class="bottom-nav-inner" id="bottomNav"></div>
+    </nav>
+  </div>
+
+  <!-- MODAL -->
+  <div id="modalBackdrop" class="modal-backdrop hidden">
+    <div class="modal-card" id="modalCard"></div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'rk_offline_vault_v1';
+    let currentWs = 'business';
+    let selectedLoginWs = 'business';
+    let activeTab = 'dashboard';
+    let failedAttempts = 0;
+    let lockUntil = 0;
+    let revealedPasswords = new Set();
+
+    const I18N = {
+      fa: {
+        appSubtitle: 'مدیریت آفلاین و امن',
+        wsBusiness: 'کسب‌وکار',
+        wsBusinessSub: 'مشتری، سفارش، حساب',
+        wsPersonal: 'شخصی',
+        wsPersonalSub: 'رمزها، وام، دوستان',
+        pinLabel: 'رمز عبور / PIN',
+        loginTitle: 'ورود به برنامه',
+        loginDesc: 'فضای مورد نظر را انتخاب کرده و رمز عبور را وارد کنید.',
+        setupTitle: 'راه‌اندازی اولیه',
+        setupDesc: 'یک رمز حداقل ۴ کاراکتری بسازید. بعد از تایید، کد بازیابی آفلاین نمایش داده می‌شود.',
+        createPin: 'ساخت رمز و شروع',
+        enterBtn: 'ورود',
+        forgotPin: 'فراموشی رمز؟',
+        bioNoteLink: 'اثر انگشت؟',
+        bioNoteText: 'توجه: اثر انگشت وب (WebAuthn) در مرورگر فقط روی HTTPS فعال می‌شود. در حالت فایل آفلاین، ورود اصلی با PIN امن انجام می‌شود.',
+        recoveryDesc: 'کد بازیابی ۱۲ کاراکتری را وارد کنید تا رمز جدید تنظیم شود (داده‌ها هرگز پاک نمی‌شوند).',
+        newPinPh: 'رمز جدید (حداقل ۴ کاراکتر)',
+        resetPinBtn: 'بازیابی و تغییر رمز',
+        saveRecTitle: 'کد بازیابی شما (حتماً ذخیره کنید)',
+        saveRecSub: 'در صورت فراموشی رمز، بدون این کد امکان بازیابی نیست.',
+        savedAndEnter: 'یادداشت کردم، ورود',
+        noAutoWipeNote: 'با رمز اشتباه داده‌ها پاک نمی‌شوند • ۵ تلاش ناموفق = ۳۰ ثانیه قفل موقت',
+        switchLock: 'تغییر فضا / قفل',
+        tabDash: 'داشبورد',
+        tabCustomers: 'مشتریان',
+        tabOrders: 'سفارش‌ها',
+        tabBizDebts: 'حساب کاری',
+        tabBizSettings: 'تنظیمات کار',
+        tabPasswords: 'رمزها',
+        tabPersDebts: 'دوستان',
+        tabLoans: 'وام و اقساط',
+        tabNotes: 'یادداشت‌ها',
+        save: 'ذخیره',
+        cancel: 'انصراف',
+        delete: 'حذف',
+        edit: 'ویرایش',
+        add: 'افزودن',
+        call: 'تماس',
+        newOrder: 'سفارش جدید',
+        copy: 'کپی',
+        copied: 'کپی شد',
+        currency: 'تومان',
+        empty: 'هنوز موردی ثبت نشده است.',
+        settings: 'تنظیمات و پشتیبان‌گیری',
+        language: 'زبان برنامه',
+        theme: 'تم ظاهری',
+        dark: 'تاریک',
+        light: 'روشن',
+        backupTitle: 'پشتیبان‌گیری و خروجی آفلاین',
+        exportJson: 'خروجی کامل JSON',
+        exportCsv: 'خروجی اکسل (CSV)',
+        exportTxt: 'متن ساده (Samsung/Xiaomi)',
+        importTitle: 'ورود / آپلود فایل',
+        importDesc: 'آپلود بکاپ JSON یا فایل متنی TXT (یادداشت‌های سامسونگ / شیائومی).',
+        loadSample: 'داده نمونه (تست)',
+        todayOrders: 'سفارش امروز',
+        totalReceivables: 'طلب از مشتریان',
+        pendingDeliveries: 'تحویل نشده',
+        savedPasswords: 'رمز ذخیره‌شده',
+        activeLoans: 'وام فعال',
+        friendsBalance: 'تراز دوستان',
+        addCustomer: 'افزودن مشتری',
+        custName: 'نام مشتری',
+        phone: 'شماره تماس',
+        bizLine: 'شغل / دسته',
+        address: 'آدرس',
+        notes: 'یادداشت تماس / توضیحات',
+        addOrder: 'ثبت سفارش جدید',
+        item: 'نام کالا',
+        qty: 'مقدار',
+        unit: 'واحد',
+        totalPrice: 'مبلغ کل',
+        paidAmount: 'پرداختی (قابل ویرایش در تحویل)',
+        remaining: 'باقیمانده',
+        status: 'وضعیت',
+        stRegistered: 'ثبت‌شده',
+        stDelivered: 'تحویل‌شده',
+        stSettled: 'تسویه',
+        person: 'نام شخص',
+        type: 'نوع',
+        credit: 'طلب (+)',
+        debt: 'بدهی (-)',
+        amount: 'مبلغ',
+        date: 'تاریخ',
+        reason: 'بابت',
+        trackingNo: 'شماره پیگیری / رسید',
+        manageJobs: 'مدیریت شغل‌ها',
+        manageUnits: 'مدیریت واحدها',
+        addPass: 'افزودن رمز عبور',
+        category: 'دسته‌بندی',
+        siteName: 'نام سامانه / اپ',
+        username: 'نام کاربری / آیدی',
+        password: 'رمز عبور',
+        addLoan: 'افزودن وام جدید',
+        loanTitle: 'عنوان وام',
+        monthlyInst: 'قسط ماهانه',
+        totalMonths: 'تعداد اقساط (ماه)',
+        startDate: 'تاریخ شروع',
+        addNote: 'افزودن یادداشت'
+      },
+      en: {
+        appSubtitle: 'Offline Secure Manager',
+        wsBusiness: 'Business',
+        wsBusinessSub: 'Customers, Orders, Debts',
+        wsPersonal: 'Personal',
+        wsPersonalSub: 'Passwords, Loans, Friends',
+        pinLabel: 'Password / PIN',
+        loginTitle: 'Sign In',
+        loginDesc: 'Choose a workspace and enter your PIN.',
+        setupTitle: 'First-Time Setup',
+        setupDesc: 'Create a 4+ character PIN. An offline recovery code will be generated next.',
+        createPin: 'Create PIN & Start',
+        enterBtn: 'Unlock',
+        forgotPin: 'Forgot PIN?',
+        bioNoteLink: 'Fingerprint?',
+        bioNoteText: 'Note: Browser WebAuthn biometric login requires HTTPS. For offline file usage, PIN is your primary lock.',
+        recoveryDesc: 'Enter your 12-character recovery code to reset your PIN (data is never wiped).',
+        newPinPh: 'New PIN (min 4 chars)',
+        resetPinBtn: 'Recover & Reset PIN',
+        saveRecTitle: 'Your Recovery Code (Save It!)',
+        saveRecSub: 'Without this code, a forgotten PIN cannot be reset offline.',
+        savedAndEnter: 'Saved, Enter App',
+        noAutoWipeNote: 'Wrong PIN never wipes data • 5 failed tries = 30s lock',
+        switchLock: 'Switch / Lock',
+        tabDash: 'Dashboard',
+        tabCustomers: 'Customers',
+        tabOrders: 'Orders',
+        tabBizDebts: 'Accounts',
+        tabBizSettings: 'Biz Config',
+        tabPasswords: 'Passwords',
+        tabPersDebts: 'Friends',
+        tabLoans: 'Loans',
+        tabNotes: 'Notes',
+        save: 'Save',
+        cancel: 'Cancel',
+        delete: 'Delete',
+        edit: 'Edit',
+        add: 'Add',
+        call: 'Call',
+        newOrder: 'New Order',
+        copy: 'Copy',
+        copied: 'Copied',
+        currency: 'T',
+        empty: 'No records yet.',
+        settings: 'Settings & Backup',
+        language: 'Language',
+        theme: 'Theme',
+        dark: 'Dark',
+        light: 'Light',
+        backupTitle: 'Offline Backup & Export',
+        exportJson: 'Full JSON Backup',
+        exportCsv: 'Excel Export (CSV)',
+        exportTxt: 'Plain Text (Samsung/Xiaomi)',
+        importTitle: 'Import / Upload',
+        importDesc: 'Upload a .json backup or .txt note (Samsung/Xiaomi notes).',
+        loadSample: 'Sample Data',
+        todayOrders: "Today's Orders",
+        totalReceivables: 'Receivables',
+        pendingDeliveries: 'Pending Delivery',
+        savedPasswords: 'Saved Logins',
+        activeLoans: 'Active Loans',
+        friendsBalance: 'Friends Balance',
+        addCustomer: 'Add Customer',
+        custName: 'Customer Name',
+        phone: 'Phone',
+        bizLine: 'Business Line',
+        address: 'Address',
+        notes: 'Call Note / Details',
+        addOrder: 'New Order',
+        item: 'Item Name',
+        qty: 'Qty',
+        unit: 'Unit',
+        totalPrice: 'Total Price',
+        paidAmount: 'Paid (Editable on delivery)',
+        remaining: 'Remaining',
+        status: 'Status',
+        stRegistered: 'Registered',
+        stDelivered: 'Delivered',
+        stSettled: 'Settled',
+        person: 'Person',
+        type: 'Type',
+        credit: 'Receivable (+)',
+        debt: 'Payable (-)',
+        amount: 'Amount',
+        date: 'Date',
+        reason: 'Reason',
+        trackingNo: 'Tracking / Receipt No.',
+        manageJobs: 'Manage Business Lines',
+        manageUnits: 'Manage Units',
+        addPass: 'Add Password',
+        category: 'Category',
+        siteName: 'App / Website',
+        username: 'Username / ID',
+        password: 'Password',
+        addLoan: 'Add Loan',
+        loanTitle: 'Loan Title',
+        monthlyInst: 'Monthly Installment',
+        totalMonths: 'Total Months',
+        startDate: 'Start Date',
+        addNote: 'Add Note'
+      }
+    };
+
+    const PASS_CATS = ['همراه بانک', 'جیمیل', 'شبکه‌های اجتماعی', 'سایر'];
+
+    function defaultData() {
+      return {
+        lang: 'fa',
+        theme: 'dark',
+        pinHash: '',
+        recHash: '',
+        business: {
+          jobs: ['زغال', 'کافی‌نت', 'VPN'],
+          units: ['کیلو', 'عدد', 'کارتن', 'بسته'],
+          customers: [],
+          orders: [],
+          debts: []
+        },
+        personal: {
+          passwords: [],
+          debts: [],
+          loans: [],
+          notes: []
+        }
+      };
+    }
+
+    function loadDB() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        return { ...defaultData(), ...parsed };
+      } catch {
+        return null;
+      }
+    }
+
+    function saveDB(db) { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); }
+    function getLang() { return (loadDB()?.lang) || document.documentElement.lang || 'fa'; }
+    function getTheme() { return (loadDB()?.theme) || document.documentElement.getAttribute('data-theme') || 'dark'; }
+    function t(k) { const l = getLang(); return (I18N[l] && I18N[l][k]) || I18N.fa[k] || k; }
+
+    function applyPrefs() {
+      const lang = getLang();
+      const theme = getTheme();
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
+      document.documentElement.setAttribute('data-theme', theme);
+      document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.getAttribute('data-i18n')); });
+      document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.getAttribute('data-i18n-ph')); });
+    }
+
+    function toggleThemeQuick() {
+      const next = getTheme() === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      const db = loadDB();
+      if (db) { db.theme = next; saveDB(db); }
+    }
+
+    function esc(s) {
+      return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+    }
+    function fmtNum(n) { return Number(n || 0).toLocaleString(getLang() === 'fa' ? 'fa-IR' : 'en-US'); }
+    function todayISO() { return new Date().toISOString().slice(0, 10); }
+    function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__toastT);
+      window.__toastT = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    async function sha256(str) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function genRecoveryCode() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let out = '';
+      for (let i = 0; i < 12; i++) {
+        if (i > 0 && i % 4 === 0) out += '-';
+        out += chars[Math.floor(Math.random() * chars.length)];
+      }
+      return out;
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast(t('copied'))).catch(() => fallbackCopy(text));
+      } else fallbackCopy(text);
+    }
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast(t('copied')); } catch {}
+      document.body.removeChild(ta);
+    }
+
+    function openModal(html) {
+      document.getElementById('modalCard').innerHTML = html;
+      document.getElementById('modalBackdrop').classList.remove('hidden');
+    }
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.add('hidden');
+      document.getElementById('modalCard').innerHTML = '';
+    }
+    document.getElementById('modalBackdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'modalBackdrop') closeModal();
+    });
+
+    // ---------- AUTH ----------
+    function initAuthScreen() {
+      applyPrefs();
+      const db = loadDB();
+      document.getElementById('authMsg').textContent = '';
+      document.getElementById('recoveryBox').classList.add('hidden');
+      document.getElementById('setupRecoveryModal').classList.add('hidden');
+      document.getElementById('pinInput').value = '';
+
+      const heading = document.getElementById('authHeading');
+      const desc = document.getElementById('authDesc');
+      const btn = document.getElementById('authSubmitBtn');
+      const forgotBtn = document.getElementById('toggleRecoveryBtn');
+
+      if (!db || !db.pinHash) {
+        heading.textContent = t('setupTitle');
+        desc.textContent = t('setupDesc');
+        btn.textContent = t('createPin');
+        forgotBtn.classList.add('hidden');
+        btn.onclick = async () => {
+          const pin = document.getElementById('pinInput').value.trim();
+          if (pin.length < 4) {
+            document.getElementById('authMsg').textContent = getLang() === 'fa' ? 'رمز حداقل ۴ کاراکتر باشد.' : 'PIN must be at least 4 characters.';
+            return;
           }
-          allprojects {
-            repositories { google(); mavenCentral() }
+          const rec = genRecoveryCode();
+          const fresh = defaultData();
+          fresh.lang = getLang();
+          fresh.theme = getTheme();
+          fresh.pinHash = await sha256(pin);
+          fresh.recHash = await sha256(rec);
+          saveDB(fresh);
+          document.getElementById('setupRecCode').textContent = rec;
+          document.getElementById('setupRecoveryModal').classList.remove('hidden');
+          document.getElementById('confirmRecSavedBtn').onclick = () => enterWorkspace(selectedLoginWs);
+        };
+      } else {
+        heading.textContent = t('loginTitle');
+        desc.textContent = t('loginDesc');
+        btn.textContent = t('enterBtn');
+        forgotBtn.classList.remove('hidden');
+        btn.onclick = async () => {
+          const now = Date.now();
+          if (now < lockUntil) {
+            const s = Math.ceil((lockUntil - now) / 1000);
+            document.getElementById('authMsg').textContent = getLang() === 'fa' ? `قفل موقت: ${s} ثانیه صبر کنید.` : `Locked: wait ${s}s.`;
+            return;
           }
-          EOF
-
-          cat << 'EOF' > app/build.gradle
-          plugins {
-            id 'com.android.application'
-          }
-          android {
-            namespace "com.rezakaramian.app"
-            compileSdk 34
-            defaultConfig {
-              applicationId "com.rezakaramian.app"
-              minSdk 24
-              targetSdk 34
-              versionCode 1
-              versionName "1.0"
+          const pin = document.getElementById('pinInput').value.trim();
+          if ((await sha256(pin)) === db.pinHash) {
+            failedAttempts = 0; lockUntil = 0;
+            enterWorkspace(selectedLoginWs);
+          } else {
+            failedAttempts++;
+            if (failedAttempts >= 5) {
+              lockUntil = Date.now() + 30000;
+              failedAttempts = 0;
+              document.getElementById('authMsg').textContent = getLang() === 'fa' ? '۵ بار اشتباه؛ ۳۰ ثانیه قفل شد.' : '5 wrong tries; locked for 30s.';
+            } else {
+              document.getElementById('authMsg').textContent = getLang() === 'fa' ? `رمز اشتباه است (${failedAttempts}/5).` : `Wrong PIN (${failedAttempts}/5).`;
             }
-            buildTypes {
-              release { minifyEnabled false }
-              debug { minifyEnabled false }
-            }
           }
-          EOF
+        };
+      }
+    }
 
-          cat << 'EOF' > app/src/main/res/values/strings.xml
-          <resources>
-            <string name="app_name">Reza Karamian</string>
-          </resources>
-          EOF
+    document.querySelectorAll('.ws-opt').forEach(el => {
+      el.addEventListener('click', () => {
+        document.querySelectorAll('.ws-opt').forEach(x => x.classList.remove('active'));
+        el.classList.add('active');
+        selectedLoginWs = el.getAttribute('data-ws');
+      });
+    });
 
-          cat << 'EOF' > app/src/main/AndroidManifest.xml
-          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-            <application
-              android:label="@string/app_name"
-              android:allowBackup="true"
-              android:supportsRtl="true">
-              <activity
-                android:name=".MainActivity"
-                android:exported="true"
-                android:configChanges="orientation|screenSize|keyboardHidden">
-                <intent-filter>
-                  <action android:name="android.intent.action.MAIN"/>
-                  <category android:name="android.intent.category.LAUNCHER"/>
-                </intent-filter>
-              </activity>
-            </application>
-          </manifest>
-          EOF
+    document.getElementById('authThemeBtn').onclick = toggleThemeQuick;
+    document.getElementById('quickThemeBtn').onclick = toggleThemeQuick;
 
-          cat << 'EOF' > app/src/main/java/com/rezakaramian/app/MainActivity.java
-          package com.rezakaramian.app;
+    document.getElementById('authLangBtn').onclick = () => {
+      const next = getLang() === 'fa' ? 'en' : 'fa';
+      const db = loadDB();
+      if (db) { db.lang = next; saveDB(db); }
+      document.documentElement.lang = next;
+      document.documentElement.dir = next === 'fa' ? 'rtl' : 'ltr';
+      initAuthScreen();
+    };
 
-          import android.app.Activity;
-          import android.os.Bundle;
-          import android.webkit.WebSettings;
-          import android.webkit.WebView;
-          import android.webkit.WebViewClient;
+    document.getElementById('toggleRecoveryBtn').onclick = () => document.getElementById('recoveryBox').classList.toggle('hidden');
+    document.getElementById('bioNoteTrigger').onclick = () => document.getElementById('bioNoteBox').classList.toggle('hidden');
 
-          public class MainActivity extends Activity {
-            @Override
-            protected void onCreate(Bundle savedInstanceState) {
-              super.onCreate(savedInstanceState);
-              WebView webView = new WebView(this);
-              WebSettings s = webView.getSettings();
-              s.setJavaScriptEnabled(true);
-              s.setDomStorageEnabled(true);
-              s.setAllowFileAccess(true);
-              webView.setWebViewClient(new WebViewClient());
-              webView.loadUrl("file:///android_asset/reza-karamian.html");
-              setContentView(webView);
-            }
+    document.getElementById('recoverSubmitBtn').onclick = async () => {
+      const db = loadDB();
+      const msg = document.getElementById('authMsg');
+      if (!db) return;
+      const code = document.getElementById('recoveryInput').value.trim().toUpperCase();
+      const np = document.getElementById('newPinInput').value.trim();
+      if (np.length < 4) { msg.textContent = getLang() === 'fa' ? 'رمز جدید حداقل ۴ کاراکتر باشد.' : 'Min 4 chars.'; return; }
+      if ((await sha256(code)) !== db.recHash) { msg.textContent = getLang() === 'fa' ? 'کد بازیابی نادرست است.' : 'Invalid recovery code.'; return; }
+      db.pinHash = await sha256(np);
+      saveDB(db);
+      failedAttempts = 0; lockUntil = 0;
+      document.getElementById('recoveryInput').value = '';
+      document.getElementById('newPinInput').value = '';
+      document.getElementById('recoveryBox').classList.add('hidden');
+      showToast(getLang() === 'fa' ? 'رمز با موفقیت تغییر کرد' : 'PIN updated');
+      msg.textContent = '';
+    };
+
+    document.getElementById('pinInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') document.getElementById('authSubmitBtn').click();
+    });
+
+    // ---------- WORKSPACE NAVIGATION ----------
+    function enterWorkspace(ws) {
+      currentWs = ws;
+      activeTab = ws === 'business' ? 'dashboard' : 'passwords';
+      document.getElementById('authScreen').classList.add('hidden');
+      document.getElementById('mainApp').classList.remove('hidden');
+      document.getElementById('activeWsBadge').textContent = ws === 'business' ? `💼 ${t('wsBusiness')}` : `🔒 ${t('wsPersonal')}`;
+      renderBottomNav();
+      renderMain();
+    }
+
+    document.getElementById('switchLockBtn').onclick = () => {
+      document.getElementById('mainApp').classList.add('hidden');
+      document.getElementById('authScreen').classList.remove('hidden');
+      revealedPasswords.clear();
+      initAuthScreen();
+    };
+    document.getElementById('openSettingsBtn').onclick = openSettingsModal;
+
+    function getNavItems() {
+      if (currentWs === 'business') {
+        return [
+          { id: 'dashboard', label: t('tabDash'), icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0h6"/>' },
+          { id: 'customers', label: t('tabCustomers'), icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a4 4 0 00-5-3.87M9 20H4v-2a4 4 0 015-3.87m0 0a4 4 0 118 0m-8 0a4 4 0 018 0"/>' },
+          { id: 'orders', label: t('tabOrders'), icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2"/>' },
+          { id: 'bizDebts', label: t('tabBizDebts'), icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8V6m0 12v-2"/>' },
+          { id: 'bizSettings', label: t('tabBizSettings'), icon: '<circle cx="12" cy="12" r="3" stroke-width="2"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>' }
+        ];
+      }
+      return [
+        { id: 'passwords', label: t('tabPasswords'), icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 11v4m6-4V7a6 6 0 10-12 0v4H4v10h16V11h-2zm-8-4a2 2 0 114 0v4h-4V7z"/>' },
+        { id: 'persDebts', label: t('tabPersDebts'), icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a5 5 0 00-10 0v2m-2 0h14l-1 11H6L5 9z"/>' },
+        { id: 'loans', label: t('tabLoans'), icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>' },
+        { id: 'notes', label: t('tabNotes'), icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>' }
+      ];
+    }
+
+    function renderBottomNav() {
+      const nav = document.getElementById('bottomNav');
+      nav.innerHTML = getNavItems().map(it => `
+        <button class="nav-btn ${activeTab === it.id ? 'active' : ''}" data-tab="${it.id}" type="button">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">${it.icon}</svg>
+          <span>${esc(it.label)}</span>
+        </button>
+      `).join('');
+      nav.querySelectorAll('.nav-btn').forEach(b => {
+        b.onclick = () => {
+          activeTab = b.getAttribute('data-tab');
+          renderBottomNav();
+          renderMain();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+      });
+    }
+
+    function renderMain() {
+      const c = document.getElementById('mainContent');
+      const db = loadDB();
+      if (!db) return;
+      c.className = 'shell anim-in';
+      if (currentWs === 'business') {
+        if (activeTab === 'dashboard') renderBizDashboard(c, db);
+        else if (activeTab === 'customers') renderCustomers(c, db);
+        else if (activeTab === 'orders') renderOrders(c, db);
+        else if (activeTab === 'bizDebts') renderDebts(c, db, 'business');
+        else if (activeTab === 'bizSettings') renderBizSettings(c, db);
+      } else {
+        if (activeTab === 'passwords') renderPasswords(c, db);
+        else if (activeTab === 'persDebts') renderDebts(c, db, 'personal');
+        else if (activeTab === 'loans') renderLoans(c, db);
+        else if (activeTab === 'notes') renderNotes(c, db);
+      }
+    }
+
+    // ---------- BUSINESS ----------
+    function renderBizDashboard(c, db) {
+      const today = todayISO();
+      const todayOrders = db.business.orders.filter(o => o.date === today).length;
+      const orderReceivables = db.business.orders.reduce((s, o) => s + Math.max(0, Number(o.total || 0) - Number(o.paid || 0)), 0);
+      const pending = db.business.orders.filter(o => o.status !== 'delivered' && o.status !== 'settled').length;
+
+      c.innerHTML = `
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">📦 ${t('todayOrders')}</div>
+            <div class="stat-val indigo">${fmtNum(todayOrders)}</div>
+          </div>
+          <div class="stat-card amber">
+            <div class="stat-label">⏳ ${t('pendingDeliveries')}</div>
+            <div class="stat-val amber">${fmtNum(pending)}</div>
+          </div>
+          <div class="stat-card emerald">
+            <div class="stat-label">💰 ${t('totalReceivables')}</div>
+            <div class="stat-val emerald">${fmtNum(orderReceivables)} <span class="xs">${t('currency')}</span></div>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-title">
+            <span>${t('tabOrders')}</span>
+            <button class="btn btn-primary btn-sm" onclick="openOrderModal()">+ ${t('addOrder')}</button>
+          </div>
+          ${db.business.orders.length === 0
+            ? `<div class="empty-state">${t('empty')}</div>`
+            : db.business.orders.slice(0, 6).map(o => renderOrderCard(o, db)).join('')
           }
-          EOF
+        </div>
+      `;
+    }
 
-      - name: Accept SDK licenses & Build Debug APK
-        env:
-          ANDROID_HOME: /usr/local/lib/android/sdk
-        run: |
-          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
-          echo "sdk.dir=$ANDROID_HOME" > local.properties
-          gradle assembleDebug --no-daemon
+    function renderCustomers(c, db) {
+      c.innerHTML = `
+        <div class="glass-card">
+          <div class="card-title">
+            <span>${t('tabCustomers')} (${fmtNum(db.business.customers.length)})</span>
+            <button class="btn btn-primary btn-sm" onclick="openCustomerModal()">+ ${t('addCustomer')}</button>
+          </div>
+          ${db.business.customers.length === 0
+            ? `<div class="empty-state">${t('empty')}</div>`
+            : db.business.customers.map(cu => `
+              <div class="list-item">
+                <div class="between">
+                  <div>
+                    <strong>${esc(cu.name)}</strong>
+                    <span class="badge badge-indigo" style="margin-inline-start:6px;">${esc(cu.job || '')}</span>
+                  </div>
+                  <div class="row" style="gap:5px;">
+                    ${cu.phone ? `<a class="btn btn-emerald btn-sm" href="tel:${esc(cu.phone)}">📞 ${t('call')}</a>` : ''}
+                    <button class="btn btn-primary btn-sm" onclick="openOrderModal('', '${esc(cu.id)}')">${t('newOrder')}</button>
+                    <button class="btn btn-soft btn-sm" onclick="openCustomerModal('${esc(cu.id)}')">${t('edit')}</button>
+                    <button class="btn btn-rose btn-sm" onclick="deleteCustomer('${esc(cu.id)}')">${t('delete')}</button>
+                  </div>
+                </div>
+                <div class="xs" style="margin-top:6px;">
+                  ${cu.phone ? `📱 ${esc(cu.phone)} • ` : ''}${cu.address ? `📍 ${esc(cu.address)}` : ''}
+                </div>
+                ${cu.notes ? `<div class="muted" style="margin-top:4px;font-size:12.5px;">${esc(cu.notes)}</div>` : ''}
+              </div>
+            `).join('')
+          }
+        </div>
+      `;
+    }
 
-      - name: Upload APK artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: reza-karamian-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+    window.openCustomerModal = (id = '') => {
+      const db = loadDB();
+      const cu = db.business.customers.find(x => x.id === id) || { name: '', phone: '', job: db.business.jobs[0] || '', address: '', notes: '' };
+      openModal(`
+        <h3 style="margin:0 0 14px;">${id ? t('edit') : t('addCustomer')}</h3>
+        <div class="field"><label>${t('custName')}</label><input id="mCuName" value="${esc(cu.name)}" /></div>
+        <div class="grid-2">
+          <div class="field"><label>${t('phone')}</label><input id="mCuPhone" type="tel" value="${esc(cu.phone)}" dir="ltr" /></div>
+          <div class="field"><label>${t('bizLine')}</label>
+            <select id="mCuJob">${db.business.jobs.map(j => `<option value="${esc(j)}" ${j === cu.job ? 'selected' : ''}>${esc(j)}</option>`).join('')}</select>
+          </div>
+        </div>
+        <div class="field"><label>${t('address')}</label><input id="mCuAddr" value="${esc(cu.address)}" /></div>
+        <div class="field"><label>${t('notes')}</label><textarea id="mCuNotes">${esc(cu.notes)}</textarea></div>
+        <div class="row" style="justify-content:flex-end;">
+          <button class="btn btn-soft" onclick="closeModal()">${t('cancel')}</button>
+          <button class="btn btn-primary" onclick="saveCustomer('${esc(id)}')">${t('save')}</button>
+        </div>
+      `);
+    };
+
+    window.saveCustomer = (id) => {
+      const db = loadDB();
+      const obj = {
+        id: id || uid(),
+        name: document.getElementById('mCuName').value.trim(),
+        phone: document.getElementById('mCuPhone').value.trim(),
+        job: document.getElementById('mCuJob').value,
+        address: document.getElementById('mCuAddr').value.trim(),
+        notes: document.getElementById('mCuNotes').value.trim()
+      };
+      if (!obj.name) return;
+      if (id) {
+        const idx = db.business.customers.findIndex(x => x.id === id);
+        if (idx >= 0) db.business.customers[idx] = obj;
+      } else db.business.customers.unshift(obj);
+      saveDB(db); closeModal(); renderMain(); showToast(t('save'));
+    };
+
+    window.deleteCustomer = (id) => {
+      const db = loadDB();
+      db.business.customers = db.business.customers.filter(x => x.id !== id);
+      saveDB(db); renderMain();
+    };
+
+    function renderOrderCard(o, db) {
+      const cu = db.business.customers.find(x => x.id === o.customerId);
+      const rem = Math.max(0, Number(o.total || 0) - Number(o.paid || 0));
+      const stMap = {
+        registered: { cls: 'badge-amber', lbl: t('stRegistered') },
+        delivered: { cls: 'badge-sky', lbl: t('stDelivered') },
+        settled: { cls: 'badge-emerald', lbl: t('stSettled') }
+      };
+      const st = stMap[o.status] || stMap.registered;
+      return `
+        <div class="list-item">
+          <div class="between">
+            <div>
+              <strong>${esc(o.item)}</strong>
+              <span class="xs">(${fmtNum(o.qty)} ${esc(o.unit)})</span>
+              <span class="badge ${st.cls}" style="margin-inline-start:6px;">${st.lbl}</span>
+            </div>
+            <div class="row" style="gap:4px;">
+              <button class="btn btn-soft btn-sm" onclick="openOrderModal('${esc(o.id)}')">${t('edit')}</button>
+              <button class="btn btn-rose btn-sm" onclick="deleteOrder('${esc(o.id)}')">${t('delete')}</button>
+            </div>
+          </div>
+          <div class="xs" style="margin-top:6px;">${cu ? `👤 ${esc(cu.name)} • ` : ''}${esc(o.job || '')} • ${esc(o.date || '')}</div>
+          <div class="row" style="margin-top:8px;justify-content:space-between;font-size:12.5px;">
+            <span>${t('totalPrice')}: <strong>${fmtNum(o.total)}</strong></span>
+            <span>${t('paidAmount')}: <strong style="color:var(--emerald);">${fmtNum(o.paid)}</strong></span>
+            <span style="color:${rem > 0 ? 'var(--rose)' : 'var(--emerald)'};">${t('remaining')}: <strong>${fmtNum(rem)}</strong></span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderOrders(c, db) {
+      c.innerHTML = `
+        <div class="glass-card">
+          <div class="card-title">
+            <span>${t('tabOrders')} (${fmtNum(db.business.orders.length)})</span>
+            <button class="btn btn-primary btn-sm" onclick="openOrderModal()">+ ${t('addOrder')}</button>
+          </div>
+          ${db.business.orders.length === 0
+            ? `<div class="empty-state">${t('empty')}</div>`
+            : db.business.orders.map(o => renderOrderCard(o, db)).join('')
+          }
+        </div>
+      `;
+    }
+
+    window.openOrderModal = (id = '', presetCustomerId = '') => {
+      const db = loadDB();
+      const o = db.business.orders.find(x => x.id === id) || {
+        customerId: presetCustomerId || (db.business.customers[0]?.id || ''),
+        job: db.business.jobs[0] || '',
+        item: '', qty: 1, unit: db.business.units[0] || 'کیلو',
+        total: '', paid: 0, status: 'registered', date: todayISO()
+      };
+      openModal(`
+        <h3 style="margin:0 0 14px;">${id ? t('edit') : t('addOrder')}</h3>
+        <div class="grid-2">
+          <div class="field"><label>${t('custName')}</label>
+            <select id="mOrdCust"><option value="">---</option>${db.business.customers.map(cu => `<option value="${esc(cu.id)}" ${cu.id === o.customerId ? 'selected' : ''}>${esc(cu.name)}</option>`).join('')}</select>
+          </div>
+          <div class="field"><label>${t('bizLine')}</label>
+            <select id="mOrdJob">${db.business.jobs.map(j => `<option value="${esc(j)}" ${j === o.job ? 'selected' : ''}>${esc(j)}</option>`).join('')}</select>
+          </div>
+        </div>
+        <div class="field"><label>${t('item')}</label><input id="mOrdItem" value="${esc(o.item)}" placeholder="مثال: زغال لیمو" /></div>
+        <div class="grid-2">
+          <div class="field"><label>${t('qty')}</label><input id="mOrdQty" type="number" step="any" value="${esc(o.qty)}" /></div>
+          <div class="field"><label>${t('unit')}</label>
+            <select id="mOrdUnit">${db.business.units.map(u => `<option value="${esc(u)}" ${u === o.unit ? 'selected' : ''}>${esc(u)}</option>`).join('')}</select>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>${t('totalPrice')}</label><input id="mOrdTotal" type="number" value="${esc(o.total)}" /></div>
+          <div class="field"><label>${t('paidAmount')}</label><input id="mOrdPaid" type="number" value="${esc(o.paid)}" /></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>${t('status')}</label>
+            <select id="mOrdStatus">
+              <option value="registered" ${o.status === 'registered' ? 'selected' : ''}>${t('stRegistered')}</option>
+              <option value="delivered" ${o.status === 'delivered' ? 'selected' : ''}>${t('stDelivered')}</option>
+              <option value="settled" ${o.status === 'settled' ? 'selected' : ''}>${t('stSettled')}</option>
+            </select>
+          </div>
+          <div class="field"><label>${t('date')}</label><input id="mOrdDate" type="date" value="${esc(o.date)}" dir="ltr" /></div>
+        </div>
+        <div class="row" style="justify-content:flex-end;">
+          <button class="btn btn-soft" onclick="closeModal()">${t('cancel')}</button>
+          <button class="btn btn-primary" onclick="saveOrder('${esc(id)}')">${t('save')}</button>
+        </div>
+      `);
+    };
+
+    window.saveOrder = (id) => {
+      const db = loadDB();
+      const total = Number(document.getElementById('mOrdTotal').value || 0);
+      const paid = Number(document.getElementById('mOrdPaid').value || 0);
+      let status = document.getElementById('mOrdStatus').value;
+      if (total > 0 && paid >= total) status = 'settled';
+      const obj = {
+        id: id || uid(),
+        customerId: document.getElementById('mOrdCust').value,
+        job: document.getElementById('mOrdJob').value,
+        item: document.getElementById('mOrdItem').value.trim(),
+        qty: Number(document.getElementById('mOrdQty').value || 1),
+        unit: document.getElementById('mOrdUnit').value,
+        total, paid, status,
+        date: document.getElementById('mOrdDate').value || todayISO()
+      };
+      if (!obj.item) return;
+      if (id) {
+        const idx = db.business.orders.findIndex(x => x.id === id);
+        if (idx >= 0) db.business.orders[idx] = obj;
+      } else db.business.orders.unshift(obj);
+      saveDB(db); closeModal(); renderMain(); showToast(t('save'));
+    };
+
+    window.deleteOrder = (id) => {
+      const db = loadDB();
+      db.business.orders = db.business.orders.filter(x => x.id !== id);
+      saveDB(db); renderMain();
+    };
+
+    // ---------- DEBTS (isolated by scope) ----------
+    function renderDebts(c, db, scope) {
+      const list = db[scope].debts;
+      c.innerHTML = `
+        <div class="glass-card">
+          <div class="card-title">
+            <span>${scope === 'business' ? t('tabBizDebts') : t('tabPersDebts')} (${fmtNum(list.length)})</span>
+            <button class="btn btn-primary btn-sm" onclick="openDebtModal('${scope}')">+ ${t('add')}</button>
+          </div>
+          ${list.length === 0
+            ? `<div class="empty-state">${t('empty')}</div>`
+            : list.map(d => {
+              const rem = Math.max(0, Number(d.amount || 0) - Number(d.paid || 0));
+              return `
+                <div class="list-item">
+                  <div class="between">
+                    <div>
+                      <strong>${esc(d.person)}</strong>
+                      <span class="badge ${d.type === 'credit' ? 'badge-emerald' : 'badge-rose'}" style="margin-inline-start:6px;">
+                        ${d.type === 'credit' ? t('credit') : t('debt')}
+                      </span>
+                    </div>
+                    <div class="row" style="gap:4px;">
+                      <button class="btn btn-soft btn-sm" onclick="openDebtModal('${scope}', '${esc(d.id)}')">${t('edit')}</button>
+                      <button class="btn btn-rose btn-sm" onclick="deleteDebt('${scope}', '${esc(d.id)}')">${t('delete')}</button>
+                    </div>
+                  </div>
+                  <div class="row" style="justify-content:space-between;margin-top:8px;font-size:12.5px;">
+                    <span>${t('amount')}: <strong>${fmtNum(d.amount)}</strong></span>
+                    <span>${t('paidAmount')}: <strong>${fmtNum(d.paid)}</strong></span>
+                    <span style="color:${rem > 0 ? 'var(--rose)' : 'var(--emerald)'};">${t('remaining')}: <strong>${fmtNum(rem)}</strong></span>
+                  </div>
+                  <div class="xs" style="margin-top:6px;">
+                    ${d.date ? `📅 ${esc(d.date)} • ` : ''}${d.reason ? esc(d.reason) : ''}
+                    ${d.trackingNo ? ` • 🧾 ${esc(d.trackingNo)}` : ''}
+                  </div>
+                </div>
+              `;
+            }).join('')
+          }
+        </div>
+      `;
+    }
+
+    window.openDebtModal = (scope, id = '') => {
+      const db = loadDB();
+      const d = db[scope].debts.find(x => x.id === id) || { person: '', type: 'credit', amount: '', paid: 0, date: todayISO(), reason: '', trackingNo: '' };
+      openModal(`
+        <h3 style="margin:0 0 14px;">${id ? t('edit') : t('add')}</h3>
+        <div class="grid-2">
+          <div class="field"><label>${t('person')}</label><input id="mDebtPerson" value="${esc(d.person)}" /></div>
+          <div class="field"><label>${t('type')}</label>
+            <select id="mDebtType">
+              <option value="credit" ${d.type === 'credit' ? 'selected' : ''}>${t('credit')}</option>
+              <option value="debt" ${d.type === 'debt' ? 'selected' : ''}>${t('debt')}</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>${t('amount')}</label><input id="mDebtAmount" type="number" value="${esc(d.amount)}" /></div>
+          <div class="field"><label>${t('paidAmount')}</label><input id="mDebtPaid" type="number" value="${esc(d.paid)}" /></div>
+        </div>
+        <div class="grid-2"
+...
