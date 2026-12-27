@@ -26,8 +26,10 @@ jobs:
 
           if [ -f reza-karamian.html ]; then
             cp reza-karamian.html app/src/main/assets/reza-karamian.html
+          elif [ -f index.html ]; then
+            cp index.html app/src/main/assets/reza-karamian.html
           else
-            echo "<h1>Reza Karamian</h1><p>Put reza-karamian.html in repo root.</p>" > app/src/main/assets/reza-karamian.html
+            echo "<h1>Missing HTML</h1>" > app/src/main/assets/reza-karamian.html
           fi
 
           cat << 'EOF' > settings.gradle
@@ -77,7 +79,8 @@ jobs:
             <application
               android:label="@string/app_name"
               android:allowBackup="true"
-              android:supportsRtl="true">
+              android:supportsRtl="true"
+              android:usesCleartextTraffic="true">
               <activity
                 android:name=".MainActivity"
                 android:exported="true"
@@ -96,6 +99,7 @@ jobs:
 
           import android.app.Activity;
           import android.os.Bundle;
+          import android.webkit.WebChromeClient;
           import android.webkit.WebSettings;
           import android.webkit.WebView;
           import android.webkit.WebViewClient;
@@ -108,8 +112,17 @@ jobs:
               WebSettings s = webView.getSettings();
               s.setJavaScriptEnabled(true);
               s.setDomStorageEnabled(true);
+              s.setDatabaseEnabled(true);
               s.setAllowFileAccess(true);
-              webView.setWebViewClient(new WebViewClient());
+              s.setAllowContentAccess(true);
+              s.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
+              webView.setWebChromeClient(new WebChromeClient());
+              webView.setWebViewClient(new WebViewClient() {
+                @Override
+                public void onReceivedError(WebView view, int errorCode, String description, String failingUrl) {
+                  view.loadData("<h3>خطای بارگذاری</h3><p>" + description + "</p>", "text/html; charset=utf-8", "UTF-8");
+                }
+              });
               webView.loadUrl("file:///android_asset/reza-karamian.html");
               setContentView(webView);
             }
