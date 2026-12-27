@@ -1,1459 +1,1306 @@
-```html
 <!doctype html>
-<html lang="fa" dir="rtl" data-theme="dark">
+<html lang="fa" dir="rtl">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0b0f19" />
-  <title>Reza Karamian</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>مدیریت جامع</title>
   <style>
     :root {
-      /* Light Theme */
+      --bg: #0b1120;
+      --bg2: #111a2e;
+      --card: rgba(255,255,255,0.06);
+      --card-solid: #162038;
+      --border: rgba(255,255,255,0.12);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --warn: #f59e0b;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(0,0,0,0.28);
+    }
+    body.light {
       --bg: #f1f5f9;
-      --bg-mesh-1: rgba(79, 70, 229, 0.14);
-      --bg-mesh-2: rgba(124, 58, 237, 0.12);
-      --bg-mesh-3: rgba(16, 185, 129, 0.10);
-      --surface: rgba(255, 255, 255, 0.86);
-      --surface-solid: #ffffff;
-      --surface-alt: #f8fafc;
+      --bg2: #e2e8f0;
+      --card: rgba(255,255,255,0.85);
+      --card-solid: #ffffff;
+      --border: rgba(15,23,42,0.12);
       --text: #0f172a;
-      --text-muted: #64748b;
-      --border: rgba(15, 23, 42, 0.08);
-      --border-strong: rgba(79, 70, 229, 0.25);
-
-      --indigo: #4f46e5;
-      --violet: #7c3aed;
-      --grad-primary: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
-      --grad-biz: linear-gradient(135deg, #4f46e5 0%, #10b981 100%);
-      --grad-pers: linear-gradient(135deg, #7c3aed 0%, #0ea5e9 100%);
-
-      --emerald: #10b981;
-      --emerald-bg: rgba(16, 185, 129, 0.12);
-      --amber: #f59e0b;
-      --amber-bg: rgba(245, 158, 11, 0.14);
-      --rose: #f43f5e;
-      --rose-bg: rgba(244, 63, 94, 0.12);
-      --sky: #0ea5e9;
-      --sky-bg: rgba(14, 165, 233, 0.12);
-
-      --radius: 20px;
-      --radius-md: 14px;
-      --radius-sm: 10px;
-      --shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.12), 0 1px 3px rgba(15, 23, 42, 0.05);
-      --glow: 0 8px 24px -6px rgba(79, 70, 229, 0.45);
-      --nav-height: 70px;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-dark: #0369a1;
+      --shadow: 0 10px 25px rgba(15,23,42,0.08);
     }
-
-    [data-theme="dark"] {
-      --bg: #0b0f19;
-      --bg-mesh-1: rgba(79, 70, 229, 0.26);
-      --bg-mesh-2: rgba(124, 58, 237, 0.22);
-      --bg-mesh-3: rgba(16, 185, 129, 0.14);
-      --surface: rgba(19, 27, 46, 0.78);
-      --surface-solid: #131b2e;
-      --surface-alt: rgba(30, 41, 66, 0.65);
-      --text: #f8fafc;
-      --text-muted: #94a3b8;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(124, 58, 237, 0.42);
-      --shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-    }
-
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
-    body {
-      margin: 0;
-      font-family: "Vazirmatn", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(at 10% 10%, var(--bg-mesh-1) 0px, transparent 50%),
-        radial-gradient(at 90% 15%, var(--bg-mesh-2) 0px, transparent 50%),
-        radial-gradient(at 50% 95%, var(--bg-mesh-3) 0px, transparent 55%);
-      background-attachment: fixed;
+    html, body {
+      margin: 0; padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: linear-gradient(135deg, var(--bg), var(--bg2));
       color: var(--text);
-      line-height: 1.55;
       min-height: 100vh;
-      font-variant-numeric: tabular-nums;
-      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
     }
-
     .hidden { display: none !important; }
-
-    @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes floatMesh {
-      0%, 100% { transform: scale(1) translate(0, 0); }
-      50% { transform: scale(1.06) translate(12px, -10px); }
-    }
-
-    .anim-in { animation: fadeSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-
-    /* Auth Screen */
-    .auth-shell {
-      position: relative;
-      max-width: 450px;
-      margin: 0 auto;
-      padding: 28px 16px 40px;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .glass-card {
-      background: var(--surface);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow);
-      transition: transform 0.18s ease, border-color 0.18s ease;
-    }
-
-    /* Sticky Top Header */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: var(--surface);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
-    }
-    .topbar-inner {
-      max-width: 780px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .shell {
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 16px 14px calc(var(--nav-height) + 36px);
-    }
-
-    /* Brand */
-    .brand { display: flex; align-items: center; gap: 11px; }
-    .brand-logo {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: var(--grad-primary);
-      color: #fff;
-      font-weight: 800;
+    button, input, select, textarea {
+      font-family: inherit;
       font-size: 14px;
-      display: grid;
-      place-items: center;
-      letter-spacing: -0.5px;
-      box-shadow: var(--glow);
-      flex-shrink: 0;
-    }
-    .brand-title { font-weight: 800; font-size: 15.5px; line-height: 1.2; }
-    .brand-sub { font-size: 11.5px; color: var(--text-muted); font-weight: 500; }
-
-    /* Workspace Selector Cards */
-    .ws-picker {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin: 16px 0;
-    }
-    .ws-opt {
-      position: relative;
-      padding: 16px 12px;
-      border-radius: 16px;
-      border: 1.5px solid var(--border);
-      background: var(--surface-alt);
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-      overflow: hidden;
-    }
-    .ws-opt:hover { transform: translateY(-2px); }
-    .ws-opt.active[data-ws="business"] {
-      border-color: var(--emerald);
-      background: linear-gradient(145deg, rgba(79,70,229,0.16), rgba(16,185,129,0.14));
-      box-shadow: 0 8px 20px -8px rgba(16, 185, 129, 0.45);
-    }
-    .ws-opt.active[data-ws="personal"] {
-      border-color: var(--sky);
-      background: linear-gradient(145deg, rgba(124,58,237,0.16), rgba(14,165,233,0.14));
-      box-shadow: 0 8px 20px -8px rgba(124, 58, 237, 0.45);
-    }
-    .ws-icon-box {
-      width: 44px;
-      height: 44px;
-      margin: 0 auto 8px;
-      border-radius: 13px;
-      display: grid;
-      place-items: center;
-      font-size: 20px;
-      color: #fff;
-    }
-    .ws-opt[data-ws="business"] .ws-icon-box { background: var(--grad-biz); }
-    .ws-opt[data-ws="personal"] .ws-icon-box { background: var(--grad-pers); }
-    .ws-name { font-weight: 800; font-size: 14px; }
-
-    /* KPI Stat Cards */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    @media (max-width: 520px) {
-      .stats-grid { grid-template-columns: 1fr 1fr; }
-      .stats-grid .stat-card:last-child { grid-column: span 2; }
-    }
-    .stat-card {
-      position: relative;
-      background: var(--surface);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 15px;
-      box-shadow: var(--shadow);
-      overflow: hidden;
-    }
-    .stat-card::after {
-      content: "";
-      position: absolute;
-      inset: auto -20px -20px auto;
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      opacity: 0.14;
-      background: var(--indigo);
-      pointer-events: none;
-    }
-    .stat-card.emerald::after { background: var(--emerald); }
-    .stat-card.amber::after { background: var(--amber); }
-    .stat-card.rose::after { background: var(--rose); }
-    .stat-label { font-size: 11.5px; color: var(--text-muted); font-weight: 600; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
-    .stat-val { font-size: 20px; font-weight: 800; letter-spacing: -0.3px; }
-    .stat-val.emerald { color: var(--emerald); }
-    .stat-val.amber { color: var(--amber); }
-    .stat-val.rose { color: var(--rose); }
-    .stat-val.indigo { color: #818cf8; }
-    [data-theme="light"] .stat-val.indigo { color: var(--indigo); }
-
-    /* Section Titles */
-    .card-title {
-      font-size: 16px;
-      font-weight: 800;
-      margin: 0 0 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .muted { color: var(--text-muted); font-size: 13px; }
-    .xs { font-size: 11.5px; color: var(--text-muted); }
-
-    /* Forms */
-    .field { margin-bottom: 12px; }
-    .field label {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 5px;
+      color: var(--text);
     }
     input, select, textarea {
       width: 100%;
-      font: inherit;
-      font-size: 14px;
-      padding: 11px 13px;
-      border-radius: var(--radius-md);
+      padding: 11px 12px;
+      border-radius: 12px;
       border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text);
+      background: rgba(15,23,42,0.35);
       outline: none;
-      transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+    }
+    body.light input, body.light select, body.light textarea {
+      background: #f8fafc;
     }
     input:focus, select:focus, textarea:focus {
-      border-color: var(--indigo);
-      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.22);
+      border-color: var(--accent);
     }
-    textarea { resize: vertical; min-height: 76px; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    @media (max-width: 480px) { .grid-2 { grid-template-columns: 1fr; } }
-
-    /* Buttons */
-    .btn {
-      font: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 10px 15px;
-      border-radius: var(--radius-md);
-      border: 1px solid transparent;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: transform 0.12s, box-shadow 0.15s, background 0.15s;
-      text-decoration: none;
-    }
-    .btn:active { transform: scale(0.96); }
-    .btn-primary {
-      background: var(--grad-primary);
-      color: #fff;
-      box-shadow: var(--glow);
-    }
-    .btn-primary:hover { filter: brightness(1.07); }
-    .btn-soft {
-      background: var(--surface-alt);
-      color: var(--text);
-      border-color: var(--border);
-    }
-    .btn-soft:hover { border-color: var(--border-strong); }
-    .btn-emerald { background: var(--emerald-bg); color: var(--emerald); border-color: rgba(16,185,129,0.28); }
-    .btn-rose { background: var(--rose-bg); color: var(--rose); border-color: rgba(244,63,94,0.28); }
-    .btn-amber { background: var(--amber-bg); color: var(--amber); border-color: rgba(245,158,11,0.28); }
-    .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 10px; }
-    .btn-block { width: 100%; padding: 12px 16px; font-size: 14px; }
-
-    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .between { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-
-    /* Badges */
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-    }
-    .badge-indigo { background: rgba(79,70,229,0.16); color: #818cf8; }
-    [data-theme="light"] .badge-indigo { color: var(--indigo); }
-    .badge-emerald { background: var(--emerald-bg); color: var(--emerald); }
-    .badge-amber { background: var(--amber-bg); color: var(--amber); }
-    .badge-rose { background: var(--rose-bg); color: var(--rose); }
-    .badge-sky { background: var(--sky-bg); color: var(--sky); }
-
-    /* List Items */
-    .list-item {
-      padding: 14px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      margin-bottom: 10px;
-      transition: border-color 0.15s, transform 0.15s;
-    }
-    .list-item:hover { border-color: var(--border-strong); }
-    .list-item:last-child { margin-bottom: 0; }
-    .empty-state {
-      text-align: center;
-      padding: 30px 16px;
-      color: var(--text-muted);
-      font-size: 13.5px;
-    }
-
-    /* Floating Bottom Navigation */
-    .bottom-nav {
-      position: fixed;
-      bottom: 12px;
-      left: 12px;
-      right: 12px;
-      z-index: 40;
-      display: flex;
-      justify-content: center;
-      pointer-events: none;
-    }
-    .bottom-nav-inner {
-      pointer-events: auto;
-      width: 100%;
-      max-width: 740px;
-      height: 62px;
-      background: var(--surface);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.35);
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      padding: 6px;
-    }
-    .nav-btn {
-      flex: 1;
-      height: 100%;
-      background: transparent;
+    button {
       border: none;
-      color: var(--text-muted);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      font-size: 10.5px;
-      font-weight: 700;
+      border-radius: 12px;
+      padding: 10px 14px;
       cursor: pointer;
-      border-radius: 15px;
-      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .nav-btn svg { width: 20px; height: 20px; }
-    .nav-btn.active {
+      font-weight: 600;
+      background: var(--accent);
       color: #fff;
-      background: var(--grad-primary);
-      box-shadow: 0 6px 14px -4px rgba(79, 70, 229, 0.5);
+      transition: transform .1s, opacity .15s;
     }
-
-    /* Progress & Installments */
-    .progress-wrap {
-      width: 100%;
-      height: 8px;
-      background: var(--border);
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 8px 0;
-    }
-    .progress-bar {
-      height: 100%;
-      background: var(--grad-biz);
-      border-radius: 999px;
-      transition: width 0.3s ease;
-    }
-    .installments-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
-      gap: 6px;
-      margin-top: 10px;
-    }
-    .inst-chip {
-      padding: 7px 6px;
-      border-radius: 10px;
+    button:active { transform: scale(0.97); }
+    button.secondary {
+      background: var(--card);
+      color: var(--text);
       border: 1px solid var(--border);
-      background: var(--surface-solid);
-      color: var(--text-muted);
-      font-size: 11.5px;
-      font-weight: 700;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.15s;
     }
-    .inst-chip.paid {
-      background: var(--emerald-bg);
-      border-color: var(--emerald);
-      color: var(--emerald);
-    }
+    button.danger { background: var(--danger); }
+    button.success { background: var(--success); }
+    button.warn { background: var(--warn); color: #111; }
+    button.sm { padding: 6px 10px; font-size: 12px; border-radius: 9px; }
 
-    /* Recovery Code Box */
-    .recovery-code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 17px;
-      font-weight: 800;
-      letter-spacing: 2px;
-      text-align: center;
-      padding: 13px;
-      background: var(--amber-bg);
-      color: var(--amber);
-      border: 1.5px dashed var(--amber);
-      border-radius: 14px;
-      direction: ltr;
-      margin: 10px 0;
-      user-select: all;
+    /* Auth Screen */
+    .auth-wrap {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px;
     }
+    .auth-card {
+      width: 100%; max-width: 400px;
+      background: var(--card);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 26px 22px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .brand-dot {
+      width: 56px; height: 56px; border-radius: 18px;
+      background: linear-gradient(135deg, var(--accent), #6366f1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; font-weight: 800; color: #fff;
+      margin: 0 auto 12px;
+    }
+    .auth-card h1 { margin: 0 0 6px; font-size: 22px; }
+    .auth-card p { margin: 0 0 18px; color: var(--muted); font-size: 13px; }
+    .pin-row { display: flex; flex-direction: column; gap: 10px; text-align: start; }
+    .err { color: var(--danger); font-size: 12px; min-height: 18px; margin-top: 6px; }
+
+    /* App Shell */
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: var(--card-solid);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      flex-wrap: wrap;
+    }
+    .header-title { font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .ws-switch {
+      display: flex; gap: 6px; background: var(--bg); padding: 4px; border-radius: 12px; border: 1px solid var(--border);
+    }
+    .ws-switch button {
+      background: transparent; color: var(--muted); padding: 6px 12px; font-size: 12px; border-radius: 9px;
+    }
+    .ws-switch button.active { background: var(--accent); color: #fff; }
+    .header-actions { display: flex; gap: 6px; align-items: center; }
+
+    main { max-width: 1100px; margin: 0 auto; padding: 14px; padding-bottom: 90px; }
+
+    .tabs {
+      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      white-space: nowrap; flex: 0 0 auto;
+      background: var(--card); color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 14px; border-radius: 12px; font-size: 13px;
+    }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px;
+    }
+    .kpi {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 14px; min-width: 0; overflow-wrap: anywhere;
+    }
+    .kpi .label { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .kpi .val { font-size: 18px; font-weight: 800; }
+
+    .panel {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 14px; margin-bottom: 14px; min-width: 0; overflow: hidden;
+    }
+    .panel-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .panel-head h2 { margin: 0; font-size: 15px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .field label { font-size: 12px; color: var(--muted); }
+
+    .chip-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 10px; border-radius: 999px; font-size: 12px;
+      background: var(--bg); border: 1px solid var(--border); cursor: pointer;
+    }
+    .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .chip .del-x { color: #fca5a5; font-weight: 800; cursor: pointer; padding: 0 2px; }
+
+    .list-item {
+      background: rgba(15,23,42,0.28);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    body.light .list-item { background: #f8fafc; }
+    .item-top {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .item-title { font-weight: 700; font-size: 14px; }
+    .badge {
+      display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      background: rgba(56,189,248,0.18); color: var(--accent);
+    }
+    .badge.ok { background: rgba(34,197,94,0.18); color: var(--success); }
+    .badge.warn { background: rgba(245,158,11,0.18); color: var(--warn); }
+    .badge.bad { background: rgba(239,68,68,0.18); color: var(--danger); }
+    .meta { font-size: 12px; color: var(--muted); margin-top: 6px; line-height: 1.7; }
+    .item-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+
+    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; min-width: 520px; font-size: 13px; }
+    th, td {
+      padding: 9px 10px; border-bottom: 1px solid var(--border);
+      text-align: start; vertical-align: top; overflow-wrap: anywhere;
+    }
+    th { color: var(--muted); font-weight: 600; font-size: 12px; }
 
     /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.65);
-      backdrop-filter: blur(5px);
-      z-index: 60;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 50;
+      background: rgba(0,0,0,0.65);
+      display: flex; align-items: center; justify-content: center; padding: 14px;
     }
-    .modal-card {
-      width: 100%;
-      max-width: 520px;
-      max-height: 88vh;
-      overflow-y: auto;
-      background: var(--surface-solid);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 22px;
-      box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.5);
-      animation: fadeSlideUp 0.22s ease;
+    .modal {
+      width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto;
+      background: var(--card-solid); border: 1px solid var(--border);
+      border-radius: 20px; padding: 18px; box-shadow: var(--shadow);
     }
+    .modal h3 { margin: 0 0 12px; font-size: 16px; }
+    .modal-foot { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; flex-wrap: wrap; }
 
-    /* Toast */
     .toast {
-      position: fixed;
-      top: 76px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-8px);
-      background: var(--grad-primary);
-      color: #fff;
-      padding: 10px 20px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      box-shadow: var(--glow);
-      z-index: 100;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s, transform 0.2s;
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #fff; border: 1px solid var(--accent);
+      padding: 10px 18px; border-radius: 999px; font-size: 13px; z-index: 100;
+      box-shadow: var(--shadow);
     }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-    /* Tags */
-    .tag-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-    .tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 11px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 700;
-    }
-    .tag button {
-      border: none;
-      background: transparent;
-      color: var(--rose);
-      cursor: pointer;
-      font-weight: 800;
-      padding: 0;
-      line-height: 1;
-      font-size: 14px;
-    }
+    .empty { text-align: center; color: var(--muted); padding: 20px 10px; font-size: 13px; }
+    .pos { color: var(--success); }
+    .neg { color: var(--danger); }
   </style>
 </head>
 <body>
 
-  <div id="toast" class="toast"></div>
+<!-- AUTH -->
+<div id="authScreen" class="auth-wrap">
+  <div class="auth-card">
+    <div class="brand-dot" id="brandDot">م</div>
+    <h1 id="authBrandName">مدیریت جامع</h1>
+    <p id="authSub">رمز عبور را وارد کنید</p>
 
-  <!-- AUTH / WORKSPACE SELECTOR SCREEN -->
-  <div id="authScreen" class="auth-shell">
-    <div class="glass-card anim-in">
-      <div class="between" style="margin-bottom: 16px;">
-        <div class="brand">
-          <div class="brand-logo">RK</div>
-          <div>
-            <div class="brand-title">Reza Karamian</div>
-            <div class="brand-sub" data-i18n="appSubtitle">مدیریت آفلاین و امن</div>
-          </div>
-        </div>
-        <div class="row" style="gap:6px;">
-          <button id="authThemeBtn" class="btn btn-soft btn-sm" type="button" title="Theme">🌗</button>
-          <button id="authLangBtn" class="btn btn-soft btn-sm" type="button">EN / فا</button>
-        </div>
-      </div>
+    <div id="setupBox" class="pin-row hidden">
+      <div class="field"><label>رمز ورود جدید (حداقل ۴ کاراکتر)</label><input id="newPin" type="password" inputmode="numeric" placeholder="مثلاً 1234" /></div>
+      <div class="field"><label>تکرار رمز</label><input id="newPin2" type="password" inputmode="numeric" placeholder="تکرار رمز" /></div>
+      <button id="btnSetupPin">ساخت رمز و ورود</button>
+    </div>
 
-      <h2 id="authHeading" style="margin:0 0 4px;font-size:20px;font-weight:800;">ورود به برنامه</h2>
-      <p id="authDesc" class="muted" style="margin:0 0 12px;"></p>
+    <div id="loginBox" class="pin-row hidden">
+      <div class="field"><label>رمز عبور</label><input id="loginPin" type="password" inputmode="numeric" placeholder="رمز خود را بزنید" /></div>
+      <button id="btnLogin">ورود</button>
+      <button class="secondary sm" id="btnShowRecover">فراموشی رمز؟ بازیابی با کد ۱۲ کاراکتری</button>
+    </div>
 
-      <div class="ws-picker">
-        <div class="ws-opt active" data-ws="business">
-          <div class="ws-icon-box">💼</div>
-          <div class="ws-name" data-i18n="wsBusiness">کسب‌وکار</div>
-          <div class="xs" data-i18n="wsBusinessSub">مشتری، سفارش، حساب</div>
-        </div>
-        <div class="ws-opt" data-ws="personal">
-          <div class="ws-icon-box">🔒</div>
-          <div class="ws-name" data-i18n="wsPersonal">شخصی</div>
-          <div class="xs" data-i18n="wsPersonalSub">رمزها، وام، دوستان</div>
-        </div>
-      </div>
+    <div id="recoverBox" class="pin-row hidden">
+      <div class="field"><label>کد بازیابی ۱۲ کاراکتری</label><input id="recCodeInput" placeholder="مثلاً ABCD-1234-EFGH" /></div>
+      <div class="field"><label>رمز جدید</label><input id="recNewPin" type="password" inputmode="numeric" /></div>
+      <button id="btnRecover">بازنشانی رمز</button>
+      <button class="secondary sm" id="btnBackLogin">بازگشت</button>
+    </div>
 
-      <div class="field">
-        <label for="pinInput" data-i18n="pinLabel">رمز عبور / PIN</label>
-        <input id="pinInput" type="password" inputmode="text" placeholder="••••" autocomplete="off" style="text-align:center;letter-spacing:4px;font-size:16px;" />
-      </div>
-
-      <button id="authSubmitBtn" class="btn btn-primary btn-block" type="button">ورود</button>
-
-      <div class="between" style="margin-top: 14px;">
-        <button id="toggleRecoveryBtn" class="btn btn-soft btn-sm" type="button" data-i18n="forgotPin">فراموشی رمز؟</button>
-        <span class="xs" id="bioNoteTrigger" style="cursor:pointer;text-decoration:underline;" data-i18n="bioNoteLink">اثر انگشت؟</span>
-      </div>
-
-      <div id="bioNoteBox" class="hidden" style="margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--sky-bg);font-size:12px;color:var(--sky);">
-        <span data-i18n="bioNoteText">توجه: اثر انگشت وب (WebAuthn) در مرورگر فقط روی HTTPS فعال می‌شود. در حالت فایل آفلاین، ورود اصلی با PIN امن انجام می‌شود.</span>
-      </div>
-
-      <div id="recoveryBox" class="hidden" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border);">
-        <p class="xs" style="margin:0 0 8px;" data-i18n="recoveryDesc">کد بازیابی ۱۲ کاراکتری را وارد کنید تا رمز جدید تنظیم شود (داده‌ها هرگز پاک نمی‌شوند).</p>
-        <div class="field">
-          <input id="recoveryInput" type="text" placeholder="XXXX-XXXX-XXXX" dir="ltr" style="text-align:center;text-transform:uppercase;letter-spacing:1.5px;" />
-        </div>
-        <div class="field">
-          <input id="newPinInput" type="password" data-i18n-ph="newPinPh" placeholder="رمز جدید (حداقل ۴ کاراکتر)" />
-        </div>
-        <button id="recoverSubmitBtn" class="btn btn-primary btn-block btn-sm" type="button" data-i18n="resetPinBtn">بازیابی و تغییر رمز</button>
-      </div>
-
-      <p id="authMsg" style="margin:10px 0 0;font-size:13px;font-weight:700;color:var(--rose);min-height:18px;text-align:center;"></p>
-
-      <div id="setupRecoveryModal" class="hidden" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border);">
-        <div style="font-weight:800;font-size:14px;color:var(--amber);" data-i18n="saveRecTitle">کد بازیابی شما (حتماً ذخیره کنید)</div>
-        <div class="xs" data-i18n="saveRecSub">در صورت فراموشی رمز، بدون این کد امکان بازیابی نیست.</div>
-        <div id="setupRecCode" class="recovery-code"></div>
-        <button id="confirmRecSavedBtn" class="btn btn-primary btn-block" type="button" data-i18n="savedAndEnter">یادداشت کردم، ورود</button>
+    <div id="recoveryReveal" class="pin-row hidden" style="margin-top:12px;">
+      <div class="list-item" style="text-align:center;">
+        <div class="meta">کد بازیابی شما (حتماً ذخیره کنید):</div>
+        <div id="revealCodeText" style="font-size:18px;font-weight:800;letter-spacing:1px;margin:8px 0;color:var(--accent);"></div>
+        <button id="btnConfirmRecovery" class="success" style="width:100%;">ذخیره کردم، ورود به برنامه</button>
       </div>
     </div>
-    <p class="xs" style="text-align:center;margin-top:10px;" data-i18n="noAutoWipeNote">با رمز اشتباه داده‌ها پاک نمی‌شوند • ۵ تلاش ناموفق = ۳۰ ثانیه قفل موقت</p>
-  </div>
 
-  <!-- MAIN APP -->
-  <div id="mainApp" class="hidden">
-    <header class="topbar">
-      <div class="topbar-inner">
-        <div class="brand">
-          <div class="brand-logo">RK</div>
-          <div>
-            <div class="brand-title">Reza Karamian</div>
-            <div class="brand-sub" id="activeWsBadge"></div>
+    <div class="err" id="authErr"></div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="appScreen" class="hidden">
+  <header>
+    <div class="header-title">
+      <span id="hdrBrandName">مدیریت جامع</span>
+    </div>
+    <div class="ws-switch">
+      <button id="wsBizBtn" class="active" data-ws="biz">کسب‌وکار</button>
+      <button id="wsPerBtn" data-ws="per">شخصی</button>
+    </div>
+    <div class="header-actions">
+      <button class="secondary sm" id="btnTheme" title="تغییر تم">🌓</button>
+      <button class="secondary sm" id="btnSettings" title="تنظیمات">⚙️</button>
+      <button class="danger sm" id="btnLock" title="قفل">🔒</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- BUSINESS -->
+    <div id="wsBiz">
+      <div class="tabs" id="bizTabs">
+        <button class="tab-btn active" data-tab="bDash">داشبورد و سود/زیان</button>
+        <button class="tab-btn" data-tab="bCustomers">مشتریان</button>
+        <button class="tab-btn" data-tab="bOrders">سفارش‌ها</button>
+        <button class="tab-btn" data-tab="bSuppliers">تأمین‌کننده‌ها و خرید</button>
+        <button class="tab-btn" data-tab="bInventory">انبار</button>
+        <button class="tab-btn" data-tab="bLedger">حساب کاری</button>
+      </div>
+      <div id="bizContent"></div>
+    </div>
+
+    <!-- PERSONAL -->
+    <div id="wsPer" class="hidden">
+      <div class="tabs" id="perTabs">
+        <button class="tab-btn active" data-tab="pLoans">وام و اقساط</button>
+        <button class="tab-btn" data-tab="pDebts">طلب و بدهی آشنایان</button>
+        <button class="tab-btn" data-tab="pVault">رمزها</button>
+      </div>
+      <div id="perContent"></div>
+    </div>
+  </main>
+</div>
+
+<!-- MODAL -->
+<div id="modalBg" class="modal-bg hidden">
+  <div class="modal">
+    <h3 id="modalTitle"></h3>
+    <div id="modalBody"></div>
+    <div class="modal-foot" id="modalFoot"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script>
+(() => {
+  const STORE_KEY = 'rk_pwa_final_v4';
+
+  const defaultData = () => ({
+    settings: {
+      appName: 'مدیریت جامع',
+      theme: 'dark',
+      pinHash: '',
+      recoveryHash: ''
+    },
+    biz: {
+      customerCategories: ['کافه‌ها', 'قهوه‌خانه‌ها', 'دخانیات', 'رستوران‌ها'],
+      customers: [],
+      orders: [],
+      suppliers: [],
+      purchases: [],
+      inventory: [],
+      ledger: []
+    },
+    per: {
+      loans: [],
+      debts: [],
+      vaultCategories: ['بانک و کارت', 'ایمیل و شبکه‌ها', 'سایر'],
+      vault: []
+    }
+  });
+
+  let db = loadDB();
+  let currentWs = 'biz';
+  let bizTab = 'bDash';
+  let perTab = 'pLoans';
+  let custCatFilter = 'ALL';
+  let loanView = 'open';
+  let vaultCatFilter = 'ALL';
+  let plPeriod = 'day';
+
+  function loadDB() {
+    try {
+      const raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return defaultData();
+      const parsed = JSON.parse(raw);
+      const def = defaultData();
+      return {
+        settings: { ...def.settings, ...(parsed.settings || {}) },
+        biz: { ...def.biz, ...(parsed.biz || {}) },
+        per: { ...def.per, ...(parsed.per || {}) }
+      };
+    } catch {
+      return defaultData();
+    }
+  }
+  function saveDB() {
+    localStorage.setItem(STORE_KEY, JSON.stringify(db));
+  }
+  function uid() {
+    return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  }
+  function fmt(n) {
+    const num = Number(n) || 0;
+    return num.toLocaleString('fa-IR');
+  }
+  function todayStr() {
+    return new Date().toISOString().slice(0, 10);
+  }
+  function monthStr() {
+    return new Date().toISOString().slice(0, 7);
+  }
+  function esc(s) {
+    return String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+  }
+  function toast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.remove('hidden');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => el.classList.add('hidden'), 2400);
+  }
+
+  async function sha256(str) {
+    const clean = String(str || '').trim();
+    if (window.crypto && crypto.subtle) {
+      const buf = new TextEncoder().encode(clean);
+      const h = await crypto.subtle.digest('SHA-256', buf);
+      return Array.from(new Uint8Array(h)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+    let h = 2166136261;
+    for (let i = 0; i < clean.length; i++) {
+      h ^= clean.charCodeAt(i);
+      h += (h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24);
+    }
+    return 'fb_' + (h >>> 0).toString(16);
+  }
+  function makeRecoveryCode() {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    const part = () => Array.from({length:4}, () => chars[Math.floor(Math.random()*chars.length)]).join('');
+    return `${part()}-${part()}-${part()}`;
+  }
+
+  function applyThemeAndBrand() {
+    document.body.classList.toggle('light', db.settings.theme === 'light');
+    const name = db.settings.appName || 'مدیریت جامع';
+    document.title = name;
+    document.getElementById('authBrandName').textContent = name;
+    document.getElementById('hdrBrandName').textContent = name;
+    document.getElementById('brandDot').textContent = name.trim().charAt(0) || 'م';
+  }
+
+  /* Modal */
+  function openModal(title, bodyHtml, buttons) {
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('modalBody').innerHTML = bodyHtml;
+    const foot = document.getElementById('modalFoot');
+    foot.innerHTML = '';
+    buttons.forEach(b => {
+      const btn = document.createElement('button');
+      btn.textContent = b.text;
+      if (b.cls) btn.className = b.cls;
+      btn.onclick = () => b.onClick && b.onClick();
+      foot.appendChild(btn);
+    });
+    document.getElementById('modalBg').classList.remove('hidden');
+  }
+  function closeModal() {
+    document.getElementById('modalBg').classList.add('hidden');
+  }
+  document.getElementById('modalBg').addEventListener('click', e => {
+    if (e.target.id === 'modalBg') closeModal();
+  });
+
+  /* Auth */
+  function showAuth() {
+    applyThemeAndBrand();
+    document.getElementById('appScreen').classList.add('hidden');
+    document.getElementById('authScreen').classList.remove('hidden');
+    document.getElementById('authErr').textContent = '';
+    document.getElementById('recoveryReveal').classList.add('hidden');
+    document.getElementById('recoverBox').classList.add('hidden');
+    if (!db.settings.pinHash) {
+      document.getElementById('setupBox').classList.remove('hidden');
+      document.getElementById('loginBox').classList.add('hidden');
+      document.getElementById('authSub').textContent = 'برای شروع یک رمز عبور بسازید';
+    } else {
+      document.getElementById('setupBox').classList.add('hidden');
+      document.getElementById('loginBox').classList.remove('hidden');
+      document.getElementById('authSub').textContent = 'رمز عبور را وارد کنید';
+    }
+  }
+  function enterApp() {
+    applyThemeAndBrand();
+    document.getElementById('authScreen').classList.add('hidden');
+    document.getElementById('appScreen').classList.remove('hidden');
+    render();
+  }
+
+  document.getElementById('btnSetupPin').onclick = async () => {
+    const p1 = document.getElementById('newPin').value.trim();
+    const p2 = document.getElementById('newPin2').value.trim();
+    if (p1.length < 4) return document.getElementById('authErr').textContent = 'رمز حداقل باید ۴ کاراکتر باشد.';
+    if (p1 !== p2) return document.getElementById('authErr').textContent = 'رمز و تکرار آن یکسان نیست.';
+    const rec = makeRecoveryCode();
+    db.settings.pinHash = await sha256(p1);
+    db.settings.recoveryHash = await sha256(rec);
+    saveDB();
+    document.getElementById('authErr').textContent = '';
+    document.getElementById('setupBox').classList.add('hidden');
+    document.getElementById('revealCodeText').textContent = rec;
+    document.getElementById('recoveryReveal').classList.remove('hidden');
+  };
+  document.getElementById('btnConfirmRecovery').onclick = enterApp;
+
+  document.getElementById('btnLogin').onclick = async () => {
+    const p = document.getElementById('loginPin').value.trim();
+    const h = await sha256(p);
+    if (h !== db.settings.pinHash) {
+      document.getElementById('authErr').textContent = 'رمز اشتباه است.';
+      return;
+    }
+    document.getElementById('loginPin').value = '';
+    enterApp();
+  };
+  document.getElementById('loginPin').addEventListener('keydown', e => {
+    if (e.key === 'Enter') document.getElementById('btnLogin').click();
+  });
+  document.getElementById('btnShowRecover').onclick = () => {
+    document.getElementById('loginBox').classList.add('hidden');
+    document.getElementById('recoverBox').classList.remove('hidden');
+    document.getElementById('authErr').textContent = '';
+  };
+  document.getElementById('btnBackLogin').onclick = () => {
+    document.getElementById('recoverBox').classList.add('hidden');
+    document.getElementById('loginBox').classList.remove('hidden');
+    document.getElementById('authErr').textContent = '';
+  };
+  document.getElementById('btnRecover').onclick = async () => {
+    const code = document.getElementById('recCodeInput').value.trim().toUpperCase();
+    const np = document.getElementById('recNewPin').value.trim();
+    if (np.length < 4) return document.getElementById('authErr').textContent = 'رمز جدید حداقل ۴ کاراکتر باشد.';
+    const h = await sha256(code);
+    if (h !== db.settings.recoveryHash) return document.getElementById('authErr').textContent = 'کد بازیابی نامعتبر است.';
+    db.settings.pinHash = await sha256(np);
+    saveDB();
+    toast('رمز با موفقیت تغییر کرد');
+    enterApp();
+  };
+
+  /* Header actions */
+  document.getElementById('wsBizBtn').onclick = () => switchWs('biz');
+  document.getElementById('wsPerBtn').onclick = () => switchWs('per');
+  function switchWs(ws) {
+    currentWs = ws;
+    document.getElementById('wsBizBtn').classList.toggle('active', ws === 'biz');
+    document.getElementById('wsPerBtn').classList.toggle('active', ws === 'per');
+    document.getElementById('wsBiz').classList.toggle('hidden', ws !== 'biz');
+    document.getElementById('wsPer').classList.toggle('hidden', ws !== 'per');
+    render();
+  }
+  document.getElementById('btnTheme').onclick = () => {
+    db.settings.theme = db.settings.theme === 'dark' ? 'light' : 'dark';
+    saveDB();
+    applyThemeAndBrand();
+  };
+  document.getElementById('btnLock').onclick = showAuth;
+
+  document.getElementById('bizTabs').addEventListener('click', e => {
+    const b = e.target.closest('.tab-btn');
+    if (!b) return;
+    bizTab = b.dataset.tab;
+    document.querySelectorAll('#bizTabs .tab-btn').forEach(x => x.classList.toggle('active', x === b));
+    render();
+  });
+  document.getElementById('perTabs').addEventListener('click', e => {
+    const b = e.target.closest('.tab-btn');
+    if (!b) return;
+    perTab = b.dataset.tab;
+    document.querySelectorAll('#perTabs .tab-btn').forEach(x => x.classList.toggle('active', x === b));
+    render();
+  });
+
+  function render() {
+    if (currentWs === 'biz') renderBiz();
+    else renderPer();
+  }
+
+  /* ================= BUSINESS ================= */
+  function renderBiz() {
+    const root = document.getElementById('bizContent');
+    if (bizTab === 'bDash') renderBizDash(root);
+    else if (bizTab === 'bCustomers') renderCustomers(root);
+    else if (bizTab === 'bOrders') renderOrders(root);
+    else if (bizTab === 'bSuppliers') renderSuppliers(root);
+    else if (bizTab === 'bInventory') renderInventory(root);
+    else if (bizTab === 'bLedger') renderLedger(root);
+  }
+
+  function orderFinalAmount(o) {
+    return (Number(o.amount) || 0) + (Number(o.manualAdj) || 0);
+  }
+
+  function renderBizDash(root) {
+    const tStr = todayStr();
+    const mStr = monthStr();
+    const filterFn = d => plPeriod === 'day' ? (d || '').startsWith(tStr) : (d || '').startsWith(mStr);
+
+    const salesPeriod = db.biz.orders.filter(o => filterFn(o.date)).reduce((s, o) => s + orderFinalAmount(o), 0);
+    const purchasesPeriod = db.biz.purchases.filter(p => filterFn(p.date)).reduce((s, p) => s + (Number(p.total) || 0), 0);
+    const profitPeriod = salesPeriod - purchasesPeriod;
+
+    const totalReceivable = db.biz.orders.reduce((s, o) => s + Math.max(0, orderFinalAmount(o) - (Number(o.paid) || 0)), 0)
+      + db.biz.ledger.filter(l => l.type === 'in' && !l.done).reduce((s, l) => s + (Number(l.amount) || 0), 0);
+    const totalPayable = db.biz.purchases.reduce((s, p) => s + Math.max(0, (Number(p.total) || 0) - (Number(p.paid) || 0)), 0)
+      + db.biz.ledger.filter(l => l.type === 'out' && !l.done).reduce((s, l) => s + (Number(l.amount) || 0), 0);
+
+    const openOrders = db.biz.orders.filter(o => o.status !== 'تسویه کامل');
+    const lowStock = db.biz.inventory.filter(i => (Number(i.qty) || 0) <= (Number(i.minQty) || 0) && Number(i.minQty) > 0);
+
+    root.innerHTML = `
+      <div class="panel">
+        <div class="panel-head">
+          <h2>گزارش سود و زیان (${plPeriod === 'day' ? 'امروز' : 'این ماه'})</h2>
+          <div style="display:flex;gap:6px;">
+            <button class="sm ${plPeriod==='day'?'':'secondary'}" id="plDay">روزانه</button>
+            <button class="sm ${plPeriod==='month'?'':'secondary'}" id="plMonth">ماهانه</button>
           </div>
         </div>
-        <div class="row" style="gap:6px;">
-          <button id="quickThemeBtn" class="btn btn-soft btn-sm" type="button" title="Theme">🌗</button>
-          <button id="openSettingsBtn" class="btn btn-soft btn-sm" type="button" title="Settings">⚙️</button>
-          <button id="switchLockBtn" class="btn btn-primary btn-sm" type="button" data-i18n="switchLock">تغییر فضا / قفل</button>
+        <div class="kpi-grid" style="margin-bottom:0;">
+          <div class="kpi"><div class="label">فروش تعدیل‌شده</div><div class="val">${fmt(salesPeriod)}</div></div>
+          <div class="kpi"><div class="label">خرید / تأمین</div><div class="val">${fmt(purchasesPeriod)}</div></div>
+          <div class="kpi"><div class="label">سود / زیان خالص</div><div class="val ${profitPeriod>=0?'pos':'neg'}">${fmt(profitPeriod)}</div></div>
         </div>
       </div>
-    </header>
 
-    <main class="shell" id="mainContent"></main>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="label">مشتریان ثبت‌شده</div><div class="val">${fmt(db.biz.customers.length)}</div></div>
+        <div class="kpi"><div class="label">سفارش‌های باز</div><div class="val">${fmt(openOrders.length)}</div></div>
+        <div class="kpi"><div class="label">طلب کل از بازار</div><div class="val pos">${fmt(totalReceivable)}</div></div>
+        <div class="kpi"><div class="label">بدهی به تأمین‌کننده</div><div class="val neg">${fmt(totalPayable)}</div></div>
+      </div>
 
-    <nav class="bottom-nav">
-      <div class="bottom-nav-inner" id="bottomNav"></div>
-    </nav>
-  </div>
-
-  <!-- MODAL -->
-  <div id="modalBackdrop" class="modal-backdrop hidden">
-    <div class="modal-card" id="modalCard"></div>
-  </div>
-
-  <script>
-    const STORAGE_KEY = 'rk_offline_vault_v1';
-    let currentWs = 'business';
-    let selectedLoginWs = 'business';
-    let activeTab = 'dashboard';
-    let failedAttempts = 0;
-    let lockUntil = 0;
-    let revealedPasswords = new Set();
-
-    const I18N = {
-      fa: {
-        appSubtitle: 'مدیریت آفلاین و امن',
-        wsBusiness: 'کسب‌وکار',
-        wsBusinessSub: 'مشتری، سفارش، حساب',
-        wsPersonal: 'شخصی',
-        wsPersonalSub: 'رمزها، وام، دوستان',
-        pinLabel: 'رمز عبور / PIN',
-        loginTitle: 'ورود به برنامه',
-        loginDesc: 'فضای مورد نظر را انتخاب کرده و رمز عبور را وارد کنید.',
-        setupTitle: 'راه‌اندازی اولیه',
-        setupDesc: 'یک رمز حداقل ۴ کاراکتری بسازید. بعد از تایید، کد بازیابی آفلاین نمایش داده می‌شود.',
-        createPin: 'ساخت رمز و شروع',
-        enterBtn: 'ورود',
-        forgotPin: 'فراموشی رمز؟',
-        bioNoteLink: 'اثر انگشت؟',
-        bioNoteText: 'توجه: اثر انگشت وب (WebAuthn) در مرورگر فقط روی HTTPS فعال می‌شود. در حالت فایل آفلاین، ورود اصلی با PIN امن انجام می‌شود.',
-        recoveryDesc: 'کد بازیابی ۱۲ کاراکتری را وارد کنید تا رمز جدید تنظیم شود (داده‌ها هرگز پاک نمی‌شوند).',
-        newPinPh: 'رمز جدید (حداقل ۴ کاراکتر)',
-        resetPinBtn: 'بازیابی و تغییر رمز',
-        saveRecTitle: 'کد بازیابی شما (حتماً ذخیره کنید)',
-        saveRecSub: 'در صورت فراموشی رمز، بدون این کد امکان بازیابی نیست.',
-        savedAndEnter: 'یادداشت کردم، ورود',
-        noAutoWipeNote: 'با رمز اشتباه داده‌ها پاک نمی‌شوند • ۵ تلاش ناموفق = ۳۰ ثانیه قفل موقت',
-        switchLock: 'تغییر فضا / قفل',
-        tabDash: 'داشبورد',
-        tabCustomers: 'مشتریان',
-        tabOrders: 'سفارش‌ها',
-        tabBizDebts: 'حساب کاری',
-        tabBizSettings: 'تنظیمات کار',
-        tabPasswords: 'رمزها',
-        tabPersDebts: 'دوستان',
-        tabLoans: 'وام و اقساط',
-        tabNotes: 'یادداشت‌ها',
-        save: 'ذخیره',
-        cancel: 'انصراف',
-        delete: 'حذف',
-        edit: 'ویرایش',
-        add: 'افزودن',
-        call: 'تماس',
-        newOrder: 'سفارش جدید',
-        copy: 'کپی',
-        copied: 'کپی شد',
-        currency: 'تومان',
-        empty: 'هنوز موردی ثبت نشده است.',
-        settings: 'تنظیمات و پشتیبان‌گیری',
-        language: 'زبان برنامه',
-        theme: 'تم ظاهری',
-        dark: 'تاریک',
-        light: 'روشن',
-        backupTitle: 'پشتیبان‌گیری و خروجی آفلاین',
-        exportJson: 'خروجی کامل JSON',
-        exportCsv: 'خروجی اکسل (CSV)',
-        exportTxt: 'متن ساده (Samsung/Xiaomi)',
-        importTitle: 'ورود / آپلود فایل',
-        importDesc: 'آپلود بکاپ JSON یا فایل متنی TXT (یادداشت‌های سامسونگ / شیائومی).',
-        loadSample: 'داده نمونه (تست)',
-        todayOrders: 'سفارش امروز',
-        totalReceivables: 'طلب از مشتریان',
-        pendingDeliveries: 'تحویل نشده',
-        savedPasswords: 'رمز ذخیره‌شده',
-        activeLoans: 'وام فعال',
-        friendsBalance: 'تراز دوستان',
-        addCustomer: 'افزودن مشتری',
-        custName: 'نام مشتری',
-        phone: 'شماره تماس',
-        bizLine: 'شغل / دسته',
-        address: 'آدرس',
-        notes: 'یادداشت تماس / توضیحات',
-        addOrder: 'ثبت سفارش جدید',
-        item: 'نام کالا',
-        qty: 'مقدار',
-        unit: 'واحد',
-        totalPrice: 'مبلغ کل',
-        paidAmount: 'پرداختی (قابل ویرایش در تحویل)',
-        remaining: 'باقیمانده',
-        status: 'وضعیت',
-        stRegistered: 'ثبت‌شده',
-        stDelivered: 'تحویل‌شده',
-        stSettled: 'تسویه',
-        person: 'نام شخص',
-        type: 'نوع',
-        credit: 'طلب (+)',
-        debt: 'بدهی (-)',
-        amount: 'مبلغ',
-        date: 'تاریخ',
-        reason: 'بابت',
-        trackingNo: 'شماره پیگیری / رسید',
-        manageJobs: 'مدیریت شغل‌ها',
-        manageUnits: 'مدیریت واحدها',
-        addPass: 'افزودن رمز عبور',
-        category: 'دسته‌بندی',
-        siteName: 'نام سامانه / اپ',
-        username: 'نام کاربری / آیدی',
-        password: 'رمز عبور',
-        addLoan: 'افزودن وام جدید',
-        loanTitle: 'عنوان وام',
-        monthlyInst: 'قسط ماهانه',
-        totalMonths: 'تعداد اقساط (ماه)',
-        startDate: 'تاریخ شروع',
-        addNote: 'افزودن یادداشت'
-      },
-      en: {
-        appSubtitle: 'Offline Secure Manager',
-        wsBusiness: 'Business',
-        wsBusinessSub: 'Customers, Orders, Debts',
-        wsPersonal: 'Personal',
-        wsPersonalSub: 'Passwords, Loans, Friends',
-        pinLabel: 'Password / PIN',
-        loginTitle: 'Sign In',
-        loginDesc: 'Choose a workspace and enter your PIN.',
-        setupTitle: 'First-Time Setup',
-        setupDesc: 'Create a 4+ character PIN. An offline recovery code will be generated next.',
-        createPin: 'Create PIN & Start',
-        enterBtn: 'Unlock',
-        forgotPin: 'Forgot PIN?',
-        bioNoteLink: 'Fingerprint?',
-        bioNoteText: 'Note: Browser WebAuthn biometric login requires HTTPS. For offline file usage, PIN is your primary lock.',
-        recoveryDesc: 'Enter your 12-character recovery code to reset your PIN (data is never wiped).',
-        newPinPh: 'New PIN (min 4 chars)',
-        resetPinBtn: 'Recover & Reset PIN',
-        saveRecTitle: 'Your Recovery Code (Save It!)',
-        saveRecSub: 'Without this code, a forgotten PIN cannot be reset offline.',
-        savedAndEnter: 'Saved, Enter App',
-        noAutoWipeNote: 'Wrong PIN never wipes data • 5 failed tries = 30s lock',
-        switchLock: 'Switch / Lock',
-        tabDash: 'Dashboard',
-        tabCustomers: 'Customers',
-        tabOrders: 'Orders',
-        tabBizDebts: 'Accounts',
-        tabBizSettings: 'Biz Config',
-        tabPasswords: 'Passwords',
-        tabPersDebts: 'Friends',
-        tabLoans: 'Loans',
-        tabNotes: 'Notes',
-        save: 'Save',
-        cancel: 'Cancel',
-        delete: 'Delete',
-        edit: 'Edit',
-        add: 'Add',
-        call: 'Call',
-        newOrder: 'New Order',
-        copy: 'Copy',
-        copied: 'Copied',
-        currency: 'T',
-        empty: 'No records yet.',
-        settings: 'Settings & Backup',
-        language: 'Language',
-        theme: 'Theme',
-        dark: 'Dark',
-        light: 'Light',
-        backupTitle: 'Offline Backup & Export',
-        exportJson: 'Full JSON Backup',
-        exportCsv: 'Excel Export (CSV)',
-        exportTxt: 'Plain Text (Samsung/Xiaomi)',
-        importTitle: 'Import / Upload',
-        importDesc: 'Upload a .json backup or .txt note (Samsung/Xiaomi notes).',
-        loadSample: 'Sample Data',
-        todayOrders: "Today's Orders",
-        totalReceivables: 'Receivables',
-        pendingDeliveries: 'Pending Delivery',
-        savedPasswords: 'Saved Logins',
-        activeLoans: 'Active Loans',
-        friendsBalance: 'Friends Balance',
-        addCustomer: 'Add Customer',
-        custName: 'Customer Name',
-        phone: 'Phone',
-        bizLine: 'Business Line',
-        address: 'Address',
-        notes: 'Call Note / Details',
-        addOrder: 'New Order',
-        item: 'Item Name',
-        qty: 'Qty',
-        unit: 'Unit',
-        totalPrice: 'Total Price',
-        paidAmount: 'Paid (Editable on delivery)',
-        remaining: 'Remaining',
-        status: 'Status',
-        stRegistered: 'Registered',
-        stDelivered: 'Delivered',
-        stSettled: 'Settled',
-        person: 'Person',
-        type: 'Type',
-        credit: 'Receivable (+)',
-        debt: 'Payable (-)',
-        amount: 'Amount',
-        date: 'Date',
-        reason: 'Reason',
-        trackingNo: 'Tracking / Receipt No.',
-        manageJobs: 'Manage Business Lines',
-        manageUnits: 'Manage Units',
-        addPass: 'Add Password',
-        category: 'Category',
-        siteName: 'App / Website',
-        username: 'Username / ID',
-        password: 'Password',
-        addLoan: 'Add Loan',
-        loanTitle: 'Loan Title',
-        monthlyInst: 'Monthly Installment',
-        totalMonths: 'Total Months',
-        startDate: 'Start Date',
-        addNote: 'Add Note'
-      }
-    };
-
-    const PASS_CATS = ['همراه بانک', 'جیمیل', 'شبکه‌های اجتماعی', 'سایر'];
-
-    function defaultData() {
-      return {
-        lang: 'fa',
-        theme: 'dark',
-        pinHash: '',
-        recHash: '',
-        business: {
-          jobs: ['زغال', 'کافی‌نت', 'VPN'],
-          units: ['کیلو', 'عدد', 'کارتن', 'بسته'],
-          customers: [],
-          orders: [],
-          debts: []
-        },
-        personal: {
-          passwords: [],
-          debts: [],
-          loans: [],
-          notes: []
+      <div class="panel">
+        <div class="panel-head"><h2>خلاصه بارِ سفارش‌های باز</h2></div>
+        ${openOrders.length === 0 ? '<div class="empty">سفارش بازی وجود ندارد.</div>' :
+          openOrders.map(o => `<div class="list-item"><div class="item-top"><span class="item-title">${esc(o.customerName)}</span><span class="badge warn">${esc(o.status)}</span></div><div class="meta">${esc(o.items || '-')} | مانده: ${fmt(Math.max(0, orderFinalAmount(o)-(Number(o.paid)||0)))}</div></div>`).join('')
         }
-      };
-    }
+      </div>
 
-    function loadDB() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return null;
-        const parsed = JSON.parse(raw);
-        return { ...defaultData(), ...parsed };
-      } catch {
-        return null;
-      }
-    }
+      ${lowStock.length ? `<div class="panel"><div class="panel-head"><h2>هشدار موجودی کم انبار</h2></div>${lowStock.map(i => `<div class="list-item"><span class="item-title">${esc(i.name)}</span> — موجودی: <b class="neg">${fmt(i.qty)} ${esc(i.unit)}</b></div>`).join('')}</div>` : ''}
+    `;
+    document.getElementById('plDay').onclick = () => { plPeriod = 'day'; renderBizDash(root); };
+    document.getElementById('plMonth').onclick = () => { plPeriod = 'month'; renderBizDash(root); };
+  }
 
-    function saveDB(db) { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); }
-    function getLang() { return (loadDB()?.lang) || document.documentElement.lang || 'fa'; }
-    function getTheme() { return (loadDB()?.theme) || document.documentElement.getAttribute('data-theme') || 'dark'; }
-    function t(k) { const l = getLang(); return (I18N[l] && I18N[l][k]) || I18N.fa[k] || k; }
+  /* Customers with custom Category Manager & 2 managers */
+  function renderCustomers(root) {
+    const cats = db.biz.customerCategories;
+    const filtered = custCatFilter === 'ALL' ? db.biz.customers : db.biz.customers.filter(c => c.category === custCatFilter);
 
-    function applyPrefs() {
-      const lang = getLang();
-      const theme = getTheme();
-      document.documentElement.lang = lang;
-      document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
-      document.documentElement.setAttribute('data-theme', theme);
-      document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.getAttribute('data-i18n')); });
-      document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.getAttribute('data-i18n-ph')); });
-    }
-
-    function toggleThemeQuick() {
-      const next = getTheme() === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      const db = loadDB();
-      if (db) { db.theme = next; saveDB(db); }
-    }
-
-    function esc(s) {
-      return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
-    }
-    function fmtNum(n) { return Number(n || 0).toLocaleString(getLang() === 'fa' ? 'fa-IR' : 'en-US'); }
-    function todayISO() { return new Date().toISOString().slice(0, 10); }
-    function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
-
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(window.__toastT);
-      window.__toastT = setTimeout(() => el.classList.remove('show'), 2200);
-    }
-
-    async function sha256(str) {
-      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
-      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-    }
-
-    function genRecoveryCode() {
-      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-      let out = '';
-      for (let i = 0; i < 12; i++) {
-        if (i > 0 && i % 4 === 0) out += '-';
-        out += chars[Math.floor(Math.random() * chars.length)];
-      }
-      return out;
-    }
-
-    function copyText(text) {
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(() => showToast(t('copied'))).catch(() => fallbackCopy(text));
-      } else fallbackCopy(text);
-    }
-    function fallbackCopy(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); showToast(t('copied')); } catch {}
-      document.body.removeChild(ta);
-    }
-
-    function openModal(html) {
-      document.getElementById('modalCard').innerHTML = html;
-      document.getElementById('modalBackdrop').classList.remove('hidden');
-    }
-    function closeModal() {
-      document.getElementById('modalBackdrop').classList.add('hidden');
-      document.getElementById('modalCard').innerHTML = '';
-    }
-    document.getElementById('modalBackdrop').addEventListener('click', (e) => {
-      if (e.target.id === 'modalBackdrop') closeModal();
-    });
-
-    // ---------- AUTH ----------
-    function initAuthScreen() {
-      applyPrefs();
-      const db = loadDB();
-      document.getElementById('authMsg').textContent = '';
-      document.getElementById('recoveryBox').classList.add('hidden');
-      document.getElementById('setupRecoveryModal').classList.add('hidden');
-      document.getElementById('pinInput').value = '';
-
-      const heading = document.getElementById('authHeading');
-      const desc = document.getElementById('authDesc');
-      const btn = document.getElementById('authSubmitBtn');
-      const forgotBtn = document.getElementById('toggleRecoveryBtn');
-
-      if (!db || !db.pinHash) {
-        heading.textContent = t('setupTitle');
-        desc.textContent = t('setupDesc');
-        btn.textContent = t('createPin');
-        forgotBtn.classList.add('hidden');
-        btn.onclick = async () => {
-          const pin = document.getElementById('pinInput').value.trim();
-          if (pin.length < 4) {
-            document.getElementById('authMsg').textContent = getLang() === 'fa' ? 'رمز حداقل ۴ کاراکتر باشد.' : 'PIN must be at least 4 characters.';
-            return;
-          }
-          const rec = genRecoveryCode();
-          const fresh = defaultData();
-          fresh.lang = getLang();
-          fresh.theme = getTheme();
-          fresh.pinHash = await sha256(pin);
-          fresh.recHash = await sha256(rec);
-          saveDB(fresh);
-          document.getElementById('setupRecCode').textContent = rec;
-          document.getElementById('setupRecoveryModal').classList.remove('hidden');
-          document.getElementById('confirmRecSavedBtn').onclick = () => enterWorkspace(selectedLoginWs);
-        };
-      } else {
-        heading.textContent = t('loginTitle');
-        desc.textContent = t('loginDesc');
-        btn.textContent = t('enterBtn');
-        forgotBtn.classList.remove('hidden');
-        btn.onclick = async () => {
-          const now = Date.now();
-          if (now < lockUntil) {
-            const s = Math.ceil((lockUntil - now) / 1000);
-            document.getElementById('authMsg').textContent = getLang() === 'fa' ? `قفل موقت: ${s} ثانیه صبر کنید.` : `Locked: wait ${s}s.`;
-            return;
-          }
-          const pin = document.getElementById('pinInput').value.trim();
-          if ((await sha256(pin)) === db.pinHash) {
-            failedAttempts = 0; lockUntil = 0;
-            enterWorkspace(selectedLoginWs);
-          } else {
-            failedAttempts++;
-            if (failedAttempts >= 5) {
-              lockUntil = Date.now() + 30000;
-              failedAttempts = 0;
-              document.getElementById('authMsg').textContent = getLang() === 'fa' ? '۵ بار اشتباه؛ ۳۰ ثانیه قفل شد.' : '5 wrong tries; locked for 30s.';
-            } else {
-              document.getElementById('authMsg').textContent = getLang() === 'fa' ? `رمز اشتباه است (${failedAttempts}/5).` : `Wrong PIN (${failedAttempts}/5).`;
-            }
-          }
-        };
-      }
-    }
-
-    document.querySelectorAll('.ws-opt').forEach(el => {
-      el.addEventListener('click', () => {
-        document.querySelectorAll('.ws-opt').forEach(x => x.classList.remove('active'));
-        el.classList.add('active');
-        selectedLoginWs = el.getAttribute('data-ws');
-      });
-    });
-
-    document.getElementById('authThemeBtn').onclick = toggleThemeQuick;
-    document.getElementById('quickThemeBtn').onclick = toggleThemeQuick;
-
-    document.getElementById('authLangBtn').onclick = () => {
-      const next = getLang() === 'fa' ? 'en' : 'fa';
-      const db = loadDB();
-      if (db) { db.lang = next; saveDB(db); }
-      document.documentElement.lang = next;
-      document.documentElement.dir = next === 'fa' ? 'rtl' : 'ltr';
-      initAuthScreen();
-    };
-
-    document.getElementById('toggleRecoveryBtn').onclick = () => document.getElementById('recoveryBox').classList.toggle('hidden');
-    document.getElementById('bioNoteTrigger').onclick = () => document.getElementById('bioNoteBox').classList.toggle('hidden');
-
-    document.getElementById('recoverSubmitBtn').onclick = async () => {
-      const db = loadDB();
-      const msg = document.getElementById('authMsg');
-      if (!db) return;
-      const code = document.getElementById('recoveryInput').value.trim().toUpperCase();
-      const np = document.getElementById('newPinInput').value.trim();
-      if (np.length < 4) { msg.textContent = getLang() === 'fa' ? 'رمز جدید حداقل ۴ کاراکتر باشد.' : 'Min 4 chars.'; return; }
-      if ((await sha256(code)) !== db.recHash) { msg.textContent = getLang() === 'fa' ? 'کد بازیابی نادرست است.' : 'Invalid recovery code.'; return; }
-      db.pinHash = await sha256(np);
-      saveDB(db);
-      failedAttempts = 0; lockUntil = 0;
-      document.getElementById('recoveryInput').value = '';
-      document.getElementById('newPinInput').value = '';
-      document.getElementById('recoveryBox').classList.add('hidden');
-      showToast(getLang() === 'fa' ? 'رمز با موفقیت تغییر کرد' : 'PIN updated');
-      msg.textContent = '';
-    };
-
-    document.getElementById('pinInput').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') document.getElementById('authSubmitBtn').click();
-    });
-
-    // ---------- WORKSPACE NAVIGATION ----------
-    function enterWorkspace(ws) {
-      currentWs = ws;
-      activeTab = ws === 'business' ? 'dashboard' : 'passwords';
-      document.getElementById('authScreen').classList.add('hidden');
-      document.getElementById('mainApp').classList.remove('hidden');
-      document.getElementById('activeWsBadge').textContent = ws === 'business' ? `💼 ${t('wsBusiness')}` : `🔒 ${t('wsPersonal')}`;
-      renderBottomNav();
-      renderMain();
-    }
-
-    document.getElementById('switchLockBtn').onclick = () => {
-      document.getElementById('mainApp').classList.add('hidden');
-      document.getElementById('authScreen').classList.remove('hidden');
-      revealedPasswords.clear();
-      initAuthScreen();
-    };
-    document.getElementById('openSettingsBtn').onclick = openSettingsModal;
-
-    function getNavItems() {
-      if (currentWs === 'business') {
-        return [
-          { id: 'dashboard', label: t('tabDash'), icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0h6"/>' },
-          { id: 'customers', label: t('tabCustomers'), icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a4 4 0 00-5-3.87M9 20H4v-2a4 4 0 015-3.87m0 0a4 4 0 118 0m-8 0a4 4 0 018 0"/>' },
-          { id: 'orders', label: t('tabOrders'), icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2"/>' },
-          { id: 'bizDebts', label: t('tabBizDebts'), icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8V6m0 12v-2"/>' },
-          { id: 'bizSettings', label: t('tabBizSettings'), icon: '<circle cx="12" cy="12" r="3" stroke-width="2"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>' }
-        ];
-      }
-      return [
-        { id: 'passwords', label: t('tabPasswords'), icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 11v4m6-4V7a6 6 0 10-12 0v4H4v10h16V11h-2zm-8-4a2 2 0 114 0v4h-4V7z"/>' },
-        { id: 'persDebts', label: t('tabPersDebts'), icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a5 5 0 00-10 0v2m-2 0h14l-1 11H6L5 9z"/>' },
-        { id: 'loans', label: t('tabLoans'), icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>' },
-        { id: 'notes', label: t('tabNotes'), icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>' }
-      ];
-    }
-
-    function renderBottomNav() {
-      const nav = document.getElementById('bottomNav');
-      nav.innerHTML = getNavItems().map(it => `
-        <button class="nav-btn ${activeTab === it.id ? 'active' : ''}" data-tab="${it.id}" type="button">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">${it.icon}</svg>
-          <span>${esc(it.label)}</span>
-        </button>
-      `).join('');
-      nav.querySelectorAll('.nav-btn').forEach(b => {
-        b.onclick = () => {
-          activeTab = b.getAttribute('data-tab');
-          renderBottomNav();
-          renderMain();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        };
-      });
-    }
-
-    function renderMain() {
-      const c = document.getElementById('mainContent');
-      const db = loadDB();
-      if (!db) return;
-      c.className = 'shell anim-in';
-      if (currentWs === 'business') {
-        if (activeTab === 'dashboard') renderBizDashboard(c, db);
-        else if (activeTab === 'customers') renderCustomers(c, db);
-        else if (activeTab === 'orders') renderOrders(c, db);
-        else if (activeTab === 'bizDebts') renderDebts(c, db, 'business');
-        else if (activeTab === 'bizSettings') renderBizSettings(c, db);
-      } else {
-        if (activeTab === 'passwords') renderPasswords(c, db);
-        else if (activeTab === 'persDebts') renderDebts(c, db, 'personal');
-        else if (activeTab === 'loans') renderLoans(c, db);
-        else if (activeTab === 'notes') renderNotes(c, db);
-      }
-    }
-
-    // ---------- BUSINESS ----------
-    function renderBizDashboard(c, db) {
-      const today = todayISO();
-      const todayOrders = db.business.orders.filter(o => o.date === today).length;
-      const orderReceivables = db.business.orders.reduce((s, o) => s + Math.max(0, Number(o.total || 0) - Number(o.paid || 0)), 0);
-      const pending = db.business.orders.filter(o => o.status !== 'delivered' && o.status !== 'settled').length;
-
-      c.innerHTML = `
-        <div class="stats-grid">
-          <div class="stat-card">
-            <div class="stat-label">📦 ${t('todayOrders')}</div>
-            <div class="stat-val indigo">${fmtNum(todayOrders)}</div>
-          </div>
-          <div class="stat-card amber">
-            <div class="stat-label">⏳ ${t('pendingDeliveries')}</div>
-            <div class="stat-val amber">${fmtNum(pending)}</div>
-          </div>
-          <div class="stat-card emerald">
-            <div class="stat-label">💰 ${t('totalReceivables')}</div>
-            <div class="stat-val emerald">${fmtNum(orderReceivables)} <span class="xs">${t('currency')}</span></div>
+    root.innerHTML = `
+      <div class="panel">
+        <div class="panel-head">
+          <h2>دسته‌بندی مشتریان</h2>
+          <div style="display:flex;gap:6px;flex:1;max-width:300px;">
+            <input id="newCatInput" placeholder="دسته جدید (مثلاً قنادی)" />
+            <button id="btnAddCat" class="sm">افزودن</button>
           </div>
         </div>
-
-        <div class="glass-card">
-          <div class="card-title">
-            <span>${t('tabOrders')}</span>
-            <button class="btn btn-primary btn-sm" onclick="openOrderModal()">+ ${t('addOrder')}</button>
-          </div>
-          ${db.business.orders.length === 0
-            ? `<div class="empty-state">${t('empty')}</div>`
-            : db.business.orders.slice(0, 6).map(o => renderOrderCard(o, db)).join('')
-          }
+        <div class="chip-bar">
+          <div class="chip ${custCatFilter==='ALL'?'active':''}" data-cat="ALL">همه (${fmt(db.biz.customers.length)})</div>
+          ${cats.map(cat => `
+            <div class="chip ${custCatFilter===cat?'active':''}" data-cat="${esc(cat)}">
+              <span>${esc(cat)}</span>
+              <span class="del-x" data-delcat="${esc(cat)}" title="حذف دسته">×</span>
+            </div>
+          `).join('')}
         </div>
-      `;
-    }
+      </div>
 
-    function renderCustomers(c, db) {
-      c.innerHTML = `
-        <div class="glass-card">
-          <div class="card-title">
-            <span>${t('tabCustomers')} (${fmtNum(db.business.customers.length)})</span>
-            <button class="btn btn-primary btn-sm" onclick="openCustomerModal()">+ ${t('addCustomer')}</button>
-          </div>
-          ${db.business.customers.length === 0
-            ? `<div class="empty-state">${t('empty')}</div>`
-            : db.business.customers.map(cu => `
-              <div class="list-item">
-                <div class="between">
-                  <div>
-                    <strong>${esc(cu.name)}</strong>
-                    <span class="badge badge-indigo" style="margin-inline-start:6px;">${esc(cu.job || '')}</span>
-                  </div>
-                  <div class="row" style="gap:5px;">
-                    ${cu.phone ? `<a class="btn btn-emerald btn-sm" href="tel:${esc(cu.phone)}">📞 ${t('call')}</a>` : ''}
-                    <button class="btn btn-primary btn-sm" onclick="openOrderModal('', '${esc(cu.id)}')">${t('newOrder')}</button>
-                    <button class="btn btn-soft btn-sm" onclick="openCustomerModal('${esc(cu.id)}')">${t('edit')}</button>
-                    <button class="btn btn-rose btn-sm" onclick="deleteCustomer('${esc(cu.id)}')">${t('delete')}</button>
-                  </div>
-                </div>
-                <div class="xs" style="margin-top:6px;">
-                  ${cu.phone ? `📱 ${esc(cu.phone)} • ` : ''}${cu.address ? `📍 ${esc(cu.address)}` : ''}
-                </div>
-                ${cu.notes ? `<div class="muted" style="margin-top:4px;font-size:12.5px;">${esc(cu.notes)}</div>` : ''}
+      <div class="panel">
+        <div class="panel-head">
+          <h2>لیست مشتریان</h2>
+          <button id="btnAddCust">+ مشتری جدید</button>
+        </div>
+        ${filtered.length === 0 ? '<div class="empty">مشتری در این دسته ثبت نشده است.</div>' : filtered.map(c => `
+          <div class="list-item">
+            <div class="item-top">
+              <span class="item-title">${esc(c.name)}</span>
+              <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                <span class="badge">${esc(c.category || 'عمومی')}</span>
+                <span class="badge ${c.status==='مشتری ثابت'?'ok':'warn'}">${esc(c.status || 'در حال بررسی')}</span>
               </div>
-            `).join('')
-          }
-        </div>
-      `;
-    }
-
-    window.openCustomerModal = (id = '') => {
-      const db = loadDB();
-      const cu = db.business.customers.find(x => x.id === id) || { name: '', phone: '', job: db.business.jobs[0] || '', address: '', notes: '' };
-      openModal(`
-        <h3 style="margin:0 0 14px;">${id ? t('edit') : t('addCustomer')}</h3>
-        <div class="field"><label>${t('custName')}</label><input id="mCuName" value="${esc(cu.name)}" /></div>
-        <div class="grid-2">
-          <div class="field"><label>${t('phone')}</label><input id="mCuPhone" type="tel" value="${esc(cu.phone)}" dir="ltr" /></div>
-          <div class="field"><label>${t('bizLine')}</label>
-            <select id="mCuJob">${db.business.jobs.map(j => `<option value="${esc(j)}" ${j === cu.job ? 'selected' : ''}>${esc(j)}</option>`).join('')}</select>
-          </div>
-        </div>
-        <div class="field"><label>${t('address')}</label><input id="mCuAddr" value="${esc(cu.address)}" /></div>
-        <div class="field"><label>${t('notes')}</label><textarea id="mCuNotes">${esc(cu.notes)}</textarea></div>
-        <div class="row" style="justify-content:flex-end;">
-          <button class="btn btn-soft" onclick="closeModal()">${t('cancel')}</button>
-          <button class="btn btn-primary" onclick="saveCustomer('${esc(id)}')">${t('save')}</button>
-        </div>
-      `);
-    };
-
-    window.saveCustomer = (id) => {
-      const db = loadDB();
-      const obj = {
-        id: id || uid(),
-        name: document.getElementById('mCuName').value.trim(),
-        phone: document.getElementById('mCuPhone').value.trim(),
-        job: document.getElementById('mCuJob').value,
-        address: document.getElementById('mCuAddr').value.trim(),
-        notes: document.getElementById('mCuNotes').value.trim()
-      };
-      if (!obj.name) return;
-      if (id) {
-        const idx = db.business.customers.findIndex(x => x.id === id);
-        if (idx >= 0) db.business.customers[idx] = obj;
-      } else db.business.customers.unshift(obj);
-      saveDB(db); closeModal(); renderMain(); showToast(t('save'));
-    };
-
-    window.deleteCustomer = (id) => {
-      const db = loadDB();
-      db.business.customers = db.business.customers.filter(x => x.id !== id);
-      saveDB(db); renderMain();
-    };
-
-    function renderOrderCard(o, db) {
-      const cu = db.business.customers.find(x => x.id === o.customerId);
-      const rem = Math.max(0, Number(o.total || 0) - Number(o.paid || 0));
-      const stMap = {
-        registered: { cls: 'badge-amber', lbl: t('stRegistered') },
-        delivered: { cls: 'badge-sky', lbl: t('stDelivered') },
-        settled: { cls: 'badge-emerald', lbl: t('stSettled') }
-      };
-      const st = stMap[o.status] || stMap.registered;
-      return `
-        <div class="list-item">
-          <div class="between">
-            <div>
-              <strong>${esc(o.item)}</strong>
-              <span class="xs">(${fmtNum(o.qty)} ${esc(o.unit)})</span>
-              <span class="badge ${st.cls}" style="margin-inline-start:6px;">${st.lbl}</span>
             </div>
-            <div class="row" style="gap:4px;">
-              <button class="btn btn-soft btn-sm" onclick="openOrderModal('${esc(o.id)}')">${t('edit')}</button>
-              <button class="btn btn-rose btn-sm" onclick="deleteOrder('${esc(o.id)}')">${t('delete')}</button>
+            <div class="meta">
+              <div><b>مدیر ۱:</b> ${esc(c.contact1Name || '-')} (${esc(c.contact1Phone || '-')})</div>
+              ${(c.contact2Name || c.contact2Phone) ? `<div><b>مدیر ۲:</b> ${esc(c.contact2Name || '-')} (${esc(c.contact2Phone || '-')})</div>` : ''}
+              ${c.address ? `<div><b>آدرس:</b> ${esc(c.address)}</div>` : ''}
+              ${c.consumption ? `<div><b>مصرفی و قیمت فعلی:</b> ${esc(c.consumption)}</div>` : ''}
+            </div>
+            <div class="item-actions">
+              <button class="secondary sm" data-edit="${c.id}">ویرایش</button>
+              <button class="danger sm" data-del="${c.id}">حذف</button>
             </div>
           </div>
-          <div class="xs" style="margin-top:6px;">${cu ? `👤 ${esc(cu.name)} • ` : ''}${esc(o.job || '')} • ${esc(o.date || '')}</div>
-          <div class="row" style="margin-top:8px;justify-content:space-between;font-size:12.5px;">
-            <span>${t('totalPrice')}: <strong>${fmtNum(o.total)}</strong></span>
-            <span>${t('paidAmount')}: <strong style="color:var(--emerald);">${fmtNum(o.paid)}</strong></span>
-            <span style="color:${rem > 0 ? 'var(--rose)' : 'var(--emerald)'};">${t('remaining')}: <strong>${fmtNum(rem)}</strong></span>
-          </div>
-        </div>
-      `;
-    }
+        `).join('')}
+      </div>
+    `;
 
-    function renderOrders(c, db) {
-      c.innerHTML = `
-        <div class="glass-card">
-          <div class="card-title">
-            <span>${t('tabOrders')} (${fmtNum(db.business.orders.length)})</span>
-            <button class="btn btn-primary btn-sm" onclick="openOrderModal()">+ ${t('addOrder')}</button>
-          </div>
-          ${db.business.orders.length === 0
-            ? `<div class="empty-state">${t('empty')}</div>`
-            : db.business.orders.map(o => renderOrderCard(o, db)).join('')
-          }
-        </div>
-      `;
-    }
+    document.getElementById('btnAddCat').onclick = () => {
+      const v = document.getElementById('newCatInput').value.trim();
+      if (!v) return;
+      if (!db.biz.customerCategories.includes(v)) {
+        db.biz.customerCategories.push(v);
+        saveDB();
+      }
+      renderCustomers(root);
+    };
+    root.querySelectorAll('.chip').forEach(ch => {
+      ch.addEventListener('click', e => {
+        const del = e.target.dataset.delcat;
+        if (del) {
+          e.stopPropagation();
+          db.biz.customerCategories = db.biz.customerCategories.filter(x => x !== del);
+          if (custCatFilter === del) custCatFilter = 'ALL';
+          saveDB();
+          renderCustomers(root);
+          return;
+        }
+        custCatFilter = ch.dataset.cat;
+        renderCustomers(root);
+      });
+    });
+    document.getElementById('btnAddCust').onclick = () => openCustomerModal();
+    root.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => openCustomerModal(db.biz.customers.find(x => x.id === b.dataset.edit)));
+    root.querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
+      db.biz.customers = db.biz.customers.filter(x => x.id !== b.dataset.del);
+      saveDB(); renderCustomers(root);
+    });
+  }
 
-    window.openOrderModal = (id = '', presetCustomerId = '') => {
-      const db = loadDB();
-      const o = db.business.orders.find(x => x.id === id) || {
-        customerId: presetCustomerId || (db.business.customers[0]?.id || ''),
-        job: db.business.jobs[0] || '',
-        item: '', qty: 1, unit: db.business.units[0] || 'کیلو',
-        total: '', paid: 0, status: 'registered', date: todayISO()
+  function openCustomerModal(c = null) {
+    const catOpts = db.biz.customerCategories.map(cat => `<option value="${esc(cat)}" ${c?.category===cat?'selected':''}>${esc(cat)}</option>`).join('');
+    openModal(c ? 'ویرایش مشتری' : 'مشتری جدید', `
+      <div class="grid-2">
+        <div class="field"><label>نام مجموعه / مشتری *</label><input id="mcName" value="${esc(c?.name||'')}" /></div>
+        <div class="field"><label>دسته‌بندی</label><select id="mcCat">${catOpts}</select></div>
+        <div class="field"><label>وضعیت همکاری</label><select id="mcStatus">
+          <option ${c?.status==='در حال بررسی'?'selected':''}>در حال بررسی</option>
+          <option ${c?.status==='ارسال نمونه'?'selected':''}>ارسال نمونه</option>
+          <option ${c?.status==='مشتری ثابت'?'selected':''}>مشتری ثابت</option>
+        </select></div>
+        <div class="field"><label>آدرس</label><input id="mcAddr" value="${esc(c?.address||'')}" /></div>
+        <div class="field"><label>نام مدیر / مخاطب اول</label><input id="mcC1N" value="${esc(c?.contact1Name||'')}" /></div>
+        <div class="field"><label>شماره تماس اول</label><input id="mcC1P" value="${esc(c?.contact1Phone||'')}" /></div>
+        <div class="field"><label>نام مدیر / مخاطب دوم (اختیاری)</label><input id="mcC2N" value="${esc(c?.contact2Name||'')}" /></div>
+        <div class="field"><label>شماره تماس دوم (اختیاری)</label><input id="mcC2P" value="${esc(c?.contact2Phone||'')}" /></div>
+      </div>
+      <div class="field" style="margin-top:10px;"><label>مصرفی و قیمت فعلی (یادداشت قیمت‌گیری)</label><textarea id="mcCons" rows="2">${esc(c?.consumption||'')}</textarea></div>
+    `, [
+      { text: 'انصراف', cls: 'secondary', onClick: closeModal },
+      { text: 'ذخیره', onClick: () => {
+        const name = document.getElementById('mcName').value.trim();
+        if (!name) return toast('نام مشتری الزامی است');
+        const obj = {
+          id: c?.id || uid(),
+          name,
+          category: document.getElementById('mcCat').value,
+          status: document.getElementById('mcStatus').value,
+          address: document.getElementById('mcAddr').value.trim(),
+          contact1Name: document.getElementById('mcC1N').value.trim(),
+          contact1Phone: document.getElementById('mcC1P').value.trim(),
+          contact2Name: document.getElementById('mcC2N').value.trim(),
+          contact2Phone: document.getElementById('mcC2P').value.trim(),
+          consumption: document.getElementById('mcCons').value.trim()
+        };
+        if (c) db.biz.customers = db.biz.customers.map(x => x.id === c.id ? obj : x);
+        else db.biz.customers.unshift(obj);
+        saveDB(); closeModal(); render(); toast('ذخیره شد');
+      }}
+    ]);
+  }
+
+  /* Orders with manual adjustment & partial returns */
+  function renderOrders(root) {
+    root.innerHTML = `
+      <div class="panel">
+        <div class="panel-head">
+          <h2>سفارش‌ها و تحویل</h2>
+          <button id="btnAddOrder">+ سفارش جدید</button>
+        </div>
+        ${db.biz.orders.length === 0 ? '<div class="empty">هنوز سفارشی ثبت نشده است.</div>' : db.biz.orders.map(o => {
+          const fin = orderFinalAmount(o);
+          const rem = Math.max(0, fin - (Number(o.paid) || 0));
+          return `
+            <div class="list-item">
+              <div class="item-top">
+                <span class="item-title">${esc(o.customerName)}</span>
+                <span class="badge ${o.status==='تسویه کامل'?'ok':'warn'}">${esc(o.status)}</span>
+              </div>
+              <div class="meta">
+                <div><b>تاریخ:</b> ${esc(o.date)} | <b>اقلام:</b> ${esc(o.items || '-')}</div>
+                <div><b>مبلغ اولیه:</b> ${fmt(o.amount)} | <b>تعدیل/مرجوعی:</b> <span class="${(Number(o.manualAdj)||0)<0?'neg':'pos'}">${fmt(o.manualAdj||0)}</span> ${o.adjNote?`(${esc(o.adjNote)})`:''}</div>
+                <div><b>مبلغ نهایی:</b> <b>${fmt(fin)}</b> | <b>پرداختی:</b> ${fmt(o.paid||0)} | <b>مانده:</b> <b class="${rem>0?'neg':'pos'}">${fmt(rem)}</b></div>
+              </div>
+              <div class="item-actions">
+                <button class="secondary sm" data-edit="${o.id}">ویرایش / مرجوعی و تعدیل دستی</button>
+                <button class="danger sm" data-del="${o.id}">حذف</button>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+    document.getElementById('btnAddOrder').onclick = () => openOrderModal();
+    root.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => openOrderModal(db.biz.orders.find(x => x.id === b.dataset.edit)));
+    root.querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
+      db.biz.orders = db.biz.orders.filter(x => x.id !== b.dataset.del);
+      saveDB(); renderOrders(root);
+    });
+  }
+
+  function openOrderModal(o = null) {
+    const custOpts = db.biz.customers.map(c => `<option value="${esc(c.name)}">${esc(c.name)}</option>`).join('');
+    openModal(o ? 'ویرایش / مرجوعی و تعدیل دستی سفارش' : 'سفارش جدید', `
+      <div class="grid-2">
+        <div class="field"><label>نام مشتری *</label><input id="moCust" list="custDL" value="${esc(o?.customerName||'')}" /><datalist id="custDL">${custOpts}</datalist></div>
+        <div class="field"><label>تاریخ</label><input id="moDate" type="date" value="${esc(o?.date||todayStr())}" /></div>
+        <div class="field"><label>وضعیت سفارش</label><select id="moStatus">
+          <option ${o?.status==='ثبت تلفنی'?'selected':''}>ثبت تلفنی</option>
+          <option ${o?.status==='در حال آماده‌سازی'?'selected':''}>در حال آماده‌سازی</option>
+          <option ${o?.status==='تحویل‌شده'?'selected':''}>تحویل‌شده</option>
+          <option ${o?.status==='تسویه کامل'?'selected':''}>تسویه کامل</option>
+        </select></div>
+        <div class="field"><label>مبلغ اولیه فاکتور</label><input id="moAmt" type="number" value="${esc(o?.amount||0)}" /></div>
+        <div class="field"><label>تعدیل دستی / مرجوعی (مثلاً -50000 یا +20000)</label><input id="moAdj" type="number" value="${esc(o?.manualAdj||0)}" /></div>
+        <div class="field"><label>مبلغ پرداخت‌شده</label><input id="moPaid" type="number" value="${esc(o?.paid||0)}" /></div>
+      </div>
+      <div class="field" style="margin-top:8px;"><label>علت تعدیل / مرجوعی</label><input id="moAdjNote" value="${esc(o?.adjNote||'')}" placeholder="مثلاً نصف کارتن مرجوع شد" /></div>
+      <div class="field" style="margin-top:8px;"><label>اقلام سفارش</label><textarea id="moItems" rows="2">${esc(o?.items||'')}</textarea></div>
+    `, [
+      { text: 'انصراف', cls: 'secondary', onClick: closeModal },
+      { text: 'ذخیره', onClick: () => {
+        const customerName = document.getElementById('moCust').value.trim();
+        if (!customerName) return toast('نام مشتری را وارد کنید');
+        const obj = {
+          id: o?.id || uid(),
+          customerName,
+          date: document.getElementById('moDate').value || todayStr(),
+          status: document.getElementById('moStatus').value,
+          amount: Number(document.getElementById('moAmt').value) || 0,
+          manualAdj: Number(document.getElementById('moAdj').value) || 0,
+          paid: Number(document.getElementById('moPaid').value) || 0,
+          adjNote: document.getElementById('moAdjNote').value.trim(),
+          items: document.getElementById('moItems').value.trim()
+        };
+        if (o) db.biz.orders = db.biz.orders.map(x => x.id === o.id ? obj : x);
+        else db.biz.orders.unshift(obj);
+        saveDB(); closeModal(); render(); toast('سفارش ذخیره شد');
+      }}
+    ]);
+  }
+
+  /* Suppliers & Purchases */
+  function renderSuppliers(root) {
+    root.innerHTML = `
+      <div class="panel">
+        <div class="panel-head">
+          <h2>تأمین‌کننده‌ها (تولیدکننده / بازرگانی)</h2>
+          <button id="btnAddSup">+ تأمین‌کننده</button>
+        </div>
+        ${db.biz.suppliers.length === 0 ? '<div class="empty">تأمین‌کننده‌ای ثبت نشده است.</div>' : db.biz.suppliers.map(s => `
+          <div class="list-item">
+            <div class="item-top"><span class="item-title">${esc(s.name)}</span><span class="badge">${esc(s.type||'عمده‌فروش')}</span></div>
+            <div class="meta">تماس: ${esc(s.phone||'-')} | کالاها: ${esc(s.goods||'-')} | تسویه: ${esc(s.terms||'نقد/نسیه')}</div>
+            <div class="item-actions"><button class="danger sm" data-delsup="${s.id}">حذف</button></div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <h2>ثبت خرید و تأمین بار</h2>
+          <button id="btnAddPur">+ خرید جدید</button>
+        </div>
+        ${db.biz.purchases.length === 0 ? '<div class="empty">خریدی ثبت نشده است.</div>' : db.biz.purchases.map(p => {
+          const rem = Math.max(0, (Number(p.total)||0) - (Number(p.paid)||0));
+          return `
+            <div class="list-item">
+              <div class="item-top"><span class="item-title">${esc(p.supplierName)} — ${esc(p.item)}</span><span class="badge ${rem>0?'bad':'ok'}">${rem>0?'نسیه / مانده':'تسویه'}</span></div>
+              <div class="meta">تاریخ: ${esc(p.date)} | کل خرید: ${fmt(p.total)} | پرداختی: ${fmt(p.paid)} | مانده بدهی: <b class="${rem>0?'neg':'pos'}">${fmt(rem)}</b></div>
+              <div class="item-actions"><button class="danger sm" data-delpur="${p.id}">حذف</button></div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+    document.getElementById('btnAddSup').onclick = () => openModal('تأمین‌کننده جدید', `
+      <div class="grid-2">
+        <div class="field"><label>نام شرکت / شخص *</label><input id="msName" /></div>
+        <div class="field"><label>نوع</label><select id="msType"><option>تولیدکننده</option><option>بازرگانی</option><option>عمده‌فروش</option></select></div>
+        <div class="field"><label>شماره تماس</label><input id="msPhone" /></div>
+        <div class="field"><label>شرایط تسویه</label><input id="msTerms" placeholder="نقد / نسیه" /></div>
+      </div>
+      <div class="field" style="margin-top:8px;"><label>کالاهای قابل تأمین</label><input id="msGoods" /></div>
+    `, [
+      { text: 'انصراف', cls: 'secondary', onClick: closeModal },
+      { text: 'ذخیره', onClick: () => {
+        const name = document.getElementById('msName').value.trim();
+        if (!name) return;
+        db.biz.suppliers.unshift({
+          id: uid(), name,
+          type: document.getElementById('msType').value,
+          phone: document.getElementById('msPhone').value.trim(),
+          terms: document.getElementById('msTerms').value.trim(),
+          goods: document.getElementById('msGoods').value.trim()
+        });
+        saveDB(); closeModal(); renderSuppliers(root);
+      }}
+    ]);
+
+    document.getElementById('btnAddPur').onclick = () => openModal('ثبت خرید بار', `
+      <div class="grid-2">
+        <div class="field"><label>تأمین‌کننده *</label><input id="mpSup" /></div>
+        <div class="field"><label>تاریخ</label><input id="mpDate" type="date" value="${todayStr()}" /></div>
+        <div class="field"><label>کالا و مقدار *</label><input id="mpItem" /></div>
+        <div class="field"><label>مبلغ کل خرید</label><input id="mpTotal" type="number" value="0" /></div>
+        <div class="field"><label>مبلغ پرداخت‌شده</label><input id="mpPaid" type="number" value="0" /></div>
+      </div>
+    `, [
+      { text: 'انصراف', cls: 'secondary', onClick: closeModal },
+      { text: 'ذخیره', onClick: () => {
+        const supplierName = document.getElementById('mpSup').value.trim();
+        const item = document.getElementById('mpItem').value.trim();
+        if (!supplierName || !item) return;
+        db.biz.purchases.unshift({
+          id: uid(), supplierName, item,
+          date: document.getElementById('mpDate').value || todayStr(),
+          total: Number(document.getElementById('mpTotal').value)||0,
+          paid: Number(document.getElementById('mpPaid').value)||0
+        });
+        saveDB(); closeModal(); renderSuppliers(root);
+      }}
+    ]);
+
+    root.querySelectorAll('[data-delsup]').forEach(b => b.onclick = () => {
+      db.biz.suppliers = db.biz.suppliers.filter(x => x.id !== b.dataset.delsup); saveDB(); renderSuppliers(root);
+    });
+    root.querySelectorAll('[data-delpur]').forEach(b => b.onclick = () => {
+      db.biz.purchases = db.biz.purchases.filter(x => x.id !== b.dataset.delpur); saveDB(); renderSuppliers(root);
+    });
+  }
+
+  /* Inventory */
+  function renderInventory(root) {
+    root.innerHTML = `
+      <div class="panel">
+        <div class="panel-head">
+          <h2>انبار و موجودی</h2>
+          <button id="btnAddInv">+ کالای جدید</button>
+        </div>
+        ${db.biz.inventory.length === 0 ? '<div class="empty">کالایی در انبار ثبت نشده است.</div>' : `
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>کالا</th><th>موجودی</th><th>واحد</th><th>نقطه هشدار</th><th>عملیات</th></tr></thead>
+              <tbody>
+                ${db.biz.inventory.map(i => `
+                  <tr>
+                    <td>${esc(i.name)}</td>
+                    <td class="${(Number(i.qty)||0)<=(Number(i.minQty)||0)&&Number(i.minQty)>0?'neg':''}"><b>${fmt(i.qty)}</b></td>
+                    <td>${esc(i.unit)}</td>
+                    <td>${fmt(i.minQty||0)}</td>
+                    <td><button class="secondary sm" data-plus="${i.id}">+۱</button> <button class="secondary sm" data-minus="${i.id}">-۱</button> <button class="danger sm" data-del="${i.id}">حذف</button></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `}
+      </div>
+    `;
+    document.getElementById('btnAddInv').onclick = () => openModal('کالای جدید انبار', `
+      <div class="grid-2">
+        <div class="field"><label>نام کالا *</label><input id="miName" /></div>
+        <div class="field"><label>واحد (کیلو / کارتن / عدد)</label><input id="miUnit" value="کارتن" /></div>
+        <div class="field"><label>موجودی فعلی</label><input id="miQty" type="number" value="0" /></div>
+        <div class="field"><label>هشدار حداقل موجودی</label><input id="miMin" type="number" value="0" /></div>
+      </div>
+    `, [
+      { text: 'انصراف', cls: 'secondary', onClick: closeModal },
+      { text: 'ذخیره', onClick: () => {
+        const name = document.getElementById('miName').value.trim();
+        if (!name) return;
+        db.biz.inventory.unshift({
+          id: uid(), name,
+          unit: document.getElementById('miUnit').value.trim() || 'عدد',
+          qty: Number(document.getElementById('miQty').value)||0,
+          minQty: Number(document.getElementById('miMin').value)||0
+        });
+        saveDB(); closeModal(); renderInventory(root);
+      }}
+    ]);
+    root.querySelectorAll('[data-plus]').forEach(b => b.onclick = () => {
+      const item = db.biz.inventory.find(x => x.id === b.dataset.plus); item.qty = (Number(item.qty)||0)+1; saveDB(); renderInventory(root);
+    });
+    root.querySelectorAll('[data-minus]').forEach(b => b.onclick = () => {
+      const item = db.biz.inventory.find(x => x.id === b.dataset.minus); item.qty = Math.max(0, (Number(item.qty)||0)-1); saveDB(); renderInventory(root);
+    });
+    root.querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
+      db.biz.inventory = db.biz.inventory.filter(x => x.id !== b.dataset.del); saveDB(); renderInventory(root);
+    });
+  }
+
+  /* Business Ledger (overflow-proof) */
+  function renderLedger(root) {
+    const rec = db.biz.ledger.filter(l => l.type==='in' && !l.done).reduce((s,l)=>s+(Number(l.amount)||0),0);
+    const pay = db.biz.ledger.filter(l => l.type==='out' && !l.done).reduce((s,l)=>s+(Number(l.amount)||0),0);
+    root.innerHTML = `
+      <div class="kpi-grid">
+        <div class="kpi"><div class="label">طلب متفرقه باز</div><div class="val pos">${fmt(rec)}</div></div>
+        <div class="kpi"><div class="label">بدهی متفرقه باز</div><div class="val neg">${fmt(pay)}</div></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <h2>حساب کاری (طلب / بدهی)</h2>
+          <button id="btnAddLed">+ مورد جدید</button>
+        </div>
+        ${db.biz.ledger.length === 0 ? '<div class="empty">موردی در حساب کاری ثبت نشده است.</div>' : `
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>طرف حساب</th><th>نوع</th><th>مبلغ</th><th>سررسید</th><th>پیگیری</th><th>وضعیت</th><th>عملیات</th></tr></thead>
+              <tbody>
+                ${db.biz.ledger.map(l => `
+                  <tr>
+                    <td>${esc(l.title)}</td>
+                    <td><span class="badge ${l.type==='in'?'ok':'bad'}">${l.type==='in'?'طلب':'بدهی'}</span></td>
+                    <td>${fmt(l.amount)}</td>
+                    <td>${esc(l.due||'-')}</td>
+                    <td>${esc(l.ref||'-')}</td>
+                    <td>${l.done?'<span class="badge ok">تسویه</span>':'<span class="badge warn">باز</span>'}</td>
+                    <td><button class="secondary sm" data-tog="${l.id}">${l.done?'باز کردن':'تسویه'}</button> <button class="danger sm" data-del="${l.id}">حذف</button></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `}
+      </div>
+    `;
+    document.getElementById('btnAddLed').onclick = () => openModal('ثبت طلب/بدهی کاری', `
+      <div class="grid-2">
+        <div class="field"><label>طرف حساب / عنوان *</label><input id="mlTitle" /></div>
+        <div class="field"><label>نوع</label><select id="mlType"><option value="in">طلب (باید دریافت شود)</option><option value="out">بدهی (باید پرداخت شود)</option></select></div>
+        <div class="field"><label>مبلغ</label><input id="mlAmt" type="number" value="0" /></div>
+        <div class="field"><label>تاریخ سررسید</label><input id="mlDue" type="date" /></div>
+        <div class="field"><label>شماره پیگیری / رسید</label><input id="mlRef" /></div>
+      </div>
+    `, [
+      { text: 'انصراف', cls: 'secondary', onClick: closeModal },
+      { text: 'ذخیره', onClick: () => {
+        const title = document.getElementById('mlTitle').value.trim();
+        if (!title) return;
+        db.biz.ledger.unshift({
+          id: uid(), title,
+          type: document.getElementById('mlType').value,
+          amount: Number(document.getElementById('mlAmt').value)||0,
+          due: document.getElementById('mlDue').value,
+          ref: document.getElementById('mlRef').value.trim(),
+          done: false
+        });
+        saveDB(); closeModal(); renderLedger(root);
+      }}
+    ]);
+    root.querySelectorAll('[data-tog]').forEach(b => b.onclick = () => {
+      const it = db.biz.ledger.find(x => x.id === b.dataset.tog); it.done = !it.done; saveDB(); renderLedger(root);
+    });
+    root.querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
+      db.biz.ledger = db.biz.ledger.filter(x => x.id !== b.dataset.del); saveDB(); renderLedger(root);
+    });
+  }
+
+  /* ================= PERSONAL ================= */
+  function renderPer() {
+    const root = document.getElementById('perContent');
+    if (perTab === 'pLoans') renderLoans(root);
+    else if (perTab === 'pDebts') renderPerDebts(root);
+    else if (perTab === 'pVault') renderVault(root);
+  }
+
+  function renderLoans(root) {
+    const openList = db.per.loans.filter(l => !l.paid);
+    const paidList = db.per.loans.filter(l => l.paid);
+    const list = loanView === 'open' ? openList : paidList;
+
+    root.innerHTML = `
+      <div class="panel">
+        <div class="panel-head">
+          <h2>وام و اقساط</h2>
+          <button id="btnAddLoan">+ قسط / وام جدید</button>
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:12px;">
+          <button class="sm ${loanView==='open'?'':'secondary'}" id="lvOpen">اقساط باز (${fmt(openList.length)})</button>
+          <button class="sm ${loanView==='paid'?'':'secondary'}" id="lvPaid">پرداخت‌شده‌ها (${fmt(paidList.length)})</button>
+        </div>
+        ${list.length === 0 ? '<div class="empty">موردی وجود ندارد.</div>' : list.map(l => `
+          <div class="list-item">
+            <div class="item-top">
+              <span class="item-title">${esc(l.title)}</span>
+              <span class="badge ${l.paid?'ok':'warn'}">${l.paid?'پرداخت شد':'باز'}</span>
+            </div>
+            <div class="meta">
+              مبلغ: <b>${fmt(l.amount)}</b> | سررسید: ${esc(l.due||'-')}
+              ${l.paid ? `<div><b>شماره پیگیری:</b> ${esc(l.tracking||'-')} | <b>تاریخ پرداخت:</b> ${esc(l.paidDate||'-')}</div>` : ''}
+            </div>
+            <div class="item-actions">
+              ${!l.paid ? `<button class="success sm" data-pay="${l.id}">تیک پرداخت شد</button>` : `<button class="secondary sm" data-reopen="${l.id}">برگشت به باز</button>`}
+              <button class="danger sm" data-del="${l.id}">حذف</button>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+    document.getElementById('lvOpen').onclick = () => { loanView = 'open'; renderLoans(root); };
+    document.getElementById('lvPaid').onclick = () => { loanView = 'paid'; renderLoans(root); };
+    document.getElementById('btnAddLoan').onclick = () => openModal('افزودن وام / قسط', `
+      <div class="grid-2">
+        <div class="field"><label>عنوان وام / قسط *</label><input id="loTitle" /></div>
+        <div class="field"><label>مبلغ قسط</label><input id="loAmt" type="number" value="0" /></div>
+        <div class="field"><label>تاریخ سررسید</label><input id="loDue" type="date" /></div>
+      </div>
+    `, [
+      { text: 'انصراف', cls: 'secondary', onClick: closeModal },
+      { text: 'ذخیره', onClick: () => {
+        const title = document.getElementById('loTitle').value.trim();
+        if (!title) return;
+        db.per.loans.unshift({ id: uid(), title, amount: Number(document.getElementById('loAmt').value)||0, due: document.getElementById('loDue').value, paid: false, tracking: '', paidDate: '' });
+        saveDB(); closeModal(); renderLoans(root);
+      }}
+    ]);
+    root.querySelectorAll('[data-pay]').forEach(b => b.onclick = () => {
+      const it = db.per.loans.find(x => x.id === b.dataset.pay);
+      openModal('ثبت پرداخت قسط', `
+        <div class="field"><label>شماره پیگیری تراکنش</label><input id="payRef" placeholder="برای اثبات پرداخت وارد کنید" /></div>
+        <div class="field" style="margin-top:8px;"><label>تاریخ پرداخت</label><input id="payDate" type="date" value="${todayStr()}" /></div>
+      `, [
+        { text: 'انصراف', cls: 'secondary', onClick: closeModal },
+        { text: 'تایید و انتقال به پرداخت‌شده‌ها', cls: 'success', onClick: () => {
+          it.paid = true;
+          it.tracking = document.getElementById('payRef').value.trim();
+          it.paidDate = document.getElementById('payDate').value || todayStr();
+          saveDB(); closeModal(); renderLoans(root); toast('به بخش پرداخت‌شده‌ها منتقل شد');
+        }}
+      ]);
+    });
+    root.querySelectorAll('[data-reopen]').forEach(b => b.onclick = () => {
+      const it = db.per.loans.find(x => x.id === b.dataset.reopen); it.paid = false; saveDB(); renderLoans(root);
+    });
+    root.querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
+      db.per.loans = db.per.loans.filter(x => x.id !== b.dataset.del); saveDB(); renderLoans(root);
+    });
+  }
+
+  function renderPerDebts(root) {
+    root.innerHTML = `
+      <div class="panel">
+        <div class="panel-head"><h2>طلب و بدهی آشنایان</h2><button id="btnAddPD">+ مورد جدید</button></div>
+        ${db.per.debts.length === 0 ? '<div class="empty">موردی ثبت نشده است.</div>' : db.per.debts.map(d => `
+          <div class="list-item">
+            <div class="item-top"><span class="item-title">${esc(d.person)}</span><span class="badge ${d.type==='in'?'ok':'bad'}">${d.type==='in'?'طلب':'بدهی'}</span></div>
+            <div class="meta">مبلغ: ${fmt(d.amount)} | پیگیری: ${esc(d.ref||'-')} | وضعیت: ${d.done?'تسویه':'باز'}</div>
+            <div class="item-actions">
+              <button class="secondary sm" data-tog="${d.id}">${d.done?'باز کردن':'تسویه'}</button>
+              <button class="danger sm" data-del="${d.id}">حذف</button>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+    document.getElementById('btnAddPD').onclick = () => openModal('طلب/بدهی شخصی جدید', `
+      <div class="grid-2">
+        <div class="field"><label>نام شخص *</label><input id="pdName" /></div>
+        <div class="field"><label>نوع</label><select id="pdType"><option value="in">طلب از او</option><option value="out">بدهی به او</option></select></div>
+        <div class="field"><label>مبلغ</label><input id="pdAmt" type="number" value="0" /></div>
+        <div class="field"><label>شماره پیگیری / توضیح</label><input id="pdRef" /></div>
+      </div>
+    `, [
+      { text: 'انصراف', cls: 'secondary', onClick: closeModal },
+      { text: 'ذخیره', onClick: () => {
+        const person = document.getElementById('pdName').value.trim();
+        if (!person) return;
+        db.per.debts.unshift({ id: uid(), person, type: document.getElementById('pdType').value, amount: Number(document.getElementById('pdAmt').value)||0, ref: document.getElementById('pdRef').value.trim(), done: false });
+        saveDB(); closeModal(); renderPerDebts(root);
+      }}
+    ]);
+    root.querySelectorAll('[data-tog]').forEach(b => b.onclick = () => {
+      const it = db.per.debts.find(x => x.id === b.dataset.tog); it.done = !it.done; saveDB(); renderPerDebts(root);
+    });
+    root.querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
+      db.per.debts = db.per.debts.filter(x => x.id !== b.dataset.del); saveDB(); renderPerDebts(root);
+    });
+  }
+
+  function renderVault(root) {
+    const filtered = vaultCatFilter === 'ALL' ? db.per.vault : db.per.vault.filter(v => v.category === vaultCatFilter);
+    root.innerHTML = `
+      <div class="panel">
+        <div class="panel-head"><h2>صندوقچه رمزها</h2><button id="btnAddVault">+ رمز جدید</button></div>
+        <div class="chip-bar">
+          <div class="chip ${vaultCatFilter==='ALL'?'active':''}" data-vc="ALL">همه</div>
+          ${db.per.vaultCategories.map(c => `<div class="chip ${vaultCatFilter===c?'active':''}" data-vc="${esc(c)}">${esc(c)}</div>`).join('')}
+        </div>
+        ${filtered.length === 0 ? '<div class="empty">رمزی ذخیره نشده است.</div>' : filtered.map(v => `
+          <div class="list-item">
+            <div class="item-top"><span class="item-title">${esc(v.title)}</span><span class="badge">${esc(v.category)}</span></div>
+            <div class="meta">نام کاربری: ${esc(v.user||'-')} | رمز: <code>${esc(v.pass)}</code></div>
+            <div class="item-actions">
+              <button class="secondary sm" data-copy="${esc(v.pass)}">کپی رمز</button>
+              <button class="danger sm" data-del="${v.id}">حذف</button>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+    root.querySelectorAll('.chip').forEach(c => c.onclick = () => { vaultCatFilter = c.dataset.vc; renderVault(root); });
+    document.getElementById('btnAddVault').onclick = () => openModal('افزودن رمز جدید', `
+      <div class="grid-2">
+        <div class="field"><label>عنوان *</label><input id="vtTitle" /></div>
+        <div class="field"><label>دسته‌بندی</label><select id="vtCat">${db.per.vaultCategories.map(c=>`<option>${esc(c)}</option>`).join('')}</select></div>
+        <div class="field"><label>نام کاربری / ایمیل</label><input id="vtUser" /></div>
+        <div class="field"><label>رمز عبور *</label><input id="vtPass" /></div>
+      </div>
+    `, [
+      { text: 'انصراف', cls: 'secondary', onClick: closeModal },
+      { text: 'ذخیره', onClick: () => {
+        const title = document.getElementById('vtTitle').value.trim();
+        const pass = document.getElementById('vtPass').value;
+        if (!title || !pass) return;
+        db.per.vault.unshift({ id: uid(), title, category: document.getElementById('vtCat').value, user: document.getElementById('vtUser').value.trim(), pass });
+        saveDB(); closeModal(); renderVault(root);
+      }}
+    ]);
+    root.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => {
+      navigator.clipboard?.writeText(b.dataset.copy); toast('رمز کپی شد');
+    });
+    root.querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
+      db.per.vault = db.per.vault.filter(x => x.id !== b.dataset.del); saveDB(); renderVault(root);
+    });
+  }
+
+  /* Settings + Export/Import */
+  document.getElementById('btnSettings').onclick = () => {
+    openModal('تنظیمات و پشتیبان‌گیری', `
+      <div class="field">
+        <label>نام برنامه (قابل تغییر برای استفاده شخصی یا دیگران)</label>
+        <input id="setAppName" value="${esc(db.settings.appName)}" />
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+        <button id="expJson" class="sm">خروجی JSON (بکاپ کامل)</button>
+        <button id="expCsv" class="sm success">خروجی اکسل CSV (مشتریان)</button>
+        <button id="expTxt" class="sm secondary">خروجی متنی TXT (نوت‌پد)</button>
+      </div>
+      <div class="field" style="margin-top:12px;">
+        <label>ورود فایل بکاپ JSON</label>
+        <input id="impFile" type="file" accept=".json,.txt" />
+      </div>
+    `, [
+      { text: 'بستن', cls: 'secondary', onClick: closeModal },
+      { text: 'ذخیره نام برنامه', onClick: () => {
+        const n = document.getElementById('setAppName').value.trim();
+        if (n) { db.settings.appName = n; saveDB(); applyThemeAndBrand(); toast('نام برنامه ذخیره شد'); }
+        closeModal();
+      }}
+    ]);
+
+    document.getElementById('expJson').onclick = () => downloadFile('backup.json', JSON.stringify(db, null, 2), 'application/json');
+    document.getElementById('expCsv').onclick = () => {
+      const header = ['نام مشتری','دسته','وضعیت','مدیر ۱','شماره ۱','مدیر ۲','شماره ۲','آدرس','مصرفی و قیمت'];
+      const rows = db.biz.customers.map(c => [c.name,c.category,c.status,c.contact1Name,c.contact1Phone,c.contact2Name,c.contact2Phone,c.address,c.consumption].map(v => `"${String(v||'').replace(/"/g,'""')}"`).join(','));
+      downloadFile('customers.csv', '\uFEFF' + [header.join(','), ...rows].join('\r\n'), 'text/csv;charset=utf-8');
+    };
+    document.getElementById('expTxt').onclick = () => {
+      const lines = [
+        `=== ${db.settings.appName} ===`,
+        `--- مشتریان (${db.biz.customers.length}) ---`,
+        ...db.biz.customers.map(c => `${c.name} [${c.category}] | ${c.contact1Name} ${c.contact1Phone} | ${c.address}`),
+        `--- سفارش‌ها (${db.biz.orders.length}) ---`,
+        ...db.biz.orders.map(o => `${o.date} | ${o.customerName} | نهایی: ${orderFinalAmount(o)} | پرداختی: ${o.paid} | ${o.status}`)
+      ];
+      downloadFile('report.txt', lines.join('\n'), 'text/plain;charset=utf-8');
+    };
+    document.getElementById('impFile').onchange = e => {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const parsed = JSON.parse(r.result);
+          if (parsed.biz && parsed.per) { db = parsed; saveDB(); applyThemeAndBrand(); render(); toast('بکاپ بازیابی شد'); closeModal(); }
+        } catch { toast('فرمت فایل نامعتبر است'); }
       };
-      openModal(`
-        <h3 style="margin:0 0 14px;">${id ? t('edit') : t('addOrder')}</h3>
-        <div class="grid-2">
-          <div class="field"><label>${t('custName')}</label>
-            <select id="mOrdCust"><option value="">---</option>${db.business.customers.map(cu => `<option value="${esc(cu.id)}" ${cu.id === o.customerId ? 'selected' : ''}>${esc(cu.name)}</option>`).join('')}</select>
-          </div>
-          <div class="field"><label>${t('bizLine')}</label>
-            <select id="mOrdJob">${db.business.jobs.map(j => `<option value="${esc(j)}" ${j === o.job ? 'selected' : ''}>${esc(j)}</option>`).join('')}</select>
-          </div>
-        </div>
-        <div class="field"><label>${t('item')}</label><input id="mOrdItem" value="${esc(o.item)}" placeholder="مثال: زغال لیمو" /></div>
-        <div class="grid-2">
-          <div class="field"><label>${t('qty')}</label><input id="mOrdQty" type="number" step="any" value="${esc(o.qty)}" /></div>
-          <div class="field"><label>${t('unit')}</label>
-            <select id="mOrdUnit">${db.business.units.map(u => `<option value="${esc(u)}" ${u === o.unit ? 'selected' : ''}>${esc(u)}</option>`).join('')}</select>
-          </div>
-        </div>
-        <div class="grid-2">
-          <div class="field"><label>${t('totalPrice')}</label><input id="mOrdTotal" type="number" value="${esc(o.total)}" /></div>
-          <div class="field"><label>${t('paidAmount')}</label><input id="mOrdPaid" type="number" value="${esc(o.paid)}" /></div>
-        </div>
-        <div class="grid-2">
-          <div class="field"><label>${t('status')}</label>
-            <select id="mOrdStatus">
-              <option value="registered" ${o.status === 'registered' ? 'selected' : ''}>${t('stRegistered')}</option>
-              <option value="delivered" ${o.status === 'delivered' ? 'selected' : ''}>${t('stDelivered')}</option>
-              <option value="settled" ${o.status === 'settled' ? 'selected' : ''}>${t('stSettled')}</option>
-            </select>
-          </div>
-          <div class="field"><label>${t('date')}</label><input id="mOrdDate" type="date" value="${esc(o.date)}" dir="ltr" /></div>
-        </div>
-        <div class="row" style="justify-content:flex-end;">
-          <button class="btn btn-soft" onclick="closeModal()">${t('cancel')}</button>
-          <button class="btn btn-primary" onclick="saveOrder('${esc(id)}')">${t('save')}</button>
-        </div>
-      `);
+      r.readAsText(f);
     };
+  };
 
-    window.saveOrder = (id) => {
-      const db = loadDB();
-      const total = Number(document.getElementById('mOrdTotal').value || 0);
-      const paid = Number(document.getElementById('mOrdPaid').value || 0);
-      let status = document.getElementById('mOrdStatus').value;
-      if (total > 0 && paid >= total) status = 'settled';
-      const obj = {
-        id: id || uid(),
-        customerId: document.getElementById('mOrdCust').value,
-        job: document.getElementById('mOrdJob').value,
-        item: document.getElementById('mOrdItem').value.trim(),
-        qty: Number(document.getElementById('mOrdQty').value || 1),
-        unit: document.getElementById('mOrdUnit').value,
-        total, paid, status,
-        date: document.getElementById('mOrdDate').value || todayISO()
-      };
-      if (!obj.item) return;
-      if (id) {
-        const idx = db.business.orders.findIndex(x => x.id === id);
-        if (idx >= 0) db.business.orders[idx] = obj;
-      } else db.business.orders.unshift(obj);
-      saveDB(db); closeModal(); renderMain(); showToast(t('save'));
-    };
+  function downloadFile(name, content, type) {
+    const blob = new Blob([content], { type });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
 
-    window.deleteOrder = (id) => {
-      const db = loadDB();
-      db.business.orders = db.business.orders.filter(x => x.id !== id);
-      saveDB(db); renderMain();
-    };
-
-    // ---------- DEBTS (isolated by scope) ----------
-    function renderDebts(c, db, scope) {
-      const list = db[scope].debts;
-      c.innerHTML = `
-        <div class="glass-card">
-          <div class="card-title">
-            <span>${scope === 'business' ? t('tabBizDebts') : t('tabPersDebts')} (${fmtNum(list.length)})</span>
-            <button class="btn btn-primary btn-sm" onclick="openDebtModal('${scope}')">+ ${t('add')}</button>
-          </div>
-          ${list.length === 0
-            ? `<div class="empty-state">${t('empty')}</div>`
-            : list.map(d => {
-              const rem = Math.max(0, Number(d.amount || 0) - Number(d.paid || 0));
-              return `
-                <div class="list-item">
-                  <div class="between">
-                    <div>
-                      <strong>${esc(d.person)}</strong>
-                      <span class="badge ${d.type === 'credit' ? 'badge-emerald' : 'badge-rose'}" style="margin-inline-start:6px;">
-                        ${d.type === 'credit' ? t('credit') : t('debt')}
-                      </span>
-                    </div>
-                    <div class="row" style="gap:4px;">
-                      <button class="btn btn-soft btn-sm" onclick="openDebtModal('${scope}', '${esc(d.id)}')">${t('edit')}</button>
-                      <button class="btn btn-rose btn-sm" onclick="deleteDebt('${scope}', '${esc(d.id)}')">${t('delete')}</button>
-                    </div>
-                  </div>
-                  <div class="row" style="justify-content:space-between;margin-top:8px;font-size:12.5px;">
-                    <span>${t('amount')}: <strong>${fmtNum(d.amount)}</strong></span>
-                    <span>${t('paidAmount')}: <strong>${fmtNum(d.paid)}</strong></span>
-                    <span style="color:${rem > 0 ? 'var(--rose)' : 'var(--emerald)'};">${t('remaining')}: <strong>${fmtNum(rem)}</strong></span>
-                  </div>
-                  <div class="xs" style="margin-top:6px;">
-                    ${d.date ? `📅 ${esc(d.date)} • ` : ''}${d.reason ? esc(d.reason) : ''}
-                    ${d.trackingNo ? ` • 🧾 ${esc(d.trackingNo)}` : ''}
-                  </div>
-                </div>
-              `;
-            }).join('')
-          }
-        </div>
-      `;
-    }
-
-    window.openDebtModal = (scope, id = '') => {
-      const db = loadDB();
-      const d = db[scope].debts.find(x => x.id === id) || { person: '', type: 'credit', amount: '', paid: 0, date: todayISO(), reason: '', trackingNo: '' };
-      openModal(`
-        <h3 style="margin:0 0 14px;">${id ? t('edit') : t('add')}</h3>
-        <div class="grid-2">
-          <div class="field"><label>${t('person')}</label><input id="mDebtPerson" value="${esc(d.person)}" /></div>
-          <div class="field"><label>${t('type')}</label>
-            <select id="mDebtType">
-              <option value="credit" ${d.type === 'credit' ? 'selected' : ''}>${t('credit')}</option>
-              <option value="debt" ${d.type === 'debt' ? 'selected' : ''}>${t('debt')}</option>
-            </select>
-          </div>
-        </div>
-        <div class="grid-2">
-          <div class="field"><label>${t('amount')}</label><input id="mDebtAmount" type="number" value="${esc(d.amount)}" /></div>
-          <div class="field"><label>${t('paidAmount')}</label><input id="mDebtPaid" type="number" value="${esc(d.paid)}" /></div>
-        </div>
-        <div class="grid-2"
-...
+  showAuth();
+})();
+</script>
+</body>
+</html>
