@@ -11,7 +11,7 @@
     --r:16px;
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
-  body{margin:0; font-family:Tahoma,Vazirmatn,sans-serif; background:var(--bg); color:var(--ink); padding-bottom:92px;}
+  body{margin:0; font-family:Tahoma,Vazirmatn,sans-serif; background:var(--bg); color:var(--ink); padding-bottom:96px;}
   header{position:sticky; top:0; z-index:20; background:rgba(11,17,32,.95); backdrop-filter:blur(10px);
     border-bottom:1px solid var(--line); padding:12px 14px; display:flex; align-items:center; justify-content:space-between; gap:8px;}
   .brand{display:flex; align-items:center; gap:8px; font-weight:700; font-size:16px;}
@@ -24,11 +24,11 @@
   .btn.danger{background:var(--danger);}
   .btn.sm{padding:8px 12px; font-size:12px; border-radius:10px;}
   .btn.block{width:100%;}
-  main{padding:14px; max-width:960px; margin:0 auto;}
+  main{padding:14px; max-width:980px; margin:0 auto;}
   .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:10px;}
-  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:14px; margin-bottom:12px; box-shadow:0 4px 16px rgba(0,0,0,.18);}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:14px; margin-bottom:12px;}
   .kpi{background:linear-gradient(145deg,#16233d,#111a2e); border:1px solid var(--line); border-radius:16px; padding:14px;}
-  .kpi-num{font-size:20px; font-weight:700; margin-top:6px;}
+  .kpi-num{font-size:19px; font-weight:700; margin-top:6px;}
   .muted{color:var(--muted); font-size:12px; line-height:1.6;}
   .row{display:flex; gap:8px; flex-wrap:wrap; align-items:center;}
   .between{justify-content:space-between;}
@@ -38,38 +38,33 @@
   table{width:100%; border-collapse:collapse; font-size:12px; margin-top:8px;}
   th,td{border-bottom:1px solid var(--line); padding:9px 6px; text-align:right;}
   .pill{display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; font-size:12px; background:var(--card2); border:1px solid var(--line);}
+  .subtabs{display:flex; gap:6px; overflow-x:auto; margin-bottom:12px; padding-bottom:4px;}
+  .subtabs button{background:var(--card2); color:var(--muted); border:1px solid var(--line); border-radius:12px; padding:9px 14px; font-size:12px; font-weight:700; cursor:pointer; font-family:inherit; white-space:nowrap;}
+  .subtabs button.active{background:rgba(16,185,129,.2); color:#34d399; border-color:#10b981;}
   .ok{color:#34d399;} .warn-txt{color:#fbbf24;} .bad{color:#f87171;}
   .nav{position:fixed; bottom:0; left:0; right:0; z-index:30; background:rgba(11,17,32,.98);
     border-top:1px solid var(--line); display:flex; overflow-x:auto; padding:6px 8px; gap:6px;}
   .nav button{flex:1 0 72px; background:transparent; color:var(--muted); border:none; border-radius:12px;
-    padding:9px 6px; font-size:11px; font-weight:700; cursor:pointer; font-family:inherit; transition:.15s;}
+    padding:9px 6px; font-size:11px; font-weight:700; cursor:pointer; font-family:inherit;}
   .nav button.active{background:rgba(16,185,129,.16); color:var(--accent); border:1px solid rgba(16,185,129,.35);}
   .gate{position:fixed; inset:0; z-index:60; background:radial-gradient(circle at top,#1e2f52,#090e19 70%);
     display:flex; align-items:center; justify-content:center; padding:16px;}
   .gate-box{width:100%; max-width:440px; background:var(--card); border:1px solid var(--line); border-radius:22px; padding:22px;}
   .gate-choice{border:1px solid var(--line); background:var(--card2); border-radius:18px; padding:18px; margin-top:12px; cursor:pointer;}
-  .gate-choice:active{border-color:var(--accent); transform:scale(.99);}
   .hidden{display:none!important;}
   .toast{position:fixed; top:68px; left:50%; transform:translateX(-50%); z-index:90; background:#065f46;
-    color:#ecfdf5; padding:10px 18px; border-radius:999px; font-size:13px; box-shadow:0 8px 24px rgba(0,0,0,.4);}
+    color:#ecfdf5; padding:10px 18px; border-radius:999px; font-size:13px;}
   .modal{position:fixed; inset:0; z-index:75; background:rgba(0,0,0,.72); display:flex; align-items:center; justify-content:center; padding:14px;}
-  .modal-box{width:100%; max-width:520px; max-height:92vh; overflow-y:auto; background:#fff; color:#111; border-radius:18px; padding:18px;}
+  .modal-box{width:100%; max-width:540px; max-height:92vh; overflow-y:auto; background:#fff; color:#111; border-radius:18px; padding:18px;}
   .inv-table{width:100%; border-collapse:collapse; margin-top:12px; font-size:13px;}
   .inv-table th,.inv-table td{border:1px solid #cbd5e1; padding:8px; text-align:right;}
   .inv-table th{background:#f1f5f9;}
-  @media print{
-    body *{visibility:hidden;}
-    #invoicePrintArea, #invoicePrintArea *{visibility:visible;}
-    #invoicePrintArea{position:fixed; inset:0; background:#fff; color:#111; padding:20px;}
-    .no-print{display:none!important;}
-  }
 </style>
 </head>
 <body>
 
 <div id="toast" class="toast hidden"></div>
 
-<!-- صفحه ورود -->
 <div id="gate" class="gate">
   <div class="gate-box">
     <div class="row between">
@@ -79,17 +74,14 @@
       </div>
       <span class="badge" id="gateDate"></span>
     </div>
-
     <div class="gate-choice" onclick="enterBusiness()">
       <div style="font-weight:700;font-size:16px;">🏢 فضای کسب‌وکار</div>
-      <div class="muted" style="margin-top:4px;">داشبورد، سفارش، فاکتور PDF، کالا، طلب/بدهی و مشتری</div>
+      <div class="muted" style="margin-top:4px;">داشبورد روزانه، سفارش، فاکتور PDF، کالا، طلب/بدهی و مشتری</div>
     </div>
-
     <div class="gate-choice" onclick="openPrivateGate()">
-      <div style="font-weight:700;font-size:16px;">🔐 فضای شخصی و وام‌ها</div>
-      <div class="muted" style="margin-top:4px;">وام و اقساط، صندوق رمز و یادداشت‌های خصوصی</div>
+      <div style="font-weight:700;font-size:16px;">🔐 فضای شخصی</div>
+      <div class="muted" style="margin-top:4px;">وام و اقساط صفحه‌بندی‌شده، صندوق رمز و تنظیم قفل</div>
     </div>
-
     <div id="pinBox" class="card hidden" style="margin-top:12px;">
       <label>رمز فضای شخصی</label>
       <input id="pinInput" type="password" inputmode="numeric" placeholder="رمز خود را وارد کنید" />
@@ -123,13 +115,13 @@
 
 <nav id="bottomNav" class="nav"></nav>
 
-<!-- مودال پیش‌نمایش و تنظیمات فاکتور PDF -->
+<!-- مودال فاکتور PDF -->
 <div id="invoiceModal" class="modal hidden">
   <div class="modal-box">
-    <div class="no-print" style="margin-bottom:12px; background:#f8fafc; padding:10px; border-radius:12px; border:1px solid #e2e8f0;">
+    <div style="margin-bottom:12px; background:#f8fafc; padding:10px; border-radius:12px; border:1px solid #e2e8f0;">
       <b style="font-size:13px;">تنظیمات فاکتور</b>
       <div style="margin-top:6px; font-size:12px;">
-        <label style="color:#334155; display:inline-flex; align-items:center; gap:6px; margin-left:10px;">
+        <label style="color:#334155; display:inline-flex; align-items:center; gap:6px; margin:0;">
           <input id="invShowSeller" type="checkbox" style="width:auto; margin:0;" onchange="refreshInvoiceView()" /> نمایش نام فروشنده
         </label>
         <div style="margin-top:6px;">
@@ -142,18 +134,36 @@
         </div>
       </div>
     </div>
-
     <div id="invoicePrintArea"></div>
-
-    <div class="row no-print" style="margin-top:14px;">
-      <button class="btn" style="flex:1;" onclick="window.print()">چاپ / ذخیره PDF</button>
+    <div class="row" style="margin-top:14px;">
+      <button class="btn" style="flex:1;" onclick="exportInvoicePDF()">ذخیره / چاپ PDF</button>
       <button class="btn sec" style="flex:1; background:#334155;" onclick="closeInvoice()">بستن</button>
     </div>
   </div>
 </div>
 
+<!-- مودال ویرایش سفارش -->
+<div id="editOrderModal" class="modal hidden">
+  <div class="modal-box" style="background:#131c31; color:#f1f5f9;">
+    <h3>ویرایش سفارش</h3>
+    <label>تخفیف (تومان)</label><input id="eoDiscount" type="number" />
+    <label>پرداختی (تومان)</label><input id="eoPaid" type="number" />
+    <label>وضعیت سفارش</label>
+    <select id="eoStatus">
+      <option value="pending">تحویل‌نشده</option>
+      <option value="incomplete">تکمیل‌نشده</option>
+      <option value="delivered">تحویل‌شده</option>
+    </select>
+    <label>توضیحات</label><input id="eoNote" />
+    <div class="row" style="margin-top:12px;">
+      <button class="btn" style="flex:1;" onclick="saveOrderEdit()">ذخیره تغییرات</button>
+      <button class="btn sec" style="flex:1;" onclick="closeEditOrder()">انصراف</button>
+    </div>
+  </div>
+</div>
+
 <script>
-const STORAGE_KEY = 'avan_platform_v2';
+const STORAGE_KEY = 'avan_platform_v3';
 const DEFAULT_TABS = [
   {id:'dashboard', label:'داشبورد'},
   {id:'order', label:'سفارش'},
@@ -168,7 +178,10 @@ function jDate(date = new Date()){
   try{ return new Intl.DateTimeFormat('fa-IR-u-ca-persian',{year:'numeric',month:'2-digit',day:'2-digit'}).format(date); }
   catch(e){ return date.toISOString().slice(0,10); }
 }
-function todayKey(){ return new Date().toISOString().slice(0,10); }
+function dayKey(d = new Date()){
+  const y=d.getFullYear(), m=String(d.getMonth()+1).padStart(2,'0'), day=String(d.getDate()).padStart(2,'0');
+  return `${y}-${m}-${day}`;
+}
 function money(n){ return Number(n||0).toLocaleString('fa-IR') + ' تومان'; }
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.remove('hidden'); setTimeout(()=>el.classList.add('hidden'),2400); }
 
@@ -176,23 +189,28 @@ function makeBizData(name){
   return {
     name,
     sellerName: '',
+    lastRolloverDay: dayKey(),
     units:['کارتن','کیسه','کیلو','بسته','عدد'],
-    suppliers:[],
-    purchases:[],
+    categories:['کافه','دخانیات','سوپرمارکت','عمومی'],
     items:[],
-    customers:[], // {id,fullName,shopName,phone,cat,vip,note}
-    orders:[],    // {id,custId,items:[{itemId,name,unit,qty,price}],discount,paid,delivered,date,isoDate,note}
-    debts:[],     // {id,type:'debt'|'credit',person,amount,paidTotal,logs:[{date,desc,amount}]}
-    calls:[],     // {id,custId,name,phone,done,date}
-    smsConfig:{provider:'',apiKey:''}
+    customers:[], // {id,fullName,shopName,phone,cat,vip,lastCallDay}
+    orders:[],    // {id,custId,items,discount,paid,status:'pending'|'incomplete'|'delivered',date,dayKey,isoDate,note}
+    archiveByDay:{}, // { '2026-12-27': { jDate, orders:[...], sales, profit } }
+    debts:[]
   };
 }
 
 let state = loadState();
-let currentMode = 'business';
 let activeTab = 'dashboard';
+let ordersSubTab = 'pending';
+let moreSubTab = 'backup';
+let privateSubTab = 'loans';
+let loanPage = 1;
 let draftOrderItems = [];
 let currentInvoiceOrderId = null;
+let editingOrderId = null;
+let custSearch = '';
+let custCatFilter = '';
 
 function loadState(){
   try{
@@ -200,299 +218,282 @@ function loadState(){
     if(raw) return JSON.parse(raw);
   }catch(e){}
   return {
-    schemaVersion:'2.0',
+    schemaVersion:'3.0',
     activeBizId:'biz_1',
     tabsOrder:DEFAULT_TABS.map(t=>t.id),
     businesses:{ biz_1: makeBizData('پخش زغال') },
-    privateVault:{
-      pin:'', // خالی یعنی هنوز رمزی گذاشته نشده و مستقیم باز می‌شود
-      categories:['ایمیل','حساب بانکی','پنل‌ها','شخصی'],
-      secrets:[],
-      loans:[] // وام و اقساط منتقل‌شده به فضای شخصی
-    }
+    privateVault:{ pin:'', categories:['ایمیل','حساب بانکی','پنل‌ها'], secrets:[], loans:[] }
   };
 }
 function saveState(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
 function biz(){ return state.businesses[state.activeBizId]; }
+function orderTotal(o){ return Math.max(0, o.items.reduce((s,i)=>s+i.qty*i.price,0) - Number(o.discount||0)); }
+
+// ---------- ریست و آرشیو خودکار ساعت ۲۴:۰۰ ----------
+function runDailyRolloverIfNeeded(){
+  const today = dayKey();
+  let changed = false;
+  Object.values(state.businesses).forEach(b=>{
+    if(!b.archiveByDay) b.archiveByDay = {};
+    if(b.lastRolloverDay && b.lastRolloverDay !== today){
+      const oldOrders = b.orders.filter(o=>o.dayKey !== today);
+      const finishedOld = oldOrders.filter(o=>o.status==='delivered');
+      const remainingOld = oldOrders.filter(o=>o.status!=='delivered').map(o=>({...o, status:'incomplete'}));
+      if(finishedOld.length){
+        const prev = b.archiveByDay[b.lastRolloverDay] || { jDate: finishedOld[0].date, orders:[], sales:0 };
+        prev.orders.push(...finishedOld);
+        prev.sales += finishedOld.reduce((s,o)=>s+orderTotal(o),0);
+        b.archiveByDay[b.lastRolloverDay] = prev;
+      }
+      b.orders = [...remainingOld, ...b.orders.filter(o=>o.dayKey === today)];
+      b.lastRolloverDay = today;
+      changed = true;
+    } else if(!b.lastRolloverDay){
+      b.lastRolloverDay = today;
+      changed = true;
+    }
+  });
+  if(changed) saveState();
+}
+
+function triggerFileDownload(filename, content, mime){
+  if(window.AndroidBridge && typeof window.AndroidBridge.saveFile === 'function'){
+    window.AndroidBridge.saveFile(filename, content, mime);
+    toast('فایل در حافظه گوشی ذخیره شد');
+    return;
+  }
+  const blob = new Blob([content],{type:mime});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href=url; a.download=filename; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
 
 document.getElementById('gateDate').textContent = jDate();
+runDailyRolloverIfNeeded();
 
-// ---------- ورود و قفل ----------
 function enterBusiness(){
-  currentMode = 'business';
+  runDailyRolloverIfNeeded();
   document.getElementById('gate').classList.add('hidden');
-  document.getElementById('modeBadge').textContent = 'کسب‌وکار';
+  document.getElementById('modeBadge').textContent='کسب‌وکار';
   document.getElementById('bizBadge').classList.remove('hidden');
   document.getElementById('bottomNav').classList.remove('hidden');
   switchTab(state.tabsOrder[0] || 'dashboard');
 }
 function openPrivateGate(){
-  if(!state.privateVault.pin){
-    enterPrivate();
-    toast('رمزی تعیین نشده؛ می‌توانید داخل همین بخش رمز بگذارید');
-    return;
-  }
+  if(!state.privateVault.pin){ enterPrivate(); toast('رمزی ثبت نشده؛ در تب «قفل» رمز بگذارید'); return; }
   document.getElementById('pinBox').classList.remove('hidden');
 }
 function verifyPin(){
-  const v = document.getElementById('pinInput').value.trim();
-  if(v === state.privateVault.pin){ enterPrivate(); }
+  if(document.getElementById('pinInput').value.trim()===state.privateVault.pin) enterPrivate();
   else toast('رمز اشتباه است');
 }
 function enterPrivate(){
-  currentMode = 'private';
   document.getElementById('gate').classList.add('hidden');
   document.getElementById('pinBox').classList.add('hidden');
-  document.getElementById('modeBadge').textContent = 'فضای شخصی';
+  document.getElementById('modeBadge').textContent='فضای شخصی';
   document.getElementById('bizBadge').classList.add('hidden');
   document.getElementById('bottomNav').classList.add('hidden');
   document.querySelectorAll('.tab').forEach(s=>s.classList.add('hidden'));
   document.getElementById('tab-private').classList.remove('hidden');
   renderPrivate();
 }
-function backToGate(){
-  document.getElementById('gate').classList.remove('hidden');
-  document.getElementById('pinInput').value = '';
-}
+function backToGate(){ document.getElementById('gate').classList.remove('hidden'); document.getElementById('pinInput').value=''; }
 
 function renderNav(){
-  const nav = document.getElementById('bottomNav');
-  const map = Object.fromEntries(DEFAULT_TABS.map(t=>[t.id,t.label]));
-  nav.innerHTML = state.tabsOrder.map(id=>`
-    <button class="${id===activeTab?'active':''}" onclick="switchTab('${id}')">${map[id]||id}</button>
-  `).join('');
-  document.getElementById('bizBadge').textContent = biz().name;
+  const nav=document.getElementById('bottomNav');
+  const map=Object.fromEntries(DEFAULT_TABS.map(t=>[t.id,t.label]));
+  nav.innerHTML=state.tabsOrder.map(id=>`<button class="${id===activeTab?'active':''}" onclick="switchTab('${id}')">${map[id]||id}</button>`).join('');
+  document.getElementById('bizBadge').textContent=biz().name;
 }
 function switchTab(id){
-  activeTab = id;
+  runDailyRolloverIfNeeded();
+  activeTab=id;
   document.querySelectorAll('.tab').forEach(s=>s.classList.add('hidden'));
-  const el = document.getElementById('tab-'+id);
-  if(el) el.classList.remove('hidden');
+  document.getElementById('tab-'+id)?.classList.remove('hidden');
   renderNav();
-  if(id==='dashboard') renderDashboard();
-  if(id==='order') renderOrderForm();
-  if(id==='orders') renderOrdersList();
-  if(id==='inventory') renderInventory();
-  if(id==='finance') renderFinance();
-  if(id==='customers') renderCustomers();
-  if(id==='more') renderMore();
+  ({dashboard:renderDashboard,order:renderOrderForm,orders:renderOrdersList,inventory:renderInventory,finance:renderFinance,customers:renderCustomers,more:renderMore})[id]?.();
 }
 
-function orderTotal(o){
-  const sum = o.items.reduce((s,i)=>s + i.qty*i.price, 0);
-  return Math.max(0, sum - Number(o.discount||0));
-}
-
-// ---------- 1. داشبورد ----------
+// ---------- داشبورد روزانه + آرشیو ماهانه ----------
 function renderDashboard(){
-  const b = biz();
-  const totalSales = b.orders.reduce((s,o)=>s+orderTotal(o),0);
-  const pendingOrders = b.orders.filter(o=>!o.delivered).length;
-  const openCalls = b.calls.filter(c=>!c.done).length;
-  const totalCredit = b.debts.filter(d=>d.type==='credit').reduce((s,d)=>s+Math.max(0,d.amount-d.paidTotal),0);
-  const totalDebt = b.debts.filter(d=>d.type==='debt').reduce((s,d)=>s+Math.max(0,d.amount-d.paidTotal),0);
-  const weekAgo = Date.now() - 7*86400000;
-  const weeklyProfit = b.orders.filter(o=>new Date(o.isoDate).getTime()>=weekAgo).reduce((s,o)=>{
-    const rev = orderTotal(o);
-    const cost = o.items.reduce((cs,it)=>{
-      const found = b.items.find(x=>x.id===it.itemId);
-      return cs + (found ? found.buyPrice*it.qty : 0);
-    },0);
-    return s + (rev - cost);
+  const b=biz(); const today=dayKey();
+  const todayOrders=b.orders.filter(o=>o.dayKey===today);
+  const todaySales=todayOrders.reduce((s,o)=>s+orderTotal(o),0);
+  const todayProfit=todayOrders.reduce((s,o)=>{
+    const cost=o.items.reduce((cs,it)=>{ const f=b.items.find(x=>x.id===it.itemId); return cs+(f?f.buyPrice*it.qty:0); },0);
+    return s+(orderTotal(o)-cost);
   },0);
+  const openOrders=b.orders.filter(o=>o.status!=='delivered').length;
+  const calledToday=b.customers.filter(c=>c.lastCallDay===today).length;
+  const archiveDays=Object.entries(b.archiveByDay||{}).sort((a,b)=>b[0].localeCompare(a[0]));
+  const monthArchiveSales=archiveDays.reduce((s,[,v])=>s+(v.sales||0),0) + todaySales;
 
-  document.getElementById('tab-dashboard').innerHTML = `
-    <div class="card" style="background:linear-gradient(135deg,#064e3b,#0f172a); border-color:#059669;">
+  document.getElementById('tab-dashboard').innerHTML=`
+    <div class="card" style="background:linear-gradient(135deg,#064e3b,#0f172a);border-color:#059669;">
       <div class="row between">
-        <div>
-          <div class="muted" style="color:#a7f3d0;">کسب‌وکار فعال</div>
-          <div style="font-size:20px;font-weight:700;margin-top:2px;">${b.name}</div>
-        </div>
-        <span class="pill" style="color:#ecfdf5;border-color:#10b981;">${jDate()}</span>
+        <div><div class="muted" style="color:#a7f3d0;">عملکرد امروز (${jDate()})</div><div style="font-size:20px;font-weight:700;">${b.name}</div></div>
+        <button class="btn sm" onclick="switchTab('order')">+ سفارش جدید</button>
       </div>
-      <button class="btn block" style="margin-top:12px;" onclick="switchTab('order')">+ ثبت سفارش جدید</button>
+      <div class="muted" style="margin-top:6px;">سر ساعت ۲۴:۰۰ فاکتورهای تحویل‌شده به آرشیو روزانه منتقل می‌شوند.</div>
     </div>
-
     <div class="grid">
-      <div class="kpi"><div class="muted">سود تخمینی ۷ روز</div><div class="kpi-num ok">${money(weeklyProfit)}</div></div>
-      <div class="kpi"><div class="muted">کل فروش</div><div class="kpi-num">${money(totalSales)}</div></div>
-      <div class="kpi"><div class="muted">تحویل‌نشده</div><div class="kpi-num warn-txt">${pendingOrders} سفارش</div></div>
-      <div class="kpi"><div class="muted">تماس‌های باز</div><div class="kpi-num">${openCalls} مورد</div></div>
-      <div class="kpi"><div class="muted">کل طلب من</div><div class="kpi-num ok">${money(totalCredit)}</div></div>
-      <div class="kpi"><div class="muted">کل بدهی من</div><div class="kpi-num bad">${money(totalDebt)}</div></div>
+      <div class="kpi"><div class="muted">فروش امروز</div><div class="kpi-num">${money(todaySales)}</div></div>
+      <div class="kpi"><div class="muted">سود تخمینی امروز</div><div class="kpi-num ok">${money(todayProfit)}</div></div>
+      <div class="kpi"><div class="muted">سفارش باز / ناقص</div><div class="kpi-num warn-txt">${openOrders}</div></div>
+      <div class="kpi"><div class="muted">تماس گرفته‌شده امروز</div><div class="kpi-num">${calledToday} / ${b.customers.length}</div></div>
+    </div>
+    <div class="card">
+      <div class="row between"><h3>آرشیو روزها و عملکرد ماه</h3><span class="pill">جمع ماه: ${money(monthArchiveSales)}</span></div>
+      ${archiveDays.map(([dk,v])=>`
+        <div class="row between" style="padding:8px 0;border-bottom:1px solid var(--line);">
+          <span>${v.jDate || dk} (${v.orders.length} فاکتور)</span>
+          <span class="ok">${money(v.sales)}</span>
+        </div>
+      `).join('') || '<div class="muted">هنوز روزی آرشیو نشده است.</div>'}
     </div>
   `;
 }
 
-// ---------- 2. سفارش جدید ----------
+// ---------- سفارش جدید ----------
 function renderOrderForm(){
-  const b = biz();
-  const cats = [...new Set(b.customers.map(c=>c.cat).filter(Boolean))];
-  document.getElementById('tab-order').innerHTML = `
+  const b=biz();
+  document.getElementById('tab-order').innerHTML=`
     <div class="card">
       <h3>ثبت سفارش جدید</h3>
-      <label>انتخاب مشتری</label>
-      <select id="ordCust">
-        ${b.customers.length ? b.customers.map(c=>`<option value="${c.id}">${c.fullName}${c.shopName?' — '+c.shopName:''} (${c.cat||'عمومی'})</option>`).join('') : '<option value="">ابتدا در تب مشتریان یک نفر اضافه کنید</option>'}
-      </select>
-
-      <div class="card" style="margin-top:12px;background:var(--card2);">
-        <b>افزودن کالا به سفارش</b>
+      <label>مشتری</label>
+      <select id="ordCust">${b.customers.map(c=>`<option value="${c.id}">${c.fullName}${c.shopName?' — '+c.shopName:''}</option>`).join('')}</select>
+      <div class="card" style="margin-top:10px;background:var(--card2);">
         <label>کالا</label>
-        <select id="ordItemSel">${b.items.length ? b.items.map(i=>`<option value="${i.id}">${i.name} — ${money(i.sellPrice)} (موجودی: ${i.stock})</option>`).join('') : '<option value="">ابتدا کالا ثبت کنید</option>'}</select>
+        <select id="ordItemSel">${b.items.map(i=>`<option value="${i.id}">${i.name} (${money(i.sellPrice)})</option>`).join('')}</select>
         <div class="grid">
           <div><label>واحد</label><select id="ordUnitSel">${b.units.map(u=>`<option>${u}</option>`).join('')}</select></div>
           <div><label>تعداد</label><input id="ordQty" type="number" min="1" value="1" /></div>
         </div>
         <button class="btn sec block" style="margin-top:10px;" onclick="addDraftItem()">+ افزودن به سبد</button>
       </div>
-
-      ${draftOrderItems.length ? `
-      <table>
-        <thead><tr><th>کالا</th><th>واحد</th><th>تعداد</th><th>جمع</th><th></th></tr></thead>
-        <tbody>
-          ${draftOrderItems.map((d,idx)=>`<tr><td>${d.name}</td><td>${d.unit}</td><td>${d.qty}</td><td>${(d.qty*d.price).toLocaleString('fa-IR')}</td><td><button class="btn danger sm" onclick="removeDraftItem(${idx})">×</button></td></tr>`).join('')}
-        </tbody>
-      </table>` : ''}
-
-      <div class="grid" style="margin-top:8px;">
-        <div><label>تخفیف دستی (تومان)</label><input id="ordDiscount" type="number" value="0" /></div>
-        <div><label>پرداختی موقع تحویل (تومان)</label><input id="ordPaid" type="number" value="0" /></div>
+      ${draftOrderItems.length?`<table><thead><tr><th>کالا</th><th>واحد</th><th>تعداد</th><th>جمع</th><th></th></tr></thead><tbody>${draftOrderItems.map((d,i)=>`<tr><td>${d.name}</td><td>${d.unit}</td><td>${d.qty}</td><td>${(d.qty*d.price).toLocaleString('fa-IR')}</td><td><button class="btn danger sm" onclick="draftOrderItems.splice(${i},1);renderOrderForm()">×</button></td></tr>`).join('')}</tbody></table>`:''}
+      <div class="grid">
+        <div><label>تخفیف</label><input id="ordDiscount" type="number" value="0" /></div>
+        <div><label>پرداختی</label><input id="ordPaid" type="number" value="0" /></div>
       </div>
-      <label>توضیحات</label><input id="ordNote" placeholder="مثلاً تحویل عصر" />
-      <button class="btn block" style="margin-top:12px;" onclick="submitOrder()">ثبت نهایی سفارش</button>
+      <label>توضیحات</label><input id="ordNote" />
+      <button class="btn block" style="margin-top:12px;" onclick="submitOrder()">ثبت سفارش</button>
     </div>
   `;
 }
 function addDraftItem(){
-  const b = biz();
-  const item = b.items.find(x=>x.id===document.getElementById('ordItemSel').value);
-  if(!item) return toast('ابتدا کالا اضافه کنید');
-  const unit = document.getElementById('ordUnitSel').value;
-  const qty = Math.max(1, Number(document.getElementById('ordQty').value||1));
-  draftOrderItems.push({itemId:item.id,name:item.name,unit,qty,price:item.sellPrice});
+  const b=biz(); const it=b.items.find(x=>x.id===document.getElementById('ordItemSel').value);
+  if(!it) return toast('ابتدا کالا ثبت کنید');
+  draftOrderItems.push({itemId:it.id,name:it.name,unit:document.getElementById('ordUnitSel').value,qty:Math.max(1,Number(document.getElementById('ordQty').value||1)),price:it.sellPrice});
   renderOrderForm();
 }
-function removeDraftItem(idx){ draftOrderItems.splice(idx,1); renderOrderForm(); }
 function submitOrder(){
-  const b = biz();
-  if(!draftOrderItems.length) return toast('سبد سفارش خالی است');
-  const custId = document.getElementById('ordCust').value;
-  if(!custId) return toast('مشتری را انتخاب کنید');
-  const discount = Number(document.getElementById('ordDiscount').value||0);
-  const paid = Number(document.getElementById('ordPaid').value||0);
-  const note = document.getElementById('ordNote').value.trim();
-  draftOrderItems.forEach(d=>{
-    const it = b.items.find(x=>x.id===d.itemId);
-    if(it) it.stock = Math.max(0, Number(it.stock||0) - d.qty);
-  });
+  const b=biz(); if(!draftOrderItems.length) return toast('سبد خالی است');
+  const custId=document.getElementById('ordCust').value; if(!custId) return toast('مشتری انتخاب کنید');
+  draftOrderItems.forEach(d=>{ const it=b.items.find(x=>x.id===d.itemId); if(it) it.stock=Math.max(0,Number(it.stock||0)-d.qty); });
   b.orders.unshift({
-    id:'o_'+Date.now(), custId, items:[...draftOrderItems], discount, paid,
-    delivered:false, date:jDate(), isoDate:new Date().toISOString(), note
+    id:'o_'+Date.now(), custId, items:[...draftOrderItems],
+    discount:Number(document.getElementById('ordDiscount').value||0),
+    paid:Number(document.getElementById('ordPaid').value||0),
+    status:'pending', date:jDate(), dayKey:dayKey(), isoDate:new Date().toISOString(),
+    note:document.getElementById('ordNote').value.trim()
   });
-  draftOrderItems = [];
-  saveState(); toast('سفارش ثبت شد'); switchTab('orders');
+  draftOrderItems=[]; saveState(); toast('سفارش ثبت شد'); switchTab('orders');
 }
 
-// ---------- 3. وضعیت سفارش‌ها + فاکتور PDF ----------
+// ---------- وضعیت سفارش (تب‌های جدا + ویرایش بعد از ثبت + فاکتور PDF) ----------
 function renderOrdersList(){
-  const b = biz();
-  document.getElementById('tab-orders').innerHTML = `
-    <div class="card">
-      <h3>وضعیت سفارش‌ها (${b.orders.length})</h3>
-      ${b.orders.map(o=>{
-        const c = b.customers.find(x=>x.id===o.custId);
-        const label = c ? (c.fullName + (c.shopName?' — '+c.shopName:'')) : 'مشتری حذف‌شده';
-        const tot = orderTotal(o);
-        const rem = Math.max(0, tot - Number(o.paid||0));
-        return `<div class="card" style="background:var(--card2);">
-          <div class="row between">
-            <b>${label}</b>
-            <span class="pill ${o.delivered?'ok':'warn-txt'}">${o.delivered?'تحویل‌شده':'در انتظار'}</span>
-          </div>
-          <div class="muted" style="margin:6px 0;">${o.date} | جمع: ${money(tot)} | پرداختی: ${money(o.paid)} | مانده: ${money(rem)}</div>
-          <div class="row">
-            ${!o.delivered?`<button class="btn sm" onclick="markDelivered('${o.id}')">تأیید تحویل</button>`:''}
-            <button class="btn sec sm" onclick="openInvoice('${o.id}')">فاکتور PDF</button>
-            <button class="btn danger sm" onclick="deleteOrder('${o.id}')">حذف</button>
-          </div>
-        </div>`;
-      }).join('') || '<div class="muted">هنوز سفارشی ثبت نشده است.</div>'}
+  const b=biz();
+  const list=b.orders.filter(o=> ordersSubTab==='all' ? true : o.status===ordersSubTab);
+  document.getElementById('tab-orders').innerHTML=`
+    <div class="subtabs">
+      <button class="${ordersSubTab==='pending'?'active':''}" onclick="ordersSubTab='pending';renderOrdersList()">تحویل‌نشده</button>
+      <button class="${ordersSubTab==='incomplete'?'active':''}" onclick="ordersSubTab='incomplete';renderOrdersList()">تکمیل‌نشده</button>
+      <button class="${ordersSubTab==='delivered'?'active':''}" onclick="ordersSubTab='delivered';renderOrdersList()">تحویل‌شده</button>
+      <button class="${ordersSubTab==='all'?'active':''}" onclick="ordersSubTab='all';renderOrdersList()">همه</button>
     </div>
+    ${list.map(o=>{
+      const c=b.customers.find(x=>x.id===o.custId);
+      const label=c?(c.fullName+(c.shopName?' — '+c.shopName:'')):'مشتری';
+      const stLabel={pending:'تحویل‌نشده',incomplete:'تکمیل‌نشده',delivered:'تحویل‌شده'}[o.status]||o.status;
+      return `<div class="card">
+        <div class="row between"><b>${label}</b><span class="pill ${o.status==='delivered'?'ok':'warn-txt'}">${stLabel}</span></div>
+        <div class="muted" style="margin:6px 0;">${o.date} | جمع: ${money(orderTotal(o))} | پرداختی: ${money(o.paid)}</div>
+        <div class="row">
+          <button class="btn sec sm" onclick="openEditOrder('${o.id}')">ویرایش</button>
+          <button class="btn sm" onclick="openInvoice('${o.id}')">فاکتور PDF</button>
+          ${o.status!=='delivered'?`<button class="btn warn sm" onclick="setOrderStatus('${o.id}','delivered')">تحویل شد</button>`:''}
+        </div>
+      </div>`;
+    }).join('') || '<div class="card muted">در این تب سفارشی نیست.</div>'}
   `;
 }
-function markDelivered(id){ const o=biz().orders.find(x=>x.id===id); if(o){ o.delivered=true; saveState(); renderOrdersList(); toast('تحویل ثبت شد'); } }
-function deleteOrder(id){
-  if(!confirm('این سفارش حذف شود؟')) return;
-  biz().orders = biz().orders.filter(x=>x.id!==id); saveState(); renderOrdersList();
+function setOrderStatus(id,st){ const o=biz().orders.find(x=>x.id===id); if(o){ o.status=st; saveState(); renderOrdersList(); } }
+function openEditOrder(id){
+  const o=biz().orders.find(x=>x.id===id); if(!o) return;
+  editingOrderId=id;
+  document.getElementById('eoDiscount').value=o.discount||0;
+  document.getElementById('eoPaid').value=o.paid||0;
+  document.getElementById('eoStatus').value=o.status||'pending';
+  document.getElementById('eoNote').value=o.note||'';
+  document.getElementById('editOrderModal').classList.remove('hidden');
+}
+function closeEditOrder(){ document.getElementById('editOrderModal').classList.add('hidden'); }
+function saveOrderEdit(){
+  const o=biz().orders.find(x=>x.id===editingOrderId); if(!o) return;
+  o.discount=Number(document.getElementById('eoDiscount').value||0);
+  o.paid=Number(document.getElementById('eoPaid').value||0);
+  o.status=document.getElementById('eoStatus').value;
+  o.note=document.getElementById('eoNote').value.trim();
+  saveState(); closeEditOrder(); renderOrdersList(); toast('سفارش ویرایش شد');
 }
 
 function openInvoice(orderId){
-  currentInvoiceOrderId = orderId;
-  document.getElementById('invShowSeller').checked = false;
-  document.getElementById('invBuyerMode').value = 'name';
+  currentInvoiceOrderId=orderId;
+  document.getElementById('invShowSeller').checked=false;
+  document.getElementById('invBuyerMode').value='name';
   refreshInvoiceView();
   document.getElementById('invoiceModal').classList.remove('hidden');
 }
 function closeInvoice(){ document.getElementById('invoiceModal').classList.add('hidden'); }
 function refreshInvoiceView(){
-  const b = biz();
-  const o = b.orders.find(x=>x.id===currentInvoiceOrderId);
-  if(!o) return;
-  const c = b.customers.find(x=>x.id===o.custId) || {fullName:'—',shopName:''};
-  const showSeller = document.getElementById('invShowSeller').checked;
-  const mode = document.getElementById('invBuyerMode').value;
-  let buyerText = c.fullName;
-  if(mode==='shop') buyerText = c.shopName || c.fullName;
-  if(mode==='both') buyerText = c.fullName + (c.shopName ? ` (${c.shopName})` : '');
-  const gross = o.items.reduce((s,i)=>s+i.qty*i.price,0);
-  const net = Math.max(0, gross - Number(o.discount||0));
-
-  document.getElementById('invoicePrintArea').innerHTML = `
-    <div style="direction:rtl; font-family:Tahoma,sans-serif;">
-      <div style="display:flex; justify-content:space-between; border-bottom:2px solid #0f172a; padding-bottom:8px;">
-        <div>
-          <h2 style="margin:0; font-size:18px;">فاکتور فروش</h2>
-          ${showSeller && b.sellerName ? `<div style="font-size:12px;margin-top:4px;">فروشنده: ${b.sellerName}</div>` : ''}
-        </div>
-        <div style="font-size:12px; text-align:left;">
-          <div>تاریخ: ${o.date}</div>
-          <div>خریدار: <b>${buyerText}</b></div>
-        </div>
+  const b=biz(); const o=b.orders.find(x=>x.id===currentInvoiceOrderId); if(!o) return;
+  const c=b.customers.find(x=>x.id===o.custId)||{fullName:'—',shopName:''};
+  const showSeller=document.getElementById('invShowSeller').checked;
+  const mode=document.getElementById('invBuyerMode').value;
+  const buyer=mode==='shop'?(c.shopName||c.fullName):mode==='both'?(c.fullName+(c.shopName?` (${c.shopName})`:'')):c.fullName;
+  const gross=o.items.reduce((s,i)=>s+i.qty*i.price,0);
+  const net=Math.max(0,gross-Number(o.discount||0));
+  document.getElementById('invoicePrintArea').innerHTML=`
+    <div style="direction:rtl;font-family:Tahoma,sans-serif;">
+      <div style="display:flex;justify-content:space-between;border-bottom:2px solid #0f172a;padding-bottom:8px;">
+        <div><h2 style="margin:0;font-size:18px;">فاکتور فروش</h2>${showSeller&&b.sellerName?`<div style="font-size:12px;">فروشنده: ${b.sellerName}</div>`:''}</div>
+        <div style="font-size:12px;text-align:left;"><div>تاریخ: ${o.date}</div><div>خریدار: <b>${buyer}</b></div></div>
       </div>
-      <table class="inv-table">
-        <thead><tr><th>شرح کالا</th><th>واحد</th><th>تعداد</th><th>فی (تومان)</th><th>جمع (تومان)</th></tr></thead>
-        <tbody>
-          ${o.items.map(it=>`<tr><td>${it.name}</td><td>${it.unit}</td><td>${it.qty}</td><td>${Number(it.price).toLocaleString('fa-IR')}</td><td>${(it.qty*it.price).toLocaleString('fa-IR')}</td></tr>`).join('')}
-        </tbody>
-      </table>
-      <div style="margin-top:12px; font-size:13px; line-height:1.9;">
+      <table class="inv-table"><thead><tr><th>شرح</th><th>واحد</th><th>تعداد</th><th>فی</th><th>جمع</th></tr></thead>
+      <tbody>${o.items.map(it=>`<tr><td>${it.name}</td><td>${it.unit}</td><td>${it.qty}</td><td>${Number(it.price).toLocaleString('fa-IR')}</td><td>${(it.qty*it.price).toLocaleString('fa-IR')}</td></tr>`).join('')}</tbody></table>
+      <div style="margin-top:12px;font-size:13px;line-height:1.9;">
         <div>جمع اقلام: <b>${money(gross)}</b></div>
-        ${Number(o.discount||0)>0 ? `<div>تخفیف: <b>${money(o.discount)}</b></div>` : ''}
+        ${Number(o.discount||0)>0?`<div>تخفیف: <b>${money(o.discount)}</b></div>`:''}
         <div style="font-size:15px;">مبلغ قابل پرداخت: <b>${money(net)}</b></div>
-        ${Number(o.paid||0)>0 ? `<div>پرداخت‌شده: ${money(o.paid)} | مانده: ${money(Math.max(0,net-o.paid))}</div>` : ''}
       </div>
-    </div>
-  `;
+    </div>`;
+}
+function exportInvoicePDF(){
+  const html = document.getElementById('invoicePrintArea').innerHTML;
+  if(window.AndroidBridge && typeof window.AndroidBridge.printInvoiceHtml === 'function'){
+    window.AndroidBridge.printInvoiceHtml(html);
+  } else {
+    const w=window.open('','_blank'); w.document.write(html); w.print();
+  }
 }
 
-// ---------- 4. کالا و خرید (با ویرایش و حذف کامل) ----------
+// ---------- کالا و خرید ----------
 function renderInventory(){
-  const b = biz();
-  document.getElementById('tab-inventory').innerHTML = `
+  const b=biz();
+  document.getElementById('tab-inventory').innerHTML=`
     <div class="card">
-      <h3>واحدها</h3>
-      <div class="row">
-        <input id="newUnit" placeholder="واحد جدید" style="flex:1;" />
-        <button class="btn sm" onclick="addUnit()">افزودن</button>
-      </div>
-      <div class="row" style="margin-top:10px;">
-        ${b.units.map((u,i)=>`<span class="pill">${u} <a href="#" onclick="delUnit(${i});return false;" style="color:#f87171;text-decoration:none;font-weight:700;">×</a></span>`).join('')}
-      </div>
-    </div>
-
-    <div class="card">
-      <h3>ثبت خرید و افزودن کالا</h3>
+      <h3>ثبت خرید و کالا</h3>
       <div class="grid">
         <input id="purItem" placeholder="نام کالا" />
         <select id="purUnit">${b.units.map(u=>`<option>${u}</option>`).join('')}</select>
@@ -500,280 +501,232 @@ function renderInventory(){
         <input id="purBuy" type="number" placeholder="قیمت خرید" />
         <input id="purSell" type="number" placeholder="قیمت فروش" />
       </div>
-      <button class="btn block" style="margin-top:10px;" onclick="addPurchase()">ذخیره کالا / ثبت خرید</button>
+      <button class="btn block" style="margin-top:10px;" onclick="addPurchase()">ذخیره کالا</button>
     </div>
-
-    <div class="card">
-      <h3>لیست کالاها (${b.items.length})</h3>
-      ${b.items.map(i=>`
-        <div class="card" style="background:var(--card2);">
-          <div class="row between">
-            <b>${i.name}</b>
-            <span class="pill">${i.stock} ${i.unit}</span>
-          </div>
-          <div class="muted" style="margin:6px 0;">خرید: ${money(i.buyPrice)} | فروش: ${money(i.sellPrice)}</div>
-          <div class="row">
-            <button class="btn sec sm" onclick="editItem('${i.id}')">ویرایش</button>
-            <button class="btn danger sm" onclick="deleteItem('${i.id}')">حذف</button>
-          </div>
-        </div>
-      `).join('') || '<div class="muted">کالایی ثبت نشده است.</div>'}
-    </div>
+    ${b.items.map(i=>`<div class="card">
+      <div class="row between"><b>${i.name}</b><span class="pill">${i.stock} ${i.unit}</span></div>
+      <div class="muted" style="margin:6px 0;">خرید: ${money(i.buyPrice)} | فروش: ${money(i.sellPrice)}</div>
+      <div class="row">
+        <button class="btn sec sm" onclick="editItem('${i.id}')">ویرایش</button>
+        <button class="btn danger sm" onclick="deleteItem('${i.id}')">حذف</button>
+      </div>
+    </div>`).join('')}
   `;
 }
-function addUnit(){ const v=document.getElementById('newUnit').value.trim(); if(!v) return; biz().units.push(v); saveState(); renderInventory(); }
-function delUnit(i){ biz().units.splice(i,1); saveState(); renderInventory(); }
 function addPurchase(){
-  const b=biz();
-  const name=document.getElementById('purItem').value.trim();
-  const unit=document.getElementById('purUnit').value;
-  const qty=Number(document.getElementById('purQty').value||0);
-  const buyPrice=Number(document.getElementById('purBuy').value||0);
-  const sellPrice=Number(document.getElementById('purSell').value||0);
-  if(!name) return toast('نام کالا را وارد کنید');
-  let it = b.items.find(x=>x.name===name);
+  const b=biz(); const name=document.getElementById('purItem').value.trim(); if(!name) return;
+  const unit=document.getElementById('purUnit').value, qty=Number(document.getElementById('purQty').value||0);
+  const buyPrice=Number(document.getElementById('purBuy').value||0), sellPrice=Number(document.getElementById('purSell').value||0);
+  let it=b.items.find(x=>x.name===name);
   if(it){ it.stock=Number(it.stock||0)+qty; it.buyPrice=buyPrice||it.buyPrice; it.sellPrice=sellPrice||it.sellPrice; it.unit=unit; }
   else b.items.push({id:'i_'+Date.now(),name,unit,buyPrice,sellPrice:sellPrice||buyPrice,stock:qty});
-  saveState(); renderInventory(); toast('کالا ذخیره شد');
+  saveState(); renderInventory(); toast('ذخیره شد');
 }
 function editItem(id){
-  const it = biz().items.find(x=>x.id===id); if(!it) return;
-  const name = prompt('نام کالا:', it.name); if(name===null) return;
-  const buy = prompt('قیمت خرید:', it.buyPrice); if(buy===null) return;
-  const sell = prompt('قیمت فروش:', it.sellPrice); if(sell===null) return;
-  const stock = prompt('موجودی:', it.stock); if(stock===null) return;
-  it.name = name.trim() || it.name;
-  it.buyPrice = Number(buy)||0;
-  it.sellPrice = Number(sell)||0;
-  it.stock = Number(stock)||0;
-  saveState(); renderInventory(); toast('کالا ویرایش شد');
+  const it=biz().items.find(x=>x.id===id); if(!it) return;
+  const name=prompt('نام کالا:',it.name); if(name===null) return;
+  const buy=prompt('قیمت خرید:',it.buyPrice); if(buy===null) return;
+  const sell=prompt('قیمت فروش:',it.sellPrice); if(sell===null) return;
+  const stock=prompt('موجودی:',it.stock); if(stock===null) return;
+  it.name=name.trim()||it.name; it.buyPrice=Number(buy)||0; it.sellPrice=Number(sell)||0; it.stock=Number(stock)||0;
+  saveState(); renderInventory();
 }
-function deleteItem(id){
-  if(!confirm('این کالا حذف شود؟')) return;
-  biz().items = biz().items.filter(x=>x.id!==id); saveState(); renderInventory();
-}
+function deleteItem(id){ if(!confirm('حذف شود؟')) return; biz().items=biz().items.filter(x=>x.id!==id); saveState(); renderInventory(); }
 
-// ---------- 5. طلب و بدهی (مخصوص کسب‌وکار) ----------
+// ---------- طلب و بدهی ----------
 function renderFinance(){
-  const b = biz();
-  document.getElementById('tab-finance').innerHTML = `
-    <div class="card">
-      <h3>ثبت طلب و بدهی کسب‌وکار</h3>
+  const b=biz();
+  document.getElementById('tab-finance').innerHTML=`
+    <div class="card"><h3>ثبت طلب و بدهی</h3>
       <div class="grid">
         <select id="debtType"><option value="credit">طلب من</option><option value="debt">بدهی من</option></select>
         <input id="debtPerson" placeholder="نام شخص / مغازه" />
-        <input id="debtAmt" type="number" placeholder="مبلغ کل (تومان)" />
+        <input id="debtAmt" type="number" placeholder="مبلغ کل" />
       </div>
-      <button class="btn block" style="margin-top:10px;" onclick="addDebt()">+ ثبت مورد</button>
+      <button class="btn block" style="margin-top:10px;" onclick="addDebt()">+ ثبت</button>
     </div>
-    ${b.debts.map(d=>{
-      const rem = Math.max(0, d.amount - d.paidTotal);
-      return `<div class="card">
-        <div class="row between">
-          <b>${d.type==='debt'?'بدهی به':'طلب از'} ${d.person}</b>
-          <span class="pill">مانده: ${money(rem)}</span>
-        </div>
-        <div class="muted">کل: ${money(d.amount)} | پرداخت‌شده: ${money(d.paidTotal)}</div>
-        <div class="row" style="margin-top:8px;">
-          <input id="payAmt_${d.id}" type="number" placeholder="مبلغ کسر" style="flex:1;" />
-          <input id="payDesc_${d.id}" placeholder="توضیح" style="flex:1;" />
-        </div>
-        <div class="row" style="margin-top:8px;">
-          <button class="btn sm" onclick="addDebtLog('${d.id}')">ثبت پرداخت/کسر</button>
-          <button class="btn danger sm" onclick="deleteDebt('${d.id}')">حذف</button>
-        </div>
-        ${d.logs.length ? `<ul class="muted" style="margin:8px 0 0;padding-right:16px;">${d.logs.map(lg=>`<li>${lg.date}: ${money(lg.amount)} — ${lg.desc||''}</li>`).join('')}</ul>` : ''}
-      </div>`;
-    }).join('') || '<div class="card muted">موردی ثبت نشده است.</div>'}
+    ${b.debts.map(d=>`<div class="card">
+      <div class="row between"><b>${d.type==='debt'?'بدهی به':'طلب از'} ${d.person}</b><span class="pill">مانده: ${money(Math.max(0,d.amount-d.paidTotal))}</span></div>
+      <div class="row" style="margin-top:8px;">
+        <button class="btn sm" onclick="payDebt('${d.id}')">ثبت کسر</button>
+        <button class="btn danger sm" onclick="deleteDebt('${d.id}')">حذف</button>
+      </div>
+    </div>`).join('')}
   `;
 }
 function addDebt(){
-  const type=document.getElementById('debtType').value;
-  const person=document.getElementById('debtPerson').value.trim();
-  const amount=Number(document.getElementById('debtAmt').value||0);
+  const type=document.getElementById('debtType').value, person=document.getElementById('debtPerson').value.trim(), amount=Number(document.getElementById('debtAmt').value||0);
   if(!person||!amount) return;
-  biz().debts.unshift({id:'d_'+Date.now(),type,person,amount,paidTotal:0,logs:[]});
-  saveState(); renderFinance();
+  biz().debts.unshift({id:'d_'+Date.now(),type,person,amount,paidTotal:0}); saveState(); renderFinance();
 }
-function addDebtLog(id){
-  const d=biz().debts.find(x=>x.id===id);
-  const amt=Number(document.getElementById('payAmt_'+id).value||0);
-  const desc=document.getElementById('payDesc_'+id).value.trim();
-  if(!d||!amt) return;
-  d.paidTotal+=amt; d.logs.unshift({date:jDate(),amount:amt,desc});
-  saveState(); renderFinance(); toast('ثبت شد');
+function payDebt(id){
+  const amt=Number(prompt('مبلغ پرداخت/کسر:')||0); if(!amt) return;
+  const d=biz().debts.find(x=>x.id===id); if(d){ d.paidTotal+=amt; saveState(); renderFinance(); }
 }
 function deleteDebt(id){ if(!confirm('حذف شود؟')) return; biz().debts=biz().debts.filter(x=>x.id!==id); saveState(); renderFinance(); }
 
-// ---------- 6. مشتریان و تماس ----------
+// ---------- مشتریان با جستجو، دسته‌بندی و وضعیت تماس امروز ----------
 function renderCustomers(){
-  const b = biz();
-  document.getElementById('tab-customers').innerHTML = `
+  const b=biz(); const today=dayKey();
+  const cats=[...new Set([...(b.categories||[]), ...b.customers.map(c=>c.cat).filter(Boolean)])];
+  const filtered=b.customers.filter(c=>{
+    const mCat=!custCatFilter || c.cat===custCatFilter;
+    const q=custSearch.trim();
+    const mQ=!q || (c.fullName||'').includes(q) || (c.shopName||'').includes(q) || (c.phone||'').includes(q);
+    return mCat && mQ;
+  });
+  document.getElementById('tab-customers').innerHTML=`
     <div class="card">
       <h3>افزودن مشتری</h3>
       <div class="grid">
         <input id="cFull" placeholder="نام و نام خانوادگی (مثلاً محمد امین)" />
         <input id="cShop" placeholder="نام مغازه (مثلاً دخانیات تهران)" />
         <input id="cPhone" placeholder="شماره تماس" />
-        <input id="cCat" placeholder="دسته (مثلاً کافه)" />
+        <input id="cCat" list="catList" placeholder="دسته (مثلاً دخانیات)" />
       </div>
-      <label style="display:flex;align-items:center;gap:6px;"><input id="cVip" type="checkbox" style="width:auto;margin:0;" /> مشتری خاص (VIP)</label>
+      <datalist id="catList">${cats.map(x=>`<option value="${x}">`).join('')}</datalist>
       <button class="btn block" style="margin-top:10px;" onclick="addCustomer()">+ ذخیره مشتری</button>
     </div>
-
     <div class="card">
-      <h3>مشتریان (${b.customers.length})</h3>
-      ${b.customers.map(c=>`
-        <div class="card" style="background:var(--card2);">
-          <div class="row between">
-            <b>${c.vip?'★ ':''}${c.fullName}${c.shopName?' — '+c.shopName:''}</b>
-            <span class="pill">${c.cat||'عمومی'}</span>
-          </div>
-          <div class="muted" style="margin:6px 0;">${c.phone}</div>
-          <div class="row">
-            <a class="btn sm" href="tel:${c.phone}">تماس</a>
-            <button class="btn sec sm" onclick="editCustomer('${c.id}')">ویرایش</button>
-            <button class="btn danger sm" onclick="deleteCustomer('${c.id}')">حذف</button>
-          </div>
-        </div>
-      `).join('') || '<div class="muted">مشتری‌ای ثبت نشده است.</div>'}
+      <div class="grid">
+        <input placeholder="جستجو در نام، مغازه یا شماره..." value="${custSearch}" oninput="custSearch=this.value;renderCustomers()" />
+        <select onchange="custCatFilter=this.value;renderCustomers()">
+          <option value="">همه دسته‌ها</option>
+          ${cats.map(x=>`<option value="${x}" ${x===custCatFilter?'selected':''}>${x}</option>`).join('')}
+        </select>
+      </div>
     </div>
+    ${filtered.map(c=>{
+      const called=c.lastCallDay===today;
+      return `<div class="card">
+        <div class="row between"><b>${c.fullName}${c.shopName?' — '+c.shopName:''}</b><span class="pill">${c.cat||'عمومی'}</span></div>
+        <div class="muted" style="margin:6px 0;">${c.phone} | <span class="${called?'ok':'warn-txt'}">${called?'امروز تماس گرفتید':'امروز تماس نگرفته‌اید'}</span></div>
+        <div class="row">
+          <a class="btn sm" href="tel:${c.phone}">تماس</a>
+          <button class="btn sec sm" onclick="toggleCallToday('${c.id}')">${called?'لغو تیک امروز':'تیک تماس امروز'}</button>
+          <button class="btn danger sm" onclick="deleteCustomer('${c.id}')">حذف</button>
+        </div>
+      </div>`;
+    }).join('') || '<div class="card muted">مشتری‌ای پیدا نشد.</div>'}
   `;
 }
 function addCustomer(){
-  const b=biz();
-  const fullName=document.getElementById('cFull').value.trim();
-  const shopName=document.getElementById('cShop').value.trim();
-  const phone=document.getElementById('cPhone').value.trim();
-  const cat=document.getElementById('cCat').value.trim()||'عمومی';
-  const vip=document.getElementById('cVip').checked;
+  const b=biz(); const fullName=document.getElementById('cFull').value.trim(), phone=document.getElementById('cPhone').value.trim();
   if(!fullName||!phone) return toast('نام و شماره الزامی است');
-  const cust={id:'c_'+Date.now(),fullName,shopName,phone,cat,vip};
-  b.customers.unshift(cust);
+  const cat=document.getElementById('cCat').value.trim()||'عمومی';
+  if(!b.categories.includes(cat)) b.categories.push(cat);
+  b.customers.unshift({id:'c_'+Date.now(),fullName,shopName:document.getElementById('cShop').value.trim(),phone,cat,lastCallDay:''});
   saveState(); renderCustomers(); toast('مشتری اضافه شد');
 }
-function editCustomer(id){
+function toggleCallToday(id){
   const c=biz().customers.find(x=>x.id===id); if(!c) return;
-  const fullName=prompt('نام و نام خانوادگی:', c.fullName); if(fullName===null) return;
-  const shopName=prompt('نام مغازه:', c.shopName||''); if(shopName===null) return;
-  const phone=prompt('شماره تماس:', c.phone); if(phone===null) return;
-  c.fullName=fullName.trim()||c.fullName; c.shopName=shopName.trim(); c.phone=phone.trim()||c.phone;
-  saveState(); renderCustomers();
+  const t=dayKey(); c.lastCallDay = c.lastCallDay===t ? '' : t; saveState(); renderCustomers();
 }
-function deleteCustomer(id){ if(!confirm('مشتری حذف شود؟')) return; biz().customers=biz().customers.filter(x=>x.id!==id); saveState(); renderCustomers(); }
+function deleteCustomer(id){ if(!confirm('حذف شود؟')) return; biz().customers=biz().customers.filter(x=>x.id!==id); saveState(); renderCustomers(); }
 
-// ---------- 7. بیشتر ----------
+// ---------- بیشتر (پشتیبان‌گیری، اکسل، شغل‌ها، فروشنده) ----------
 function renderMore(){
-  const bizList = Object.entries(state.businesses);
-  document.getElementById('tab-more').innerHTML = `
-    <div class="card">
-      <h3>تنظیمات فروشنده (برای فاکتور PDF)</h3>
-      <input id="sellerNameInp" value="${biz().sellerName||''}" placeholder="نام شما یا فروشگاه روی فاکتور" />
-      <button class="btn sm" style="margin-top:8px;" onclick="biz().sellerName=document.getElementById('sellerNameInp').value.trim();saveState();toast('ذخیره شد');">ذخیره نام فروشنده</button>
+  const bizList=Object.entries(state.businesses);
+  document.getElementById('tab-more').innerHTML=`
+    <div class="subtabs">
+      <button class="${moreSubTab==='backup'?'active':''}" onclick="moreSubTab='backup';renderMore()">اکسل و بکاپ</button>
+      <button class="${moreSubTab==='biz'?'active':''}" onclick="moreSubTab='biz';renderMore()">شغل‌ها و فروشنده</button>
     </div>
-
-    <div class="card">
-      <h3>مدیریت شغل‌ها</h3>
-      <select onchange="switchBiz(this.value)">
-        ${bizList.map(([id,b])=>`<option value="${id}" ${id===state.activeBizId?'selected':''}>${b.name}</option>`).join('')}
-      </select>
-      <div class="row" style="margin-top:8px;">
-        <input id="newBizName" placeholder="نام شغل جدید" style="flex:1;" />
-        <button class="btn sm" onclick="addBiz()">+ افزودن</button>
+    ${moreSubTab==='backup'?`
+      <div class="card">
+        <h3>قالب خام، ورود اکسل (CSV) و بکاپ</h3>
+        <div class="row">
+          <button class="btn sm" onclick="downloadExcelTemplate()">دانلود قالب خام CSV</button>
+          <button class="btn sec sm" onclick="exportJSON()">بکاپ JSON</button>
+        </div>
+        <label style="margin-top:12px;">آپلود فایل CSV مشتریان (ستون‌ها: fullName,shopName,phone,cat)</label>
+        <input type="file" accept=".csv,.txt" onchange="importCSV(event)" />
       </div>
-    </div>
-
-    <div class="card">
-      <h3>پشتیبان‌گیری و اکسل</h3>
-      <div class="row">
-        <button class="btn sm" onclick="downloadExcelTemplate()">قالب خام CSV</button>
-        <button class="btn sec sm" onclick="exportJSON()">بکاپ JSON</button>
+    `:`
+      <div class="card">
+        <h3>نام فروشنده روی فاکتور</h3>
+        <input id="sellerNameInp" value="${biz().sellerName||''}" placeholder="نام شما یا فروشگاه" />
+        <button class="btn sm" style="margin-top:8px;" onclick="biz().sellerName=document.getElementById('sellerNameInp').value.trim();saveState();toast('ذخیره شد')">ذخیره</button>
       </div>
-    </div>
+      <div class="card">
+        <h3>تغییر یا افزودن شغل</h3>
+        <select onchange="switchBiz(this.value)">${bizList.map(([id,b])=>`<option value="${id}" ${id===state.activeBizId?'selected':''}>${b.name}</option>`).join('')}</select>
+        <div class="row" style="margin-top:8px;"><input id="newBizName" placeholder="نام شغل جدید" style="flex:1;" /><button class="btn sm" onclick="addBiz()">+ افزودن</button></div>
+      </div>
+    `}
   `;
 }
-function switchBiz(id){ state.activeBizId=id; saveState(); renderNav(); renderMore(); toast('شغل عوض شد'); }
-function addBiz(){ const n=document.getElementById('newBizName').value.trim(); if(!n) return; const id='biz_'+Date.now(); state.businesses[id]=makeBizData(n); state.activeBizId=id; saveState(); renderNav(); renderMore(); }
 function downloadExcelTemplate(){
-  const csv='\uFEFFsection,fullName,shopName,phone,cat\ncustomer,محمد امین,دخانیات تهران,09120000000,کافه\n';
-  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'})); a.download='avan_template.csv'; a.click();
+  const csv='\uFEFFfullName,shopName,phone,cat\nمحمد امین,دخانیات تهران,09120000000,دخانیات\n';
+  triggerFileDownload('avan_customers_template.csv', csv, 'text/csv;charset=utf-8;');
 }
-function exportJSON(){
-  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'})); a.download='avan_backup.json'; a.click();
+function exportJSON(){ triggerFileDownload('avan_backup.json', JSON.stringify(state,null,2), 'application/json'); }
+function importCSV(ev){
+  const f=ev.target.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=()=>{
+    const lines=r.result.split(/\r?\n/).slice(1).filter(Boolean);
+    let n=0;
+    for(const line of lines){
+      const [fullName,shopName,phone,cat]=line.split(',').map(x=>(x||'').trim());
+      if(fullName){ biz().customers.push({id:'c_'+Date.now()+n,fullName,shopName:shopName||'',phone:phone||'',cat:cat||'عمومی',lastCallDay:''}); n++; }
+    }
+    saveState(); toast(n+' مشتری وارد شد');
+  };
+  r.readAsText(f,'utf-8');
 }
+function switchBiz(id){ state.activeBizId=id; saveState(); renderNav(); renderMore(); }
+function addBiz(){ const n=document.getElementById('newBizName').value.trim(); if(!n) return; const id='biz_'+Date.now(); state.businesses[id]=makeBizData(n); state.activeBizId=id; saveState(); renderNav(); renderMore(); }
 
-// ---------- فضای شخصی (شامل وام و اقساط + صندوق رمز) ----------
+// ---------- فضای شخصی با دسته‌بندی جدا و صفحه‌بندی وام‌ها ----------
 function renderPrivate(){
-  const pv = state.privateVault;
-  document.getElementById('tab-private').innerHTML = `
-    <div class="card">
-      <h3>تنظیم / تغییر رمز فضای شخصی</h3>
-      <div class="row">
-        <input id="newPrivPin" type="password" inputmode="numeric" placeholder="رمز جدید (خالی بگذارید تا بدون رمز باشد)" style="flex:1;" />
-        <button class="btn sm" onclick="savePrivPin()">ذخیره رمز</button>
-      </div>
-      <div class="muted" style="margin-top:4px;">وضعیت فعلی: ${pv.pin?'قفل با رمز فعال است':'بدون رمز'}</div>
-    </div>
+  const pv=state.privateVault;
+  const perPage=3;
+  const totalPages=Math.max(1,Math.ceil(pv.loans.length/perPage));
+  loanPage=Math.min(loanPage,totalPages);
+  const pageLoans=pv.loans.slice((loanPage-1)*perPage, loanPage*perPage);
 
-    <div class="card">
-      <h3>وام‌ها و اقساط شخصی</h3>
-      <div class="grid">
-        <input id="loanTitle" placeholder="عنوان وام" />
-        <input id="loanAmt" type="number" placeholder="مبلغ کل (تومان)" />
-        <input id="loanCount" type="number" placeholder="تعداد قسط" value="6" />
-      </div>
-      <button class="btn block" style="margin-top:8px;" onclick="addLoan()">+ ایجاد وام</button>
-      ${pv.loans.map(l=>`
-        <div class="card" style="background:var(--card2);margin-top:8px;">
-          <div class="row between"><b>${l.title}</b><button class="btn danger sm" onclick="deleteLoan('${l.id}')">حذف</button></div>
-          <table style="margin-top:6px;">
-            <thead><tr><th>قسط</th><th>مبلغ</th><th>وضعیت</th><th></th></tr></thead>
-            <tbody>
-              ${l.installments.map((ins,idx)=>`<tr><td>#${ins.no}</td><td>${Number(ins.amount).toLocaleString('fa-IR')}</td><td>${ins.paid?`<span class="ok">پرداخت شد (${ins.tracking})</span>`:'<span class="warn-txt">در انتظار</span>'}</td><td>${!ins.paid?`<button class="btn sm" onclick="payInstallment('${l.id}',${idx})">پرداخت</button>`:''}</td></tr>`).join('')}
-            </tbody>
-          </table>
-        </div>
-      `).join('')}
+  document.getElementById('tab-private').innerHTML=`
+    <div class="subtabs">
+      <button class="${privateSubTab==='loans'?'active':''}" onclick="privateSubTab='loans';renderPrivate()">وام‌ها و اقساط</button>
+      <button class="${privateSubTab==='vault'?'active':''}" onclick="privateSubTab='vault';renderPrivate()">صندوق رمز</button>
+      <button class="${privateSubTab==='pin'?'active':''}" onclick="privateSubTab='pin';renderPrivate()">قفل و رمز</button>
     </div>
-
-    <div class="card">
-      <h3>صندوق رمز</h3>
-      <div class="grid">
-        <input id="privTitle" placeholder="عنوان (مثلاً حساب بانک)" />
-        <input id="privUser" placeholder="نام کاربری / شماره" />
-        <input id="privPass" placeholder="رمز عبور" />
+    ${privateSubTab==='loans'?`
+      <div class="card"><h3>وام جدید</h3>
+        <div class="grid"><input id="loanTitle" placeholder="عنوان وام" /><input id="loanAmt" type="number" placeholder="مبلغ کل" /><input id="loanCount" type="number" value="6" placeholder="تعداد قسط" /></div>
+        <button class="btn block" style="margin-top:8px;" onclick="addLoan()">+ ایجاد وام</button>
       </div>
-      <button class="btn block" style="margin-top:8px;" onclick="addSecret()">+ ذخیره رمز</button>
-      ${pv.secrets.map(s=>`
-        <div class="card" style="background:var(--card2);margin-top:8px;">
-          <div class="row between"><b>${s.title}</b><button class="btn danger sm" onclick="deleteSecret('${s.id}')">حذف</button></div>
-          <div class="muted">${s.user} | ${s.pass}</div>
-        </div>
-      `).join('')}
-    </div>
+      ${pageLoans.map(l=>`<div class="card">
+        <div class="row between"><b>${l.title}</b><button class="btn danger sm" onclick="deleteLoan('${l.id}')">حذف</button></div>
+        <table><thead><tr><th>قسط</th><th>مبلغ</th><th>وضعیت</th><th></th></tr></thead>
+        <tbody>${l.installments.map((ins,i)=>`<tr><td>#${ins.no}</td><td>${Number(ins.amount).toLocaleString('fa-IR')}</td><td>${ins.paid?`<span class="ok">پرداخت (${ins.tracking})</span>`:'<span class="warn-txt">باقیمانده</span>'}</td><td>${!ins.paid?`<button class="btn sm" onclick="payIns('${l.id}',${i})">پرداخت</button>`:''}</td></tr>`).join('')}</tbody></table>
+      </div>`).join('') || '<div class="card muted">وامی ثبت نشده است.</div>'}
+      <div class="row between"><button class="btn sec sm" onclick="loanPage=Math.max(1,loanPage-1);renderPrivate()">قبلی</button><span class="pill">صفحه ${loanPage} از ${totalPages}</span><button class="btn sec sm" onclick="loanPage=Math.min(${totalPages},loanPage+1);renderPrivate()">بعدی</button></div>
+    `:privateSubTab==='vault'?`
+      <div class="card"><h3>رمز جدید</h3>
+        <div class="grid"><input id="privTitle" placeholder="عنوان" /><input id="privUser" placeholder="نام کاربری" /><input id="privPass" placeholder="رمز عبور" /></div>
+        <button class="btn block" style="margin-top:8px;" onclick="addSecret()">+ ذخیره</button>
+      </div>
+      ${pv.secrets.map(s=>`<div class="card"><div class="row between"><b>${s.title}</b><button class="btn danger sm" onclick="deleteSecret('${s.id}')">حذف</button></div><div class="muted">${s.user} | ${s.pass}</div></div>`).join('')}
+    `:`
+      <div class="card"><h3>تنظیم رمز فضای شخصی</h3>
+        <input id="newPrivPin" type="password" inputmode="numeric" placeholder="رمز جدید (خالی = بدون رمز)" />
+        <button class="btn block" style="margin-top:8px;" onclick="pv.pin=document.getElementById('newPrivPin').value.trim();saveState();renderPrivate();toast('ذخیره شد')">ذخیره رمز</button>
+      </div>
+    `}
   `;
 }
-function savePrivPin(){ state.privateVault.pin=document.getElementById('newPrivPin').value.trim(); saveState(); renderPrivate(); toast('تنظیمات رمز ذخیره شد'); }
 function addLoan(){
-  const title=document.getElementById('loanTitle').value.trim();
-  const principal=Number(document.getElementById('loanAmt').value||0);
-  const count=Math.max(1,Number(document.getElementById('loanCount').value||1));
+  const title=document.getElementById('loanTitle').value.trim(), principal=Number(document.getElementById('loanAmt').value||0), count=Math.max(1,Number(document.getElementById('loanCount').value||1));
   if(!title||!principal) return;
   const per=Math.round(principal/count);
-  const installments=Array.from({length:count},(_,i)=>({no:i+1,amount:per,paid:false,tracking:''}));
-  state.privateVault.loans.unshift({id:'l_'+Date.now(),title,principal,installments});
+  state.privateVault.loans.unshift({id:'l_'+Date.now(),title,principal,installments:Array.from({length:count},(_,i)=>({no:i+1,amount:per,paid:false,tracking:''}))});
   saveState(); renderPrivate();
 }
-function payInstallment(lid,idx){
-  const t=prompt('شماره پیگیری پرداخت:'); if(!t) return;
-  const l=state.privateVault.loans.find(x=>x.id===lid); if(l){ l.installments[idx].paid=true; l.installments[idx].tracking=t; saveState(); renderPrivate(); }
-}
-function deleteLoan(id){ if(!confirm('حذف وام؟')) return; state.privateVault.loans=state.privateVault.loans.filter(x=>x.id!==id); saveState(); renderPrivate(); }
-function addSecret(){
-  const title=document.getElementById('privTitle').value.trim(); if(!title) return;
-  state.privateVault.secrets.unshift({id:'s_'+Date.now(),title,user:document.getElementById('privUser').value.trim(),pass:document.getElementById('privPass').value.trim()});
-  saveState(); renderPrivate();
-}
+function payIns(lid,i){ const t=prompt('شماره پیگیری:'); if(!t) return; const l=state.privateVault.loans.find(x=>x.id===lid); if(l){ l.installments[i].paid=true; l.installments[i].tracking=t; saveState(); renderPrivate(); } }
+function deleteLoan(id){ if(!confirm('حذف شود؟')) return; state.privateVault.loans=state.privateVault.loans.filter(x=>x.id!==id); saveState(); renderPrivate(); }
+function addSecret(){ const title=document.getElementById('privTitle').value.trim(); if(!title) return; state.privateVault.secrets.unshift({id:'s_'+Date.now(),title,user:document.getElementById('privUser').value.trim(),pass:document.getElementById('privPass').value.trim()}); saveState(); renderPrivate(); }
 function deleteSecret(id){ state.privateVault.secrets=state.privateVault.secrets.filter(x=>x.id!==id); saveState(); renderPrivate(); }
 </script>
 </body>
